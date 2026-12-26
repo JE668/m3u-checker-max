@@ -1,82 +1,82 @@
 {
   "_version": 1,
-  "generated_at": "2026-12-26T10:56:03.685251",
-  "total_channels": 5498,
+  "generated_at": "2026-12-26T17:53:15.959236",
+  "total_channels": 5530,
   "total_sources": 16,
   "source_scores": {
-    "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt": {
-      "valid_channels": 33,
-      "urls": 49,
-      "score": 0.7
-    },
-    "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u": {
-      "valid_channels": 106,
-      "urls": 132,
-      "score": 2.1
-    },
-    "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u": {
-      "valid_channels": 27,
-      "urls": 29,
-      "score": 0.5
-    },
-    "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u": {
-      "valid_channels": 151,
-      "urls": 219,
-      "score": 3.1
-    },
-    "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u": {
-      "valid_channels": 39,
-      "urls": 41,
-      "score": 0.8
-    },
-    "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u": {
-      "valid_channels": 46,
-      "urls": 137,
-      "score": 0.9
-    },
-    "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8": {
-      "valid_channels": 17,
-      "urls": 109,
-      "score": 0.3
-    },
-    "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u": {
-      "valid_channels": 41,
-      "urls": 41,
-      "score": 0.8
-    },
-    "https://iptv-org.github.io/iptv/languages/zho.m3u": {
-      "valid_channels": 39,
-      "urls": 40,
-      "score": 0.8
-    },
-    "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u": {
-      "valid_channels": 31,
-      "urls": 43,
-      "score": 0.6
-    },
-    "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U": {
-      "valid_channels": 15,
-      "urls": 16,
-      "score": 0.3
-    },
-    "unknown": {
-      "valid_channels": 4941,
-      "urls": 5081,
-      "score": 100.0
-    },
     "https://raw.githubusercontent.com/JE668/m3u-checker-max/refs/heads/main/config/Dolby_Atmos_test.txt": {
       "valid_channels": 1,
       "urls": 32,
       "score": 0.0
     },
+    "https://iptv.445569.xyz/live.m3u": {
+      "valid_channels": 712,
+      "urls": 759,
+      "score": 16.3
+    },
+    "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u": {
+      "valid_channels": 118,
+      "urls": 174,
+      "score": 2.7
+    },
+    "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u": {
+      "valid_channels": 29,
+      "urls": 29,
+      "score": 0.7
+    },
+    "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u": {
+      "valid_channels": 51,
+      "urls": 65,
+      "score": 1.2
+    },
+    "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u": {
+      "valid_channels": 33,
+      "urls": 51,
+      "score": 0.8
+    },
     "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8": {
-      "valid_channels": 8,
-      "urls": 8,
-      "score": 0.2
+      "valid_channels": 13,
+      "urls": 15,
+      "score": 0.3
+    },
+    "https://iptv-org.github.io/iptv/languages/zho.m3u": {
+      "valid_channels": 30,
+      "urls": 30,
+      "score": 0.7
+    },
+    "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u": {
+      "valid_channels": 25,
+      "urls": 25,
+      "score": 0.6
+    },
+    "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u": {
+      "valid_channels": 38,
+      "urls": 40,
+      "score": 0.9
+    },
+    "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U": {
+      "valid_channels": 20,
+      "urls": 21,
+      "score": 0.5
+    },
+    "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u": {
+      "valid_channels": 59,
+      "urls": 153,
+      "score": 1.3
+    },
+    "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8": {
+      "valid_channels": 18,
+      "urls": 116,
+      "score": 0.4
+    },
+    "unknown": {
+      "valid_channels": 4381,
+      "urls": 4513,
+      "score": 100.0
     },
     "https://iptv-org.github.io/iptv/countries/hk.m3u": {
-      "valid_channels": 2,
-      "urls": 3,
+      "valid_channels": 1,
+      "urls": 1,
       "score": 0.0
     },
     "https://iptv-org.github.io/iptv/countries/tw.m3u": {
@@ -86,15 +86,270 @@
     }
   },
   "server_scores": {
-    "14.221.177.141:4022": {
-      "tested": 145,
-      "alive": 52,
-      "best_bw": 4.04
+    "nas.jqcykj.com:88": {
+      "tested": 21,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "43.132.81.161:80": {
+      "tested": 3,
+      "alive": 6,
+      "best_bw": 1.15
+    },
+    "112.92.129.96:9898": {
+      "tested": 1,
+      "alive": 2,
+      "best_bw": 1.57
+    },
+    "218.13.138.139:59901": {
+      "tested": 2,
+      "alive": 2,
+      "best_bw": 0.99
+    },
+    "120.198.86.186:9901": {
+      "tested": 3,
+      "alive": 5,
+      "best_bw": 3.08
+    },
+    "video.epaper.pybtv.cn:8080": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "120.238.84.45:9901": {
+      "tested": 1,
+      "alive": 5,
+      "best_bw": 2.12
+    },
+    "183.239.248.218:8181": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.18
+    },
+    "live.hnxttv.com:9601": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "3gvod.zjgonline.com.cn:1935": {
+      "tested": 4,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "visit.jjbctv.com:1935": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "120.238.94.82:9901": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.04
+    },
+    "gbds.chiznews.com:8037": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "60.171.171.101:8278": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "61.184.176.248:10500": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "219.150.204.175:81": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "tvpull.dxhmt.cn:9081": {
+      "tested": 103,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "123.146.162.24:8017": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "222.179.42.129:8181": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 2.06
+    },
+    "tvdrs.luzhoubs.com:8100": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "stream.zgm.cn:8088": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "tv.drs.ganzitv.com:8100": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "live.sfcmc.cn:85": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "xcfb.screx.com.cn:18085": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "218.89.61.237:83": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "zb.gxlbamc.com:1935": {
+      "tested": 1,
+      "alive": 2,
+      "best_bw": 2.9
+    },
+    "124.152.34.102:8030": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.47
+    },
+    "218.84.35.38:3000": {
+      "tested": 1,
+      "alive": 2,
+      "best_bw": 1.31
+    },
+    "124.88.144.73:1935": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "36.96.215.58:6000": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "live.llxw.cn:8088": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "111.59.24.227:8181": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "nlive.zjkgdcs.com:8572": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "27.128.190.231:18080": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 3.98
+    },
+    "[2409:8087": {
+      "tested": 83,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "idclive.hljtv.com:4430": {
+      "tested": 4,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "221.209.44.174:1980": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "ltech.0471tv.org.cn:8088": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "bobohome.ignorelist.com:20247": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "www.dalitv.com.tw:4568": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "167.88.62.43:64005": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 0.55
+    },
+    "167.88.62.43:64029": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 0.49
+    },
+    "186.148.196.100:8000": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 3.06
+    },
+    "181.78.12.119:16123": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "181.78.79.131:8000": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 3.1
+    },
+    "111.29.9.33:6610": {
+      "tested": 21,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "gslbserv.itv.cmvideo.cn:80": {
+      "tested": 133,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "111.29.9.35:6610": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "111.29.9.34:6610": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "111.29.9.37:6610": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "111.29.9.42:6610": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0
     },
     "video.bread-tv.com:8091": {
       "tested": 1,
       "alive": 0,
       "best_bw": 0.0
+    },
+    "221.120.140.115:8000": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 2.58
     },
     "74.91.26.218:82": {
       "tested": 3,
@@ -107,7 +362,7 @@
       "best_bw": 0.0
     },
     "38.75.136.137:98": {
-      "tested": 19,
+      "tested": 16,
       "alive": 0,
       "best_bw": 0.0
     },
@@ -139,14 +394,9 @@
     "ip1.xiaomidadi.cn:8004": {
       "tested": 1,
       "alive": 3,
-      "best_bw": 1.92
+      "best_bw": 1.37
     },
     "120.39.52.202:5140": {
-      "tested": 1,
-      "alive": 0,
-      "best_bw": 0.0
-    },
-    "111.59.24.227:8181": {
       "tested": 1,
       "alive": 0,
       "best_bw": 0.0
@@ -180,6 +430,11 @@
       "tested": 4,
       "alive": 2,
       "best_bw": 1.54
+    },
+    "120.70.60.179:9901": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.16
     },
     "202.69.67.66:443": {
       "tested": 1,
@@ -236,11 +491,6 @@
       "alive": 0,
       "best_bw": 0.0
     },
-    "www.dalitv.com.tw:4568": {
-      "tested": 1,
-      "alive": 0,
-      "best_bw": 0.0
-    },
     "125.227.210.55:1004": {
       "tested": 1,
       "alive": 0,
@@ -253,11 +503,6 @@
     },
     "dns.yiandrive.com:15907": {
       "tested": 1,
-      "alive": 0,
-      "best_bw": 0.0
-    },
-    "[2409:8087": {
-      "tested": 88,
       "alive": 0,
       "best_bw": 0.0
     },
@@ -302,8 +547,8 @@
       "best_bw": 0.0
     },
     "121.19.134.246:808": {
-      "tested": 1,
-      "alive": 7,
+      "tested": 2,
+      "alive": 5,
       "best_bw": 1.58
     },
     "222.223.119.21:8888": {
@@ -323,7 +568,7 @@
     },
     "38.64.72.148:80": {
       "tested": 4,
-      "alive": 4,
+      "alive": 6,
       "best_bw": 0.32
     },
     "tv.redrainl.site:9500": {
@@ -346,23 +591,8 @@
       "alive": 0,
       "best_bw": 0.0
     },
-    "39.134.115.191:8080": {
-      "tested": 1,
-      "alive": 0,
-      "best_bw": 0.0
-    },
-    "www.guzhenm.com:7004": {
-      "tested": 1,
-      "alive": 1,
-      "best_bw": 1.15
-    },
     "112.30.194.221:20080": {
       "tested": 3,
-      "alive": 0,
-      "best_bw": 0.0
-    },
-    "60.171.171.101:8278": {
-      "tested": 1,
       "alive": 0,
       "best_bw": 0.0
     },
@@ -381,6 +611,11 @@
       "alive": 0,
       "best_bw": 0.0
     },
+    "183.64.174.171:40123": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.64
+    },
     "183.64.174.171:50123": {
       "tested": 1,
       "alive": 0,
@@ -392,11 +627,6 @@
       "best_bw": 0.0
     },
     "123.146.162.24:8013": {
-      "tested": 3,
-      "alive": 0,
-      "best_bw": 0.0
-    },
-    "123.146.162.24:8017": {
       "tested": 3,
       "alive": 0,
       "best_bw": 0.0
@@ -461,13 +691,8 @@
       "alive": 0,
       "best_bw": 0.0
     },
-    "video.epaper.pybtv.cn:8080": {
-      "tested": 1,
-      "alive": 0,
-      "best_bw": 0.0
-    },
     "111.59.63.32:9901": {
-      "tested": 2,
+      "tested": 3,
       "alive": 0,
       "best_bw": 0.0
     },
@@ -481,18 +706,18 @@
       "alive": 0,
       "best_bw": 0.0
     },
-    "111.225.205.64:8081": {
-      "tested": 1,
-      "alive": 0,
-      "best_bw": 0.0
-    },
     "hbzx.chinashadt.com:2036": {
-      "tested": 2,
+      "tested": 4,
       "alive": 0,
       "best_bw": 0.0
     },
     "hbfc.chinashadt.com:2036": {
-      "tested": 2,
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "111.225.205.64:8081": {
+      "tested": 1,
       "alive": 0,
       "best_bw": 0.0
     },
@@ -551,18 +776,8 @@
       "alive": 0,
       "best_bw": 0.0
     },
-    "221.209.44.174:1980": {
-      "tested": 1,
-      "alive": 0,
-      "best_bw": 0.0
-    },
     "live.dxhmt.cn:9081": {
       "tested": 96,
-      "alive": 0,
-      "best_bw": 0.0
-    },
-    "tvpull.dxhmt.cn:9081": {
-      "tested": 102,
       "alive": 0,
       "best_bw": 0.0
     },
@@ -596,11 +811,6 @@
       "alive": 0,
       "best_bw": 0.0
     },
-    "live.hnxttv.com:9601": {
-      "tested": 2,
-      "alive": 0,
-      "best_bw": 0.0
-    },
     "119.39.242.52:1935": {
       "tested": 1,
       "alive": 0,
@@ -626,11 +836,6 @@
       "alive": 0,
       "best_bw": 0.0
     },
-    "3gvod.zjgonline.com.cn:1935": {
-      "tested": 4,
-      "alive": 0,
-      "best_bw": 0.0
-    },
     "jsbh.chinashadt.com:2036": {
       "tested": 1,
       "alive": 0,
@@ -638,11 +843,6 @@
     },
     "suining-tv-hls.cm.jstv.com:80": {
       "tested": 1,
-      "alive": 0,
-      "best_bw": 0.0
-    },
-    "visit.jjbctv.com:1935": {
-      "tested": 2,
       "alive": 0,
       "best_bw": 0.0
     },
@@ -657,7 +857,7 @@
       "best_bw": 0.0
     },
     "42.176.185.28:9901": {
-      "tested": 2,
+      "tested": 4,
       "alive": 0,
       "best_bw": 0.0
     },
@@ -792,12 +992,7 @@
       "best_bw": 0.0
     },
     "njzb.scnj.tv:90": {
-      "tested": 2,
-      "alive": 0,
-      "best_bw": 0.0
-    },
-    "tv.drs.ganzitv.com:8100": {
-      "tested": 2,
+      "tested": 3,
       "alive": 0,
       "best_bw": 0.0
     },
@@ -855,11 +1050,6 @@
       "tested": 1,
       "alive": 0,
       "best_bw": 0.0
-    },
-    "175.155.106.72:89": {
-      "tested": 1,
-      "alive": 3,
-      "best_bw": 1.46
     },
     "112.45.133.129:90": {
       "tested": 1,
@@ -931,11 +1121,6 @@
       "alive": 0,
       "best_bw": 0.0
     },
-    "124.88.144.73:1935": {
-      "tested": 3,
-      "alive": 0,
-      "best_bw": 0.0
-    },
     "tv.drs.hhtv.cc:8100": {
       "tested": 5,
       "alive": 0,
@@ -952,22 +1137,22 @@
       "best_bw": 0.0
     },
     "101.35.240.114:88": {
-      "tested": 21,
+      "tested": 22,
       "alive": 0,
       "best_bw": 0.0
     },
-    "event.pull.hebtv.com:443": {
-      "tested": 1,
-      "alive": 1,
-      "best_bw": 0.76
-    },
     "114.254.89.131:2222": {
-      "tested": 41,
+      "tested": 42,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "125.74.6.15:8088": {
+      "tested": 1,
       "alive": 0,
       "best_bw": 0.0
     },
     "180.97.247.27:8088": {
-      "tested": 58,
+      "tested": 55,
       "alive": 0,
       "best_bw": 0.0
     },
@@ -977,7 +1162,7 @@
       "best_bw": 0.0
     },
     "mqiptv.com:8014": {
-      "tested": 17,
+      "tested": 14,
       "alive": 0,
       "best_bw": 0.0
     },
@@ -986,12 +1171,12 @@
       "alive": 0,
       "best_bw": 0.0
     },
-    "223.110.242.133:6610": {
+    "223.110.242.142:6610": {
       "tested": 1,
       "alive": 0,
       "best_bw": 0.0
     },
-    "223.110.244.203:6610": {
+    "223.110.242.158:6610": {
       "tested": 1,
       "alive": 0,
       "best_bw": 0.0
@@ -1032,73 +1217,68 @@
       "best_bw": 0.0
     },
     "121.19.134.70:808": {
-      "tested": 19,
+      "tested": 16,
       "alive": 1,
       "best_bw": 1.47
     },
-    "120.198.95.220:9901": {
-      "tested": 25,
-      "alive": 5,
-      "best_bw": 3.43
-    },
     "1.197.249.58:9901": {
-      "tested": 8,
+      "tested": 10,
       "alive": 1,
-      "best_bw": 3.14
+      "best_bw": 1.19
     },
     "112.123.243.37:50085": {
-      "tested": 11,
-      "alive": 23,
+      "tested": 7,
+      "alive": 20,
       "best_bw": 1.54
     },
     "121.19.134.146:808": {
-      "tested": 22,
-      "alive": 3,
-      "best_bw": 1.15
-    },
-    "112.99.193.34:9901": {
-      "tested": 12,
-      "alive": 20,
-      "best_bw": 3.02
-    },
-    "1.197.250.68:9901": {
-      "tested": 8,
-      "alive": 6,
-      "best_bw": 2.96
-    },
-    "61.136.172.236:9901": {
-      "tested": 9,
-      "alive": 0,
-      "best_bw": 0.0
+      "tested": 20,
+      "alive": 4,
+      "best_bw": 1.47
     },
     "125.42.148.168:9901": {
       "tested": 5,
-      "alive": 13,
+      "alive": 15,
       "best_bw": 3.38
     },
-    "222.134.245.16:9901": {
-      "tested": 6,
-      "alive": 5,
-      "best_bw": 3.42
+    "120.198.95.220:9901": {
+      "tested": 25,
+      "alive": 24,
+      "best_bw": 3.44
     },
-    "124.228.160.201:9901": {
-      "tested": 2,
-      "alive": 6,
-      "best_bw": 2.76
-    },
-    "36.136.38.87:9901": {
-      "tested": 8,
-      "alive": 23,
-      "best_bw": 3.07
-    },
-    "49.234.31.101:7033": {
-      "tested": 14,
+    "61.136.172.236:9901": {
+      "tested": 7,
       "alive": 0,
       "best_bw": 0.0
     },
-    "113.25.252.226:9901": {
+    "1.197.250.68:9901": {
+      "tested": 10,
+      "alive": 10,
+      "best_bw": 3.22
+    },
+    "49.234.31.101:7033": {
+      "tested": 15,
+      "alive": 0,
+      "best_bw": 0.0
+    },
+    "112.99.193.34:9901": {
+      "tested": 12,
+      "alive": 27,
+      "best_bw": 3.02
+    },
+    "124.228.160.201:9901": {
       "tested": 6,
-      "alive": 11,
+      "alive": 12,
+      "best_bw": 2.97
+    },
+    "222.134.245.16:9901": {
+      "tested": 3,
+      "alive": 5,
+      "best_bw": 3.42
+    },
+    "113.25.252.226:9901": {
+      "tested": 4,
+      "alive": 12,
       "best_bw": 3.44
     },
     "49.234.31.101:7040": {
@@ -1106,150 +1286,185 @@
       "alive": 0,
       "best_bw": 0.0
     },
+    "36.136.38.87:9901": {
+      "tested": 1,
+      "alive": 21,
+      "best_bw": 3.07
+    },
     "120.196.232.43:8088": {
       "tested": 1,
       "alive": 0,
       "best_bw": 0.0
     },
-    "183.196.25.171:808": {
-      "tested": 1,
-      "alive": 0,
-      "best_bw": 0.0
-    },
-    "60.222.246.220:19433": {
-      "tested": 1,
-      "alive": 2,
-      "best_bw": 1.91
-    },
-    "srs.iyb983.cn:443": {
+    "tv.mcrm.org.cn:1935": {
       "tested": 1,
       "alive": 1,
-      "best_bw": 0.03
-    },
-    "ali-m-l.cztv.com:80": {
-      "tested": 1,
-      "alive": 1,
-      "best_bw": 1.2
-    },
-    "gmxw.7766.org:808": {
-      "tested": 1,
-      "alive": 0,
-      "best_bw": 0.0
+      "best_bw": 1.45
     },
     "jwplay.hebyun.com.cn:443": {
       "tested": 1,
       "alive": 1,
-      "best_bw": 1.54
+      "best_bw": 0.96
     },
-    "idclive.hljtv.com:4430": {
+    "www.wxhcgbds.com:8081": {
       "tested": 1,
-      "alive": 0,
-      "best_bw": 0.0
+      "alive": 2,
+      "best_bw": 2.36
     },
-    "101.66.194.149:9901": {
-      "tested": 1,
-      "alive": 8,
-      "best_bw": 2.88
+    "101.66.198.154:9901": {
+      "tested": 3,
+      "alive": 4,
+      "best_bw": 3.03
     },
     "101.66.194.243:9901": {
-      "tested": 3,
-      "alive": 10,
-      "best_bw": 2.78
+      "tested": 4,
+      "alive": 7,
+      "best_bw": 2.67
     },
     "101.66.198.56:9901": {
       "tested": 5,
-      "alive": 9,
+      "alive": 7,
       "best_bw": 2.34
     },
-    "101.66.198.104:9901": {
-      "tested": 6,
-      "alive": 12,
-      "best_bw": 3.31
+    "101.66.194.149:9901": {
+      "tested": 5,
+      "alive": 5,
+      "best_bw": 2.73
+    },
+    "122.136.195.178:8085": {
+      "tested": 2,
+      "alive": 7,
+      "best_bw": 2.07
     },
     "121.57.88.206:898": {
-      "tested": 2,
+      "tested": 3,
       "alive": 5,
       "best_bw": 1.96
     },
-    "113.90.154.189:9901": {
-      "tested": 2,
-      "alive": 4,
-      "best_bw": 1.62
-    },
-    "219.147.245.238:25480": {
+    "63.141.230.178:82": {
       "tested": 1,
-      "alive": 8,
-      "best_bw": 2.24
-    },
-    "45.192.97.170:8880": {
-      "tested": 8,
       "alive": 0,
       "best_bw": 0.0
     },
-    "122.136.195.178:8085": {
+    "120.40.39.246:352": {
       "tested": 1,
-      "alive": 7,
-      "best_bw": 2.17
+      "alive": 2,
+      "best_bw": 2.75
+    },
+    "120.237.39.10:9901": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.08
+    },
+    "101.66.198.104:9901": {
+      "tested": 3,
+      "alive": 10,
+      "best_bw": 3.31
+    },
+    "113.90.154.189:9901": {
+      "tested": 1,
+      "alive": 4,
+      "best_bw": 1.16
+    },
+    "219.147.245.238:25480": {
+      "tested": 3,
+      "alive": 10,
+      "best_bw": 2.35
     },
     "218.77.84.102:85": {
       "tested": 1,
-      "alive": 0,
-      "best_bw": 0.0
+      "alive": 1,
+      "best_bw": 1.01
     },
     "173.208.212.130:8181": {
-      "tested": 3,
+      "tested": 2,
       "alive": 0,
       "best_bw": 0.0
     },
-    "101.66.195.168:9901": {
-      "tested": 4,
-      "alive": 8,
-      "best_bw": 2.96
-    },
-    "101.66.198.154:9901": {
-      "tested": 2,
-      "alive": 5,
-      "best_bw": 3.03
-    },
-    "63.141.230.178:82": {
-      "tested": 4,
+    "180.113.167.105:60001": {
+      "tested": 1,
       "alive": 0,
       "best_bw": 0.0
-    },
-    "101.66.199.59:9901": {
-      "tested": 2,
-      "alive": 8,
-      "best_bw": 2.63
-    },
-    "116.77.33.98:44330": {
-      "tested": 1,
-      "alive": 1,
-      "best_bw": 2.06
-    },
-    "124.90.45.52:9901": {
-      "tested": 1,
-      "alive": 5,
-      "best_bw": 2.85
     },
     "221.7.49.226:50085": {
       "tested": 1,
-      "alive": 1,
+      "alive": 2,
       "best_bw": 1.76
     },
-    "120.238.84.45:9901": {
-      "tested": 1,
-      "alive": 5,
-      "best_bw": 2.12
+    "45.192.97.170:8880": {
+      "tested": 4,
+      "alive": 0,
+      "best_bw": 0.0
     },
-    "43.132.81.161:80": {
-      "tested": 0,
+    "183.129.255.66:8480": {
+      "tested": 1,
+      "alive": 2,
+      "best_bw": 1.39
+    },
+    "27.129.145.110:4433": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.16
+    },
+    "118.122.144.115:8888": {
+      "tested": 1,
+      "alive": 2,
+      "best_bw": 1.5
+    },
+    "101.66.199.59:9901": {
+      "tested": 1,
       "alive": 7,
+      "best_bw": 2.63
+    },
+    "218.13.139.26:9901": {
+      "tested": 1,
+      "alive": 2,
+      "best_bw": 1.32
+    },
+    "118.193.115.2:9901": {
+      "tested": 1,
+      "alive": 2,
+      "best_bw": 3.17
+    },
+    "14.221.177.141:4022": {
+      "tested": 0,
+      "alive": 43,
+      "best_bw": 4.04
+    },
+    "ali-m-l.cztv.com:80": {
+      "tested": 0,
+      "alive": 1,
+      "best_bw": 1.2
+    },
+    "101.66.195.168:9901": {
+      "tested": 0,
+      "alive": 8,
+      "best_bw": 2.96
+    },
+    "www.guzhenm.com:7004": {
+      "tested": 0,
+      "alive": 1,
       "best_bw": 1.15
     },
-    "120.198.86.186:9901": {
+    "175.155.106.72:89": {
+      "tested": 0,
+      "alive": 3,
+      "best_bw": 1.46
+    },
+    "event.pull.hebtv.com:443": {
+      "tested": 0,
+      "alive": 1,
+      "best_bw": 0.76
+    },
+    "60.222.246.220:19433": {
       "tested": 0,
       "alive": 2,
-      "best_bw": 2.06
+      "best_bw": 1.91
+    },
+    "srs.iyb983.cn:443": {
+      "tested": 0,
+      "alive": 1,
+      "best_bw": 0.03
     },
     "live.jinchuanrmt.com:90": {
       "tested": 0,
@@ -1265,11 +1480,6 @@
       "tested": 0,
       "alive": 4,
       "best_bw": 1.25
-    },
-    "218.84.35.38:3000": {
-      "tested": 0,
-      "alive": 2,
-      "best_bw": 1.31
     },
     "58.54.146.106:85": {
       "tested": 0,
@@ -1291,11 +1501,6 @@
       "alive": 3,
       "best_bw": 2.33
     },
-    "218.13.139.26:9901": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 1.32
-    },
     "120.198.84.146:9901": {
       "tested": 0,
       "alive": 1,
@@ -1315,11 +1520,6 @@
       "tested": 0,
       "alive": 2,
       "best_bw": 1.34
-    },
-    "222.179.42.129:8181": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 2.14
     },
     "167.88.62.43:64012": {
       "tested": 0,
@@ -1361,30 +1561,10 @@
       "alive": 1,
       "best_bw": 1.3
     },
-    "118.122.144.115:8888": {
-      "tested": 0,
-      "alive": 2,
-      "best_bw": 1.84
-    },
     "182.91.124.224:8801": {
       "tested": 0,
       "alive": 1,
       "best_bw": 1.04
-    },
-    "183.64.174.171:40123": {
-      "tested": 0,
-      "alive": 2,
-      "best_bw": 1.67
-    },
-    "120.237.39.10:9901": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 1.02
-    },
-    "120.40.39.246:352": {
-      "tested": 0,
-      "alive": 2,
-      "best_bw": 2.44
     },
     "167.88.62.43:64011": {
       "tested": 0,
@@ -1395,11 +1575,6 @@
       "tested": 0,
       "alive": 1,
       "best_bw": 1.46
-    },
-    "124.152.34.102:8030": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 1.34
     },
     "live.yumentv.cn:30600": {
       "tested": 0,
@@ -1441,20 +1616,15 @@
       "alive": 5,
       "best_bw": 3.34
     },
+    "124.90.45.52:9901": {
+      "tested": 0,
+      "alive": 4,
+      "best_bw": 2.85
+    },
     "lxfile.lxxcb.cn:80": {
       "tested": 0,
       "alive": 1,
       "best_bw": 1.19
-    },
-    "27.129.145.110:4433": {
-      "tested": 0,
-      "alive": 2,
-      "best_bw": 1.16
-    },
-    "180.113.167.105:60001": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 3.33
     },
     "175.178.86.156:8001": {
       "tested": 0,
@@ -1506,16 +1676,6 @@
       "alive": 1,
       "best_bw": 1.14
     },
-    "120.70.60.179:9901": {
-      "tested": 0,
-      "alive": 2,
-      "best_bw": 1.77
-    },
-    "183.129.255.66:8480": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 1.39
-    },
     "119.39.9.8:9901": {
       "tested": 0,
       "alive": 1,
@@ -1541,20 +1701,10 @@
       "alive": 1,
       "best_bw": 0.53
     },
-    "27.128.190.231:18080": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 2.79
-    },
     "167.88.62.43:64015": {
       "tested": 0,
       "alive": 1,
       "best_bw": 0.58
-    },
-    "181.78.79.131:8000": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 2.7
     },
     "m.m3u8.wifiwx.com:80": {
       "tested": 0,
@@ -1566,40 +1716,15 @@
       "alive": 1,
       "best_bw": 0.85
     },
-    "49.87.154.246:85": {
+    "116.77.33.98:44330": {
       "tested": 0,
       "alive": 1,
-      "best_bw": 0.95
-    },
-    "123.138.216.44:9901": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 1.55
-    },
-    "183.239.248.218:8181": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 0.93
+      "best_bw": 2.06
     },
     "220.180.124.18:888": {
       "tested": 0,
       "alive": 1,
       "best_bw": 1.12
-    },
-    "186.148.196.100:8000": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 2.25
-    },
-    "221.120.140.115:8000": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 2.47
-    },
-    "120.238.94.82:9901": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 0.92
     },
     "222.80.186.118:8088": {
       "tested": 0,
@@ -1610,11 +1735,6 @@
       "tested": 0,
       "alive": 1,
       "best_bw": 0.48
-    },
-    "112.92.129.96:9898": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 1.57
     },
     "183.64.181.25:40023": {
       "tested": 0,
@@ -1631,16 +1751,6 @@
       "alive": 1,
       "best_bw": 2.08
     },
-    "167.88.62.43:64029": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 0.5
-    },
-    "183.11.239.36:808": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 1.18
-    },
     "223.112.114.228:50080": {
       "tested": 0,
       "alive": 1,
@@ -1650,11 +1760,6 @@
       "tested": 0,
       "alive": 1,
       "best_bw": 1.76
-    },
-    "www.wxhcgbds.com:8081": {
-      "tested": 0,
-      "alive": 2,
-      "best_bw": 2.36
     },
     "119.62.24.75:50085": {
       "tested": 0,
@@ -1670,11 +1775,6 @@
       "tested": 0,
       "alive": 1,
       "best_bw": 0.69
-    },
-    "118.193.115.2:9901": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 1.69
     },
     "222.223.41.27:8888": {
       "tested": 0,
@@ -1735,11 +1835,6 @@
       "tested": 0,
       "alive": 15,
       "best_bw": 4.02
-    },
-    "zb.gxlbamc.com:1935": {
-      "tested": 0,
-      "alive": 1,
-      "best_bw": 1.22
     },
     "115.48.160.226:9901": {
       "tested": 0,
@@ -1900,8 +1995,11 @@
   "dead_ips": [
     "101.35.240.114:88",
     "103.172.187.30:12000",
+    "111.29.9.33:6610",
+    "111.29.9.34:6610",
     "111.53.105.2:8084",
     "111.59.139.85:11888",
+    "111.59.63.32:9901",
     "112.30.194.221:20080",
     "114.254.89.131:2222",
     "119.166.53.110:85",
@@ -1909,13 +2007,13 @@
     "123.146.162.24:8013",
     "123.146.162.24:8017",
     "124.88.144.73:1935",
-    "173.208.212.130:8181",
     "180.97.247.27:8088",
     "220.194.178.58:8888",
     "38.75.136.137:98",
     "39.134.115.163:8080",
     "39.135.138.58:18890",
     "3gvod.zjgonline.com.cn:1935",
+    "42.176.185.28:9901",
     "45.192.97.170:8880",
     "49.234.31.101:7033",
     "49.234.31.101:7040",
@@ -1923,11 +2021,14 @@
     "61.136.172.236:9901",
     "61.184.30.36:9090",
     "61.216.67.119:1935",
-    "63.141.230.178:82",
     "74.91.26.218:82",
     "[2409:8087",
     "file.pebtv.cn:8101",
+    "gslbserv.itv.cmvideo.cn:80",
     "hbbz.chinashadt.com:2036",
+    "hbfc.chinashadt.com:2036",
+    "hbzx.chinashadt.com:2036",
+    "idclive.hljtv.com:4430",
     "jxyx.chinashadt.com:2036",
     "live.cztv.cc:85",
     "live.dxhmt.cn:9080",
@@ -1936,6 +2037,8 @@
     "live.todaydunhuang.com:1935",
     "live.yjtvw.com:8081",
     "mqiptv.com:8014",
+    "nas.jqcykj.com:88",
+    "njzb.scnj.tv:90",
     "siwazywcdn2.com:5278",
     "t11.cdn2020.com:12336",
     "t12.cdn2020.com:12337",
@@ -1953,6 +2056,1066 @@
     "zteres.sn.chinamobile.com:6060"
   ],
   "channel_scores": {
+    "未命名频道": {
+      "url_count": 32,
+      "best_bw": 0.21
+    },
+    "是宇 - 是宇聊天直播": {
+      "url_count": 1,
+      "best_bw": 0.88
+    },
+    "游历学习中 - 重生之王者依然连败": {
+      "url_count": 1,
+      "best_bw": 0.79
+    },
+    "桂哥.M🖤 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.37
+    },
+    "广东体育": {
+      "url_count": 3,
+      "best_bw": 3.2
+    },
+    "BRTV纪实科教": {
+      "url_count": 1,
+      "best_bw": 0.96
+    },
+    "CCTV-2": {
+      "url_count": 9,
+      "best_bw": 2.41
+    },
+    "湖南经视": {
+      "url_count": 3,
+      "best_bw": 1.41
+    },
+    "浙江卫视4K超高清": {
+      "url_count": 1,
+      "best_bw": 1.09
+    },
+    "睢宁综合": {
+      "url_count": 1,
+      "best_bw": 0.45
+    },
+    "广东经济科教": {
+      "url_count": 3,
+      "best_bw": 3.08
+    },
+    "南京新闻综合": {
+      "url_count": 1,
+      "best_bw": 0.28
+    },
+    "Hunan Economy Channel": {
+      "url_count": 1,
+      "best_bw": 0.89
+    },
+    "开化新闻综合": {
+      "url_count": 2,
+      "best_bw": 1.43
+    },
+    "岳西综合": {
+      "url_count": 1,
+      "best_bw": 0.9
+    },
+    "马鞍山新闻综合": {
+      "url_count": 1,
+      "best_bw": 1.04
+    },
+    "景德镇综合": {
+      "url_count": 1,
+      "best_bw": 1.23
+    },
+    "金山电视台": {
+      "url_count": 1,
+      "best_bw": 2.34
+    },
+    "郑州教育频道": {
+      "url_count": 1,
+      "best_bw": 1.21
+    },
+    "成都高新电视": {
+      "url_count": 1,
+      "best_bw": 1.11
+    },
+    "兴隆综合": {
+      "url_count": 1,
+      "best_bw": 0.68
+    },
+    "邢台综合": {
+      "url_count": 2,
+      "best_bw": 0.96
+    },
+    "龙井": {
+      "url_count": 1,
+      "best_bw": 0.71
+    },
+    "Siping TV": {
+      "url_count": 1,
+      "best_bw": 1.56
+    },
+    "无线新闻台": {
+      "url_count": 1,
+      "best_bw": 0.39
+    },
+    "港台电视32": {
+      "url_count": 1,
+      "best_bw": 0.14
+    },
+    "公主岭综合": {
+      "url_count": 1,
+      "best_bw": 1.17
+    },
+    "北海道・東北 街ネタ": {
+      "url_count": 1,
+      "best_bw": 0.17
+    },
+    "内蒙古卫视": {
+      "url_count": 4,
+      "best_bw": 3.17
+    },
+    "YBTV-1": {
+      "url_count": 1,
+      "best_bw": 1.46
+    },
+    "PBS Kids": {
+      "url_count": 1,
+      "best_bw": 0.1
+    },
+    "信大": {
+      "url_count": 1,
+      "best_bw": 0.15
+    },
+    "澳门体育": {
+      "url_count": 1,
+      "best_bw": 0.72
+    },
+    "30A Television Channel": {
+      "url_count": 1,
+      "best_bw": 1.83
+    },
+    "WCETV Digital Channel 31.8": {
+      "url_count": 1,
+      "best_bw": 0.12
+    },
+    "China en Vivo": {
+      "url_count": 1,
+      "best_bw": 0.1
+    },
+    "NTD TV Asia-Pacific": {
+      "url_count": 1,
+      "best_bw": 0.24
+    },
+    "Zhejiang International Channel": {
+      "url_count": 1,
+      "best_bw": 0.97
+    },
+    "TVBS-Asia": {
+      "url_count": 1,
+      "best_bw": 0.18
+    },
+    "Interracial": {
+      "url_count": 1,
+      "best_bw": 1.43
+    },
+    "民视新闻": {
+      "url_count": 6,
+      "best_bw": 0.18
+    },
+    "句容影院": {
+      "url_count": 1,
+      "best_bw": 0.42
+    },
+    "夹江新闻综合": {
+      "url_count": 3,
+      "best_bw": 1.83
+    },
+    "春晚2021": {
+      "url_count": 1,
+      "best_bw": 0.38
+    },
+    "23 ABC": {
+      "url_count": 1,
+      "best_bw": 0.08
+    },
+    "惠州1": {
+      "url_count": 1,
+      "best_bw": 1.04
+    },
+    "四海垂钓": {
+      "url_count": 1,
+      "best_bw": 1.47
+    },
+    "安徽卫视": {
+      "url_count": 7,
+      "best_bw": 2.6
+    },
+    "黑龙江新闻法治": {
+      "url_count": 1,
+      "best_bw": 1.1
+    },
+    "山西公共": {
+      "url_count": 1,
+      "best_bw": 1.09
+    },
+    "湖南卫视": {
+      "url_count": 7,
+      "best_bw": 1.61
+    },
+    "CCTV-1": {
+      "url_count": 10,
+      "best_bw": 2.75
+    },
+    "甜子格🍩晓甜（12.28晚9点生日） - 想把我唱给你听~": {
+      "url_count": 1,
+      "best_bw": 0.94
+    },
+    "红桃A-1.0 - 谁在划水！": {
+      "url_count": 1,
+      "best_bw": 0.79
+    },
+    "𝑇.姜添ᴶᵀ - 初雪": {
+      "url_count": 1,
+      "best_bw": 1.07
+    },
+    "金铲铲蛋花 - S16.5大橘大利最强玩法！全阵容教学！把把吃鸡！顶级理解！": {
+      "url_count": 1,
+      "best_bw": 2.96
+    },
+    "广东民生": {
+      "url_count": 1,
+      "best_bw": 1.1
+    },
+    "清远新闻综合": {
+      "url_count": 1,
+      "best_bw": 0.67
+    },
+    "中山综合": {
+      "url_count": 1,
+      "best_bw": 1.74
+    },
+    "岭南戏曲": {
+      "url_count": 1,
+      "best_bw": 1.25
+    },
+    "廉江综合": {
+      "url_count": 1,
+      "best_bw": 1.18
+    },
+    "余杭综合频道": {
+      "url_count": 2,
+      "best_bw": 0.84
+    },
+    "江山电视台": {
+      "url_count": 1,
+      "best_bw": 0.83
+    },
+    "点掌财经": {
+      "url_count": 1,
+      "best_bw": 0.24
+    },
+    "徐州公共频道": {
+      "url_count": 1,
+      "best_bw": 1.36
+    },
+    "劲爆体育": {
+      "url_count": 1,
+      "best_bw": 1.04
+    },
+    "溧阳新闻综合": {
+      "url_count": 1,
+      "best_bw": 1.04
+    },
+    "阜阳生活频道": {
+      "url_count": 1,
+      "best_bw": 0.82
+    },
+    "南康综合频道": {
+      "url_count": 1,
+      "best_bw": 0.64
+    },
+    "淮北新闻频道": {
+      "url_count": 1,
+      "best_bw": 2.09
+    },
+    "襄阳经济生活": {
+      "url_count": 1,
+      "best_bw": 0.55
+    },
+    "巴南综合频道": {
+      "url_count": 1,
+      "best_bw": 0.66
+    },
+    "内江综合频道": {
+      "url_count": 1,
+      "best_bw": 1.07
+    },
+    "璧山综合频道": {
+      "url_count": 1,
+      "best_bw": 2.06
+    },
+    "雅安雨城频道": {
+      "url_count": 1,
+      "best_bw": 0.78
+    },
+    "筠连综合频道": {
+      "url_count": 1,
+      "best_bw": 0.96
+    },
+    "叙州综合": {
+      "url_count": 1,
+      "best_bw": 2.31
+    },
+    "沐川综合": {
+      "url_count": 1,
+      "best_bw": 1.79
+    },
+    "邵武新闻频道": {
+      "url_count": 1,
+      "best_bw": 0.66
+    },
+    "宝兴综合": {
+      "url_count": 1,
+      "best_bw": 0.68
+    },
+    "都安综合": {
+      "url_count": 1,
+      "best_bw": 1.1
+    },
+    "来宾综合频道": {
+      "url_count": 1,
+      "best_bw": 2.9
+    },
+    "甘肃移动电视": {
+      "url_count": 1,
+      "best_bw": 0.26
+    },
+    "塔城一套": {
+      "url_count": 1,
+      "best_bw": 1.14
+    },
+    "临夏市电视台": {
+      "url_count": 1,
+      "best_bw": 1.47
+    },
+    "布尔津汉语综合": {
+      "url_count": 1,
+      "best_bw": 0.79
+    },
+    "巴音郭楞州维吾尔语": {
+      "url_count": 1,
+      "best_bw": 0.74
+    },
+    "平顺综合": {
+      "url_count": 1,
+      "best_bw": 0.84
+    },
+    "晋城文化生活": {
+      "url_count": 1,
+      "best_bw": 1.47
+    },
+    "宝鸡新闻综合": {
+      "url_count": 1,
+      "best_bw": 0.86
+    },
+    "永吉综合频道": {
+      "url_count": 1,
+      "best_bw": 0.63
+    },
+    "CGN中文": {
+      "url_count": 1,
+      "best_bw": 0.34
+    },
+    "行唐综合频道": {
+      "url_count": 1,
+      "best_bw": 3.98
+    },
+    "CCTV-老故事": {
+      "url_count": 1,
+      "best_bw": 0.35
+    },
+    "乌海都市生活": {
+      "url_count": 1,
+      "best_bw": 1.07
+    },
+    "长春文旅体育": {
+      "url_count": 1,
+      "best_bw": 1.22
+    },
+    "SBS 스포츠": {
+      "url_count": 1,
+      "best_bw": 0.49
+    },
+    "KBS N 스포츠": {
+      "url_count": 1,
+      "best_bw": 0.55
+    },
+    "Pet Club TV": {
+      "url_count": 2,
+      "best_bw": 1.06
+    },
+    "TV조선2": {
+      "url_count": 1,
+      "best_bw": 0.76
+    },
+    "농협TV": {
+      "url_count": 1,
+      "best_bw": 0.84
+    },
+    "국민방송": {
+      "url_count": 1,
+      "best_bw": 0.75
+    },
+    "Sat 7 Kids": {
+      "url_count": 1,
+      "best_bw": 1.17
+    },
+    "Asianet Movies": {
+      "url_count": 1,
+      "best_bw": 0.05
+    },
+    "Minika Go": {
+      "url_count": 1,
+      "best_bw": 0.95
+    },
+    "Cine Romantico": {
+      "url_count": 1,
+      "best_bw": 0.08
+    },
+    "Setanta Sports 3": {
+      "url_count": 1,
+      "best_bw": 1.13
+    },
+    "FunBox": {
+      "url_count": 1,
+      "best_bw": 3.06
+    },
+    "TNT Sports Premium Argentina": {
+      "url_count": 1,
+      "best_bw": 3.1
+    },
+    "STUDIO": {
+      "url_count": 1,
+      "best_bw": 0.28
+    },
+    "BRTV Kaku Childrens Channel": {
+      "url_count": 1,
+      "best_bw": 2.58
+    },
+    "Fujian Children's Channel": {
+      "url_count": 1,
+      "best_bw": 1.37
+    },
+    "Guangzhou TV": {
+      "url_count": 1,
+      "best_bw": 0.97
+    },
+    "VoA TV China": {
+      "url_count": 1,
+      "best_bw": 1.03
+    },
+    "Arirang TV": {
+      "url_count": 1,
+      "best_bw": 1.76
+    },
+    "DHA": {
+      "url_count": 1,
+      "best_bw": 1.06
+    },
+    "RTHK TV 31 (1080p) [Geo-blocked]": {
+      "url_count": 1,
+      "best_bw": 1.38
+    },
+    "铜梁综合": {
+      "url_count": 1,
+      "best_bw": 1.64
+    },
+    "春晚2025": {
+      "url_count": 1,
+      "best_bw": 0.18
+    },
+    "ArirangTV": {
+      "url_count": 2,
+      "best_bw": 2.2
+    },
+    "党建新闻": {
+      "url_count": 1,
+      "best_bw": 1.32
+    },
+    "广西新闻": {
+      "url_count": 1,
+      "best_bw": 2.11
+    },
+    "浙江留学": {
+      "url_count": 1,
+      "best_bw": 1.03
+    },
+    "广州新闻": {
+      "url_count": 1,
+      "best_bw": 1.08
+    },
+    "怀仁综合": {
+      "url_count": 1,
+      "best_bw": 0.94
+    },
+    "汶川新闻综合": {
+      "url_count": 1,
+      "best_bw": 1.45
+    },
+    "长子综合": {
+      "url_count": 1,
+      "best_bw": 1.53
+    },
+    "四川卫视": {
+      "url_count": 9,
+      "best_bw": 2.35
+    },
+    "山东卫视": {
+      "url_count": 6,
+      "best_bw": 1.99
+    },
+    "凤凰香港": {
+      "url_count": 1,
+      "best_bw": 1.04
+    },
+    "PBS Kids Hawaii": {
+      "url_count": 1,
+      "best_bw": 0.1
+    },
+    "PBS Kids Pacific": {
+      "url_count": 1,
+      "best_bw": 0.1
+    },
+    "香 菜 泡 饭 🌿 - 别错过这场精彩直播啦": {
+      "url_count": 1,
+      "best_bw": 0.49
+    },
+    "湖南电影": {
+      "url_count": 2,
+      "best_bw": 1.84
+    },
+    "松原新闻综合": {
+      "url_count": 1,
+      "best_bw": 0.84
+    },
+    "农安新闻综合": {
+      "url_count": 1,
+      "best_bw": 0.87
+    },
+    "快乐垂钓": {
+      "url_count": 1,
+      "best_bw": 0.66
+    },
+    "湖南都市": {
+      "url_count": 3,
+      "best_bw": 2.97
+    },
+    "北京纪实科教": {
+      "url_count": 1,
+      "best_bw": 1.5
+    },
+    "吉林市新闻综合": {
+      "url_count": 1,
+      "best_bw": 0.87
+    },
+    "红星": {
+      "url_count": 1,
+      "best_bw": 1.28
+    },
+    "苏州新闻综合": {
+      "url_count": 1,
+      "best_bw": 0.14
+    },
+    "铜陵新闻综合": {
+      "url_count": 1,
+      "best_bw": 2.01
+    },
+    "30A Golf Kingdom": {
+      "url_count": 1,
+      "best_bw": 1.52
+    },
+    "Nothing Scripted": {
+      "url_count": 1,
+      "best_bw": 1.38
+    },
+    "云和新闻综合": {
+      "url_count": 2,
+      "best_bw": 0.8
+    },
+    "余杭未来E频道": {
+      "url_count": 1,
+      "best_bw": 0.75
+    },
+    "余姚综合": {
+      "url_count": 3,
+      "best_bw": 0.92
+    },
+    "开化国家公园": {
+      "url_count": 4,
+      "best_bw": 0.93
+    },
+    "上虞新商都": {
+      "url_count": 1,
+      "best_bw": 0.8
+    },
+    "新昌生活": {
+      "url_count": 1,
+      "best_bw": 0.78
+    },
+    "苍南新闻综合": {
+      "url_count": 2,
+      "best_bw": 1.09
+    },
+    "CCTV-9": {
+      "url_count": 6,
+      "best_bw": 3.19
+    },
+    "寿县综合": {
+      "url_count": 1,
+      "best_bw": 1.06
+    },
+    "Colors Cineplex": {
+      "url_count": 1,
+      "best_bw": 0.11
+    },
+    "EF运通": {
+      "url_count": 1,
+      "best_bw": 0.15
+    },
+    "DW": {
+      "url_count": 1,
+      "best_bw": 0.25
+    },
+    "NU2": {
+      "url_count": 1,
+      "best_bw": 0.24
+    },
+    "Viva 美好購物2台": {
+      "url_count": 1,
+      "best_bw": 0.16
+    },
+    "东森购物3": {
+      "url_count": 1,
+      "best_bw": 0.13
+    },
+    "寰宇新闻": {
+      "url_count": 2,
+      "best_bw": 0.47
+    },
+    "Brunette": {
+      "url_count": 1,
+      "best_bw": 1.35
+    },
+    "Compilation": {
+      "url_count": 1,
+      "best_bw": 1.38
+    },
+    "Gangbang": {
+      "url_count": 1,
+      "best_bw": 1.34
+    },
+    "Hardcore": {
+      "url_count": 1,
+      "best_bw": 1.39
+    },
+    "Latina": {
+      "url_count": 1,
+      "best_bw": 1.24
+    },
+    "MILF": {
+      "url_count": 1,
+      "best_bw": 1.07
+    },
+    "POV": {
+      "url_count": 1,
+      "best_bw": 1.55
+    },
+    "南京18生活": {
+      "url_count": 1,
+      "best_bw": 0.56
+    },
+    "Discovering China": {
+      "url_count": 1,
+      "best_bw": 0.04
+    },
+    "广东影视": {
+      "url_count": 1,
+      "best_bw": 0.99
+    },
+    "包头新闻综合": {
+      "url_count": 1,
+      "best_bw": 0.86
+    },
+    "澳视澳门": {
+      "url_count": 1,
+      "best_bw": 0.78
+    },
+    "春晚1986": {
+      "url_count": 1,
+      "best_bw": 0.49
+    },
+    "澳门资讯": {
+      "url_count": 1,
+      "best_bw": 0.87
+    },
+    "春晚2000": {
+      "url_count": 1,
+      "best_bw": 0.53
+    },
+    "澳门综艺": {
+      "url_count": 1,
+      "best_bw": 0.87
+    },
+    "春晚2004": {
+      "url_count": 1,
+      "best_bw": 0.29
+    },
+    "春晚2005": {
+      "url_count": 1,
+      "best_bw": 0.45
+    },
+    "春晚2006": {
+      "url_count": 1,
+      "best_bw": 0.47
+    },
+    "春晚2013": {
+      "url_count": 1,
+      "best_bw": 0.47
+    },
+    "句容影视频道": {
+      "url_count": 1,
+      "best_bw": 0.48
+    },
+    "马鞍山科教生活": {
+      "url_count": 1,
+      "best_bw": 0.81
+    },
+    "鄂尔多斯新闻综合": {
+      "url_count": 1,
+      "best_bw": 3.17
+    },
+    "that’s 80s": {
+      "url_count": 1,
+      "best_bw": 0.31
+    },
+    "九州・沖縄　街ネタ (情報／ワイドショー)": {
+      "url_count": 1,
+      "best_bw": 0.14
+    },
+    "日ﾃﾚﾌﾟﾛﾚｽ ｱｰｶｲ部": {
+      "url_count": 1,
+      "best_bw": 0.14
+    },
+    "宁波新闻综合": {
+      "url_count": 1,
+      "best_bw": 0.97
+    },
+    "湖南娱乐频道": {
+      "url_count": 1,
+      "best_bw": 0.59
+    },
+    "舒兰新闻综合": {
+      "url_count": 2,
+      "best_bw": 0.85
+    },
+    "靖宇": {
+      "url_count": 1,
+      "best_bw": 0.64
+    },
+    "BTV卡酷": {
+      "url_count": 1,
+      "best_bw": 1.58
+    },
+    "靖宇综合频道": {
+      "url_count": 1,
+      "best_bw": 0.62
+    },
+    "CETV1": {
+      "url_count": 1,
+      "best_bw": 3.36
+    },
+    "南方卫视": {
+      "url_count": 1,
+      "best_bw": 1.54
+    },
+    "CHC电影": {
+      "url_count": 1,
+      "best_bw": 3.44
+    },
+    "山歌": {
+      "url_count": 1,
+      "best_bw": 1.86
+    },
+    "天映": {
+      "url_count": 1,
+      "best_bw": 3.0
+    },
+    "深圳少儿": {
+      "url_count": 1,
+      "best_bw": 1.25
+    },
+    "广东公共": {
+      "url_count": 1,
+      "best_bw": 2.63
+    },
+    "梅州1": {
+      "url_count": 1,
+      "best_bw": 1.69
+    },
+    "梅州2": {
+      "url_count": 1,
+      "best_bw": 1.84
+    },
+    "深圳都市": {
+      "url_count": 1,
+      "best_bw": 1.65
+    },
+    "汪清综合": {
+      "url_count": 1,
+      "best_bw": 0.54
+    },
+    "磐石综合": {
+      "url_count": 1,
+      "best_bw": 0.6
+    },
+    "谍战剧场": {
+      "url_count": 1,
+      "best_bw": 3.35
+    },
+    "ABC 2 WMAR": {
+      "url_count": 1,
+      "best_bw": 0.07
+    },
+    "ABC Las Vegas NV": {
+      "url_count": 1,
+      "best_bw": 0.03
+    },
+    "港台电视31": {
+      "url_count": 1,
+      "best_bw": 0.15
+    },
+    "ABC Phoenix AZ": {
+      "url_count": 1,
+      "best_bw": 0.03
+    },
+    "NBC WTMJ4": {
+      "url_count": 1,
+      "best_bw": 0.03
+    },
+    "CCTV-4 America": {
+      "url_count": 1,
+      "best_bw": 0.15
+    },
+    "汪清": {
+      "url_count": 1,
+      "best_bw": 0.55
+    },
+    "东丰": {
+      "url_count": 1,
+      "best_bw": 0.89
+    },
+    "丰宁综合频道": {
+      "url_count": 1,
+      "best_bw": 0.95
+    },
+    "平泉影视频道": {
+      "url_count": 1,
+      "best_bw": 1.0
+    },
+    "平泉综合频道": {
+      "url_count": 1,
+      "best_bw": 0.95
+    },
+    "通化县综合": {
+      "url_count": 1,
+      "best_bw": 0.62
+    },
+    "涉县新闻综合": {
+      "url_count": 1,
+      "best_bw": 0.84
+    },
+    "河北农民": {
+      "url_count": 1,
+      "best_bw": 0.82
+    },
+    "清河经济综艺": {
+      "url_count": 1,
+      "best_bw": 0.84
+    },
+    "邢台生活": {
+      "url_count": 1,
+      "best_bw": 0.78
+    },
+    "邯郸科技教育": {
+      "url_count": 2,
+      "best_bw": 0.81
+    },
+    "NTD TV China": {
+      "url_count": 1,
+      "best_bw": 0.13
+    },
+    "@。 - 哈哈哈哈哈哈": {
+      "url_count": 1,
+      "best_bw": 0.55
+    },
+    "抓烂凳子的猫 - 到底需要跑多少把才能成角": {
+      "url_count": 1,
+      "best_bw": 0.45
+    },
+    "福建东南": {
+      "url_count": 1,
+      "best_bw": 3.22
+    },
+    "曜天帝（王者万象棋） - 曜天帝（王者万象棋）正在直播": {
+      "url_count": 1,
+      "best_bw": 0.39
+    },
+    "第一行风 - ❤️听说这个主播开船又双叒叕撞墙了/孙策零基础省标速通❤️": {
+      "url_count": 1,
+      "best_bw": 0.57
+    },
+    "BRTV文艺": {
+      "url_count": 1,
+      "best_bw": 0.96
+    },
+    "陈十一 - 直播打单，打单私聊": {
+      "url_count": 1,
+      "best_bw": 0.59
+    },
+    "泠穂 - 穂临": {
+      "url_count": 1,
+      "best_bw": 0.61
+    },
+    "CCTV音乐": {
+      "url_count": 1,
+      "best_bw": 1.12
+    },
+    "山东教育": {
+      "url_count": 1,
+      "best_bw": 1.23
+    },
+    "黑龙江都市": {
+      "url_count": 1,
+      "best_bw": 1.14
+    },
+    "黑龙江少儿": {
+      "url_count": 1,
+      "best_bw": 1.29
+    },
+    "嗯哼 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.18
+    },
+    "小小7 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 1.67
+    },
+    "小呼呼 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.13
+    },
+    "**𰻞鬱懿 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.98
+    },
+    "小东北小号 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.92
+    },
+    "亦乔 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 3.39
+    },
+    "小麦 ⠁ - 快手直播": {
+      "url_count": 1,
+      "best_bw": 1.85
+    },
+    "小君baby~ - 快手直播": {
+      "url_count": 1,
+      "best_bw": 3.03
+    },
+    "德惠阿岩 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.07
+    },
+    "小龙女【忧郁集团】 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.22
+    },
+    "我是小琪. - 快手直播": {
+      "url_count": 1,
+      "best_bw": 1.57
+    },
+    "慕涵儿❤️Lucky兔 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.22
+    },
+    "悠悠 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 3.12
+    },
+    "温柔苗💭 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.38
+    },
+    "汐瑶瑶᳐೨ - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.39
+    },
+    "林垚安 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 3.03
+    },
+    "矀攟 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.12
+    },
+    "芷萱 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.35
+    },
+    "蓉蓉三妹唱情歌 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.34
+    },
+    "连儿813💦 （独守孤城） - 快手直播": {
+      "url_count": 1,
+      "best_bw": 1.73
+    },
+    "酥妲己 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.18
+    },
+    "香草🤍 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 1.96
+    },
+    "🎐𓈒柒柒呀∗˚ - 快手直播": {
+      "url_count": 1,
+      "best_bw": 1.56
+    },
+    "霜降（主动私信你都是骗子 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.79
+    },
+    "馨馨吖 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.55
+    },
+    "🍇 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.41
+    },
+    "🖤 - 快手直播": {
+      "url_count": 1,
+      "best_bw": 2.0
+    },
+    "浙江公共新闻": {
+      "url_count": 2,
+      "best_bw": 1.09
+    },
+    "浙江经视": {
+      "url_count": 1,
+      "best_bw": 0.96
+    },
     "CCTV-风云剧场": {
       "url_count": 1,
       "best_bw": 2.16
@@ -1973,10 +3136,6 @@
       "url_count": 1,
       "best_bw": 0.54
     },
-    "怀仁综合": {
-      "url_count": 1,
-      "best_bw": 1.33
-    },
     "春晚1984": {
       "url_count": 1,
       "best_bw": 0.25
@@ -1984,14 +3143,6 @@
     "上虞文化影视": {
       "url_count": 1,
       "best_bw": 1.04
-    },
-    "安徽经视": {
-      "url_count": 1,
-      "best_bw": 1.23
-    },
-    "湖南卫视": {
-      "url_count": 9,
-      "best_bw": 2.83
     },
     "浙江卫视": {
       "url_count": 18,
@@ -2009,17 +3160,9 @@
       "url_count": 3,
       "best_bw": 1.48
     },
-    "CCTV-2": {
-      "url_count": 9,
-      "best_bw": 2.24
-    },
     "广西卫视": {
       "url_count": 6,
       "best_bw": 3.07
-    },
-    "Fujian Children's Channel": {
-      "url_count": 1,
-      "best_bw": 1.92
     },
     "Guizhou TV (2160p)": {
       "url_count": 1,
@@ -2033,10 +3176,6 @@
       "url_count": 1,
       "best_bw": 0.06
     },
-    "Discovering China": {
-      "url_count": 1,
-      "best_bw": 0.13
-    },
     "DAAI TV": {
       "url_count": 1,
       "best_bw": 0.03
@@ -2045,10 +3184,6 @@
       "url_count": 1,
       "best_bw": 2.02
     },
-    "DHA": {
-      "url_count": 1,
-      "best_bw": 0.64
-    },
     "Good TV": {
       "url_count": 1,
       "best_bw": 0.95
@@ -2056,10 +3191,6 @@
     "Yanbian Cinese Comprehensive Channel": {
       "url_count": 1,
       "best_bw": 0.03
-    },
-    "河北都市": {
-      "url_count": 1,
-      "best_bw": 1.3
     },
     "固镇影视频道": {
       "url_count": 1,
@@ -2092,10 +3223,6 @@
     "Bloomberg TV Asia": {
       "url_count": 1,
       "best_bw": 0.05
-    },
-    "党建新闻": {
-      "url_count": 1,
-      "best_bw": 0.51
     },
     "CGTN法语": {
       "url_count": 1,
@@ -2133,10 +3260,6 @@
       "url_count": 1,
       "best_bw": 0.85
     },
-    "邢台综合": {
-      "url_count": 1,
-      "best_bw": 1.54
-    },
     "云南卫视": {
       "url_count": 8,
       "best_bw": 1.76
@@ -2148,18 +3271,6 @@
     "江苏卫视": {
       "url_count": 6,
       "best_bw": 2.27
-    },
-    "句容影院": {
-      "url_count": 1,
-      "best_bw": 0.65
-    },
-    "松原新闻综合": {
-      "url_count": 1,
-      "best_bw": 1.0
-    },
-    "农安新闻综合": {
-      "url_count": 1,
-      "best_bw": 1.04
     },
     "Baicheng TV [Geo-blocked]": {
       "url_count": 1,
@@ -2201,14 +3312,6 @@
       "url_count": 1,
       "best_bw": 2.11
     },
-    "广东卫视4K超高清": {
-      "url_count": 1,
-      "best_bw": 2.3
-    },
-    "梅州客家生活": {
-      "url_count": 1,
-      "best_bw": 2.29
-    },
     "汕头综合": {
       "url_count": 1,
       "best_bw": 2.8
@@ -2228,10 +3331,6 @@
     "深圳都市频道": {
       "url_count": 1,
       "best_bw": 2.15
-    },
-    "开化新闻综合": {
-      "url_count": 2,
-      "best_bw": 1.2
     },
     "余姚新闻综合": {
       "url_count": 2,
@@ -2265,10 +3364,6 @@
       "url_count": 1,
       "best_bw": 1.38
     },
-    "浙江公共新闻": {
-      "url_count": 2,
-      "best_bw": 1.23
-    },
     "浙江": {
       "url_count": 1,
       "best_bw": 1.23
@@ -2288,10 +3383,6 @@
     "Big Tits": {
       "url_count": 1,
       "best_bw": 0.74
-    },
-    "Gangbang": {
-      "url_count": 1,
-      "best_bw": 0.68
     },
     "Gay": {
       "url_count": 1,
@@ -2313,17 +3404,9 @@
       "url_count": 2,
       "best_bw": 2.01
     },
-    "BTV卡酷": {
-      "url_count": 1,
-      "best_bw": 1.84
-    },
     "春晚1996": {
       "url_count": 1,
       "best_bw": 0.14
-    },
-    "春晚1986": {
-      "url_count": 1,
-      "best_bw": 0.23
     },
     "春晚1985": {
       "url_count": 1,
@@ -2345,10 +3428,6 @@
       "url_count": 1,
       "best_bw": 0.12
     },
-    "春晚2013": {
-      "url_count": 1,
-      "best_bw": 0.11
-    },
     "怀仁综合频道": {
       "url_count": 1,
       "best_bw": 1.33
@@ -2356,14 +3435,6 @@
     "动作影院": {
       "url_count": 1,
       "best_bw": 2.61
-    },
-    "浙江留学": {
-      "url_count": 1,
-      "best_bw": 1.34
-    },
-    "广州新闻": {
-      "url_count": 1,
-      "best_bw": 1.33
     },
     "胡图图 - 不暴力不收米": {
       "url_count": 1,
@@ -2409,17 +3480,9 @@
       "url_count": 1,
       "best_bw": 0.83
     },
-    "开化国家公园": {
-      "url_count": 3,
-      "best_bw": 2.41
-    },
     "赣州新闻综合": {
       "url_count": 1,
       "best_bw": 1.01
-    },
-    "岳西综合": {
-      "url_count": 1,
-      "best_bw": 1.04
     },
     "金川新闻综合": {
       "url_count": 3,
@@ -2428,10 +3491,6 @@
     "广安新闻综合": {
       "url_count": 1,
       "best_bw": 1.25
-    },
-    "塔城一套": {
-      "url_count": 1,
-      "best_bw": 1.28
     },
     "太谷新闻综合": {
       "url_count": 3,
@@ -2469,10 +3528,6 @@
       "url_count": 1,
       "best_bw": 0.03
     },
-    "Setanta Sports 3": {
-      "url_count": 1,
-      "best_bw": 0.75
-    },
     "反叛的鲁路修": {
       "url_count": 1,
       "best_bw": 3.99
@@ -2500,10 +3555,6 @@
     "东南卫视": {
       "url_count": 5,
       "best_bw": 2.5
-    },
-    "CCTV-9": {
-      "url_count": 7,
-      "best_bw": 2.88
     },
     "湖北卫视": {
       "url_count": 5,
@@ -2605,10 +3656,6 @@
       "url_count": 1,
       "best_bw": 2.28
     },
-    "璧山综合频道": {
-      "url_count": 1,
-      "best_bw": 2.14
-    },
     "德格综合": {
       "url_count": 1,
       "best_bw": 1.52
@@ -2640,10 +3687,6 @@
     "双阳综合": {
       "url_count": 1,
       "best_bw": 1.69
-    },
-    "CGN中文": {
-      "url_count": 1,
-      "best_bw": 1.03
     },
     "Banijay Mr Bean Animé": {
       "url_count": 1,
@@ -2680,10 +3723,6 @@
     "Prima Sport Czechia": {
       "url_count": 1,
       "best_bw": 1.25
-    },
-    "Cine Romantico": {
-      "url_count": 1,
-      "best_bw": 0.05
     },
     "Persiana Iranian": {
       "url_count": 1,
@@ -2745,10 +3784,6 @@
       "url_count": 1,
       "best_bw": 1.41
     },
-    "湖南娱乐频道": {
-      "url_count": 1,
-      "best_bw": 0.7
-    },
     "九台": {
       "url_count": 1,
       "best_bw": 0.72
@@ -2777,10 +3812,6 @@
       "url_count": 8,
       "best_bw": 3.44
     },
-    "山西公共": {
-      "url_count": 1,
-      "best_bw": 1.98
-    },
     "CCTV-6": {
       "url_count": 5,
       "best_bw": 2.96
@@ -2805,10 +3836,6 @@
       "url_count": 1,
       "best_bw": 2.0
     },
-    "岭南戏曲": {
-      "url_count": 2,
-      "best_bw": 2.0
-    },
     "广东体育（深圳）": {
       "url_count": 1,
       "best_bw": 3.5
@@ -2817,23 +3844,11 @@
       "url_count": 2,
       "best_bw": 3.77
     },
-    "梅州综合": {
-      "url_count": 1,
-      "best_bw": 2.01
-    },
-    "河源综合": {
-      "url_count": 1,
-      "best_bw": 1.96
-    },
     "海南卫视": {
       "url_count": 4,
       "best_bw": 2.33
     },
     "湛江新闻综合": {
-      "url_count": 1,
-      "best_bw": 2.01
-    },
-    "电视指南": {
       "url_count": 1,
       "best_bw": 2.01
     },
@@ -2860,10 +3875,6 @@
     "湖南国际": {
       "url_count": 1,
       "best_bw": 0.49
-    },
-    "BRTV纪实科教": {
-      "url_count": 1,
-      "best_bw": 0.9
     },
     "北京卡酷少儿": {
       "url_count": 3,
@@ -2897,10 +3908,6 @@
       "url_count": 1,
       "best_bw": 1.69
     },
-    "刘德华专场": {
-      "url_count": 1,
-      "best_bw": 0.91
-    },
     "元气少女缘结神": {
       "url_count": 1,
       "best_bw": 2.89
@@ -2908,14 +3915,6 @@
     "动作片系列": {
       "url_count": 1,
       "best_bw": 1.23
-    },
-    "动画片系列": {
-      "url_count": 1,
-      "best_bw": 1.02
-    },
-    "全职猎人": {
-      "url_count": 1,
-      "best_bw": 3.9
     },
     "古天乐专场": {
       "url_count": 1,
@@ -2925,10 +3924,6 @@
       "url_count": 1,
       "best_bw": 2.03
     },
-    "厨神小当家": {
-      "url_count": 1,
-      "best_bw": 1.88
-    },
     "吴京专场": {
       "url_count": 1,
       "best_bw": 0.92
@@ -2936,10 +3931,6 @@
     "名侦探柯南": {
       "url_count": 1,
       "best_bw": 1.81
-    },
-    "周星驰专场": {
-      "url_count": 1,
-      "best_bw": 1.03
     },
     "吴镇宇专场": {
       "url_count": 1,
@@ -2993,10 +3984,6 @@
       "url_count": 1,
       "best_bw": 1.01
     },
-    "尸兄": {
-      "url_count": 1,
-      "best_bw": 2.79
-    },
     "张卫健专场": {
       "url_count": 1,
       "best_bw": 2.33
@@ -3025,10 +4012,6 @@
       "url_count": 1,
       "best_bw": 1.69
     },
-    "惊悚片系列": {
-      "url_count": 1,
-      "best_bw": 2.13
-    },
     "斯坦森专场": {
       "url_count": 1,
       "best_bw": 1.45
@@ -3049,17 +4032,9 @@
       "url_count": 1,
       "best_bw": 2.32
     },
-    "星球片系列": {
-      "url_count": 1,
-      "best_bw": 1.18
-    },
     "李连杰专场": {
       "url_count": 1,
       "best_bw": 1.13
-    },
-    "日语专场": {
-      "url_count": 1,
-      "best_bw": 1.84
     },
     "成龙历险记": {
       "url_count": 1,
@@ -3112,18 +4087,6 @@
     "游戏王": {
       "url_count": 1,
       "best_bw": 2.08
-    },
-    "海贼王": {
-      "url_count": 1,
-      "best_bw": 2.26
-    },
-    "热舞": {
-      "url_count": 1,
-      "best_bw": 2.04
-    },
-    "犯罪片系列": {
-      "url_count": 1,
-      "best_bw": 1.23
     },
     "狮子王": {
       "url_count": 1,
@@ -3185,18 +4148,6 @@
       "url_count": 1,
       "best_bw": 2.15
     },
-    "英雄联盟": {
-      "url_count": 1,
-      "best_bw": 2.05
-    },
-    "虫师": {
-      "url_count": 1,
-      "best_bw": 1.89
-    },
-    "贺岁片系列": {
-      "url_count": 1,
-      "best_bw": 1.16
-    },
     "谍战片系列": {
       "url_count": 1,
       "best_bw": 2.13
@@ -3253,10 +4204,6 @@
       "url_count": 1,
       "best_bw": 0.11
     },
-    "东森购物3": {
-      "url_count": 1,
-      "best_bw": 0.13
-    },
     "音乐小石榴": {
       "url_count": 1,
       "best_bw": 1.34
@@ -3300,10 +4247,6 @@
     "39为菜 - 虎牙直播": {
       "url_count": 1,
       "best_bw": 2.39
-    },
-    "AK北慕-国一露娜 - 虎牙直播": {
-      "url_count": 1,
-      "best_bw": 1.92
     },
     "魔法少女": {
       "url_count": 1,
@@ -3401,10 +4344,6 @@
       "url_count": 1,
       "best_bw": 1.22
     },
-    "VG丶762 - 人生无常啊啊啊啊": {
-      "url_count": 1,
-      "best_bw": 2.06
-    },
     "Up-疏尘【超白版】 - 虎牙直播": {
       "url_count": 1,
       "best_bw": 2.42
@@ -3416,10 +4355,6 @@
     "huya丶寒星 - 虎牙直播": {
       "url_count": 1,
       "best_bw": 1.55
-    },
-    "expro食物 - 妹jor比赛日": {
-      "url_count": 1,
-      "best_bw": 1.89
     },
     "bulaQoQ - 妹JOR3进入附加赛阶段六点开打生食局！": {
       "url_count": 1,
@@ -3478,10 +4413,6 @@
       "best_bw": 1.98
     },
     "兔子璐璐 - 双鬼拍门（死鬼）": {
-      "url_count": 1,
-      "best_bw": 1.3
-    },
-    "冷少icon - 沉浸式备战cdec~": {
       "url_count": 1,
       "best_bw": 1.3
     },
@@ -3545,10 +4476,6 @@
       "url_count": 1,
       "best_bw": 1.75
     },
-    "地下城与勇士手游官方 - DNFU嘉年华直播盛典，玩点新动作！": {
-      "url_count": 1,
-      "best_bw": 2.36
-    },
     "垫底辣妹QvQ - 虎牙直播": {
       "url_count": 1,
       "best_bw": 2.17
@@ -3604,10 +4531,6 @@
     "小豹子【豹豹黄】 - 虎牙直播": {
       "url_count": 1,
       "best_bw": 1.32
-    },
-    "小柒是超级大帅Bi - 第一视角解说一歪云弈杯！！！": {
-      "url_count": 1,
-      "best_bw": 1.62
     },
     "小铭XiaoMing阿 - 【小铭】又年轻了几岁": {
       "url_count": 1,
@@ -3721,21 +4644,9 @@
       "url_count": 1,
       "best_bw": 1.99
     },
-    "朝朝-798 - 虎牙直播": {
-      "url_count": 1,
-      "best_bw": 3.02
-    },
     "欧根er - 今晚19:00水友赛开始！王者万象棋": {
       "url_count": 1,
       "best_bw": 1.96
-    },
-    "火星包 - 你好 火星包！": {
-      "url_count": 1,
-      "best_bw": 1.63
-    },
-    "狂鸟丶单身狗-90327 - 虎牙直播": {
-      "url_count": 1,
-      "best_bw": 1.6
     },
     "洞主丨歌神洞庭湖 - 欢乐时光已经开始了！": {
       "url_count": 1,
@@ -3756,10 +4667,6 @@
     "王大谋QoQ - 出趟门~晚点见啵啵": {
       "url_count": 1,
       "best_bw": 2.03
-    },
-    "椰汁糕冬瓜强 - 妹3正赛日-淘汰日": {
-      "url_count": 1,
-      "best_bw": 4.06
     },
     "王拉奇 - 【小奶团】小杀一会": {
       "url_count": 1,
@@ -3792,10 +4699,6 @@
     "老实人sask - 虎牙直播": {
       "url_count": 1,
       "best_bw": 0.96
-    },
-    "老唐-斯诺克 - 虎牙直播": {
-      "url_count": 1,
-      "best_bw": 1.16
     },
     "神机小诸葛 - 《军棋》最强点阵最牛讲棋！": {
       "url_count": 1,
@@ -3909,10 +4812,6 @@
       "url_count": 1,
       "best_bw": 3.27
     },
-    "阿福Afuuu - 【双倍】 江北顾间": {
-      "url_count": 1,
-      "best_bw": 2.49
-    },
     "陈子豪 - 虎牙直播": {
       "url_count": 1,
       "best_bw": 1.27
@@ -3928,10 +4827,6 @@
     "高冷男神钱小佳 - 虎牙直播": {
       "url_count": 1,
       "best_bw": 0.94
-    },
-    "靓旭 - 世纪大活！上二十亿！！": {
-      "url_count": 1,
-      "best_bw": 1.65
     },
     "集梦阿布【18】戒酒 - 虎牙直播": {
       "url_count": 1,
@@ -3973,10 +4868,6 @@
       "url_count": 1,
       "best_bw": 0.13
     },
-    "春晚2005": {
-      "url_count": 1,
-      "best_bw": 0.41
-    },
     "春晚2001": {
       "url_count": 1,
       "best_bw": 0.55
@@ -4005,10 +4896,6 @@
       "url_count": 1,
       "best_bw": 1.43
     },
-    "舒兰新闻综合": {
-      "url_count": 2,
-      "best_bw": 1.39
-    },
     "龙井综合": {
       "url_count": 1,
       "best_bw": 0.94
@@ -4020,10 +4907,6 @@
     "河南法制": {
       "url_count": 1,
       "best_bw": 2.28
-    },
-    "山东教育": {
-      "url_count": 1,
-      "best_bw": 2.16
     },
     "黑龙江影视": {
       "url_count": 1,
@@ -4037,10 +4920,6 @@
       "url_count": 1,
       "best_bw": 2.81
     },
-    "寿县综合": {
-      "url_count": 1,
-      "best_bw": 0.91
-    },
     "@舔炉解说（微区最强老年太乙） - 核爆太乙满血瞬杀一切C位？沉浸式极致暴力美学，3分钟必秒人发育思教学！": {
       "url_count": 1,
       "best_bw": 3.46
@@ -4048,10 +4927,6 @@
     "乱斗陀螺王–今井 - 直播间能上10个人吗？陀螺专场！": {
       "url_count": 1,
       "best_bw": 3.29
-    },
-    "东丰": {
-      "url_count": 1,
-      "best_bw": 1.37
     },
     "Blowjob": {
       "url_count": 1,
@@ -4068,10 +4943,6 @@
     "台州新闻": {
       "url_count": 1,
       "best_bw": 1.28
-    },
-    "丰宁综合频道": {
-      "url_count": 1,
-      "best_bw": 0.95
     },
     "任丘综合": {
       "url_count": 1,
@@ -4104,10 +4975,6 @@
     "小糯米🫦 （暗区破译官）👙 - 三角洲大红等你来破译♥️": {
       "url_count": 1,
       "best_bw": 0.5
-    },
-    "邢台生活": {
-      "url_count": 1,
-      "best_bw": 1.54
     },
     "羽墨橘忆 - 生锈的感情又逢雨天": {
       "url_count": 1,
@@ -4165,10 +5032,6 @@
       "url_count": 1,
       "best_bw": 0.86
     },
-    "云和新闻综合": {
-      "url_count": 2,
-      "best_bw": 0.99
-    },
     "余姚姚江文化": {
       "url_count": 3,
       "best_bw": 1.55
@@ -4209,10 +5072,6 @@
       "url_count": 1,
       "best_bw": 1.76
     },
-    "未命名频道": {
-      "url_count": 32,
-      "best_bw": 0.35
-    },
     "泊栩 - 校园跑雷岚丨输一把直接骂": {
       "url_count": 1,
       "best_bw": 0.79
@@ -4245,10 +5104,6 @@
       "url_count": 1,
       "best_bw": 1.53
     },
-    "句容影视频道": {
-      "url_count": 1,
-      "best_bw": 0.59
-    },
     "武进生活频道": {
       "url_count": 1,
       "best_bw": 2.47
@@ -4261,14 +5116,6 @@
       "url_count": 1,
       "best_bw": 0.95
     },
-    "Hunan Economy Channel": {
-      "url_count": 1,
-      "best_bw": 1.23
-    },
-    "长春文旅体育": {
-      "url_count": 1,
-      "best_bw": 1.05
-    },
     "通化县": {
       "url_count": 1,
       "best_bw": 0.86
@@ -4276,10 +5123,6 @@
     "that’s 70s": {
       "url_count": 1,
       "best_bw": 0.34
-    },
-    "内蒙古卫视": {
-      "url_count": 5,
-      "best_bw": 1.38
     },
     "澳门Macau": {
       "url_count": 1,
@@ -4301,10 +5144,6 @@
       "url_count": 1,
       "best_bw": 0.99
     },
-    "NTD TV Asia-Pacific": {
-      "url_count": 1,
-      "best_bw": 0.08
-    },
     "浙江民生": {
       "url_count": 4,
       "best_bw": 1.13
@@ -4321,10 +5160,6 @@
       "url_count": 2,
       "best_bw": 0.63
     },
-    "铜梁综合": {
-      "url_count": 2,
-      "best_bw": 1.67
-    },
     "滦平新闻": {
       "url_count": 1,
       "best_bw": 1.71
@@ -4332,10 +5167,6 @@
     "汾西综合": {
       "url_count": 2,
       "best_bw": 0.92
-    },
-    "夹江新闻综合": {
-      "url_count": 3,
-      "best_bw": 1.24
     },
     "春晚1988": {
       "url_count": 1,
@@ -4345,17 +5176,9 @@
       "url_count": 1,
       "best_bw": 1.0
     },
-    "河南公共": {
-      "url_count": 1,
-      "best_bw": 3.14
-    },
     "上海卫视": {
       "url_count": 1,
       "best_bw": 2.13
-    },
-    "CCTV-1": {
-      "url_count": 8,
-      "best_bw": 2.44
     },
     "小娟大王 - 小娟正在直播": {
       "url_count": 1,
@@ -4421,10 +5244,6 @@
       "url_count": 1,
       "best_bw": 0.68
     },
-    "淮北新闻频道": {
-      "url_count": 1,
-      "best_bw": 1.44
-    },
     "方糖跑刀 - 绝活盾勇闯航天": {
       "url_count": 1,
       "best_bw": 0.87
@@ -4436,14 +5255,6 @@
     "荆门新闻综合": {
       "url_count": 2,
       "best_bw": 1.54
-    },
-    "襄阳经济生活": {
-      "url_count": 1,
-      "best_bw": 1.16
-    },
-    "雅安雨城频道": {
-      "url_count": 1,
-      "best_bw": 0.73
     },
     "金堂电视台": {
       "url_count": 1,
@@ -4461,17 +5272,9 @@
       "url_count": 1,
       "best_bw": 0.93
     },
-    "邵武新闻频道": {
-      "url_count": 1,
-      "best_bw": 0.75
-    },
     "晋江市电视台": {
       "url_count": 1,
       "best_bw": 1.52
-    },
-    "临夏市电视台": {
-      "url_count": 1,
-      "best_bw": 1.34
     },
     "玉门综合频道": {
       "url_count": 1,
@@ -4489,10 +5292,6 @@
       "url_count": 1,
       "best_bw": 0.48
     },
-    "无线新闻台": {
-      "url_count": 1,
-      "best_bw": 0.47
-    },
     "AT-X（アニメシアターX）": {
       "url_count": 1,
       "best_bw": 0.5
@@ -4500,10 +5299,6 @@
     "好消息综合": {
       "url_count": 1,
       "best_bw": 1.09
-    },
-    "CCTV-老故事": {
-      "url_count": 1,
-      "best_bw": 0.33
     },
     "NickToons Brasil": {
       "url_count": 1,
@@ -4520,10 +5315,6 @@
     "GSTV（宝石専門ch）": {
       "url_count": 1,
       "best_bw": 1.19
-    },
-    "乌海都市生活": {
-      "url_count": 1,
-      "best_bw": 1.05
     },
     "EBS 1TV": {
       "url_count": 1,
@@ -4544,10 +5335,6 @@
     "NTD TV": {
       "url_count": 1,
       "best_bw": 0.08
-    },
-    "RTHK TV 31 (1080p) [Geo-blocked]": {
-      "url_count": 1,
-      "best_bw": 1.24
     },
     "梅河口综合": {
       "url_count": 1,
@@ -4577,10 +5364,6 @@
       "url_count": 2,
       "best_bw": 1.22
     },
-    "沐川综合": {
-      "url_count": 1,
-      "best_bw": 1.34
-    },
     "CCTV-13": {
       "url_count": 6,
       "best_bw": 3.03
@@ -4593,14 +5376,6 @@
       "url_count": 1,
       "best_bw": 0.79
     },
-    "春晚2006": {
-      "url_count": 1,
-      "best_bw": 0.34
-    },
-    "春晚2021": {
-      "url_count": 1,
-      "best_bw": 0.3
-    },
     "金鹰卡通": {
       "url_count": 3,
       "best_bw": 3.11
@@ -4608,10 +5383,6 @@
     "Genius Go Go Go": {
       "url_count": 1,
       "best_bw": 0.12
-    },
-    "Colors Cineplex": {
-      "url_count": 1,
-      "best_bw": 0.11
     },
     "中视新闻": {
       "url_count": 1,
@@ -4689,10 +5460,6 @@
       "url_count": 1,
       "best_bw": 1.67
     },
-    "小龙女【忧郁集团】 - 快手直播": {
-      "url_count": 1,
-      "best_bw": 1.84
-    },
     "恬恬 - 快手直播": {
       "url_count": 1,
       "best_bw": 1.74
@@ -4765,17 +5532,9 @@
       "url_count": 3,
       "best_bw": 1.15
     },
-    "磐石综合": {
-      "url_count": 1,
-      "best_bw": 1.19
-    },
     "东方卫视4K超高清": {
       "url_count": 1,
       "best_bw": 1.03
-    },
-    "30A Television Channel": {
-      "url_count": 1,
-      "best_bw": 1.81
     },
     "30A Sidewalks": {
       "url_count": 1,
@@ -4792,10 +5551,6 @@
     "霍山综合": {
       "url_count": 1,
       "best_bw": 0.82
-    },
-    "港台电视32": {
-      "url_count": 1,
-      "best_bw": 0.04
     },
     "CTi Entertainment": {
       "url_count": 1,
@@ -4837,10 +5592,6 @@
       "url_count": 1,
       "best_bw": 1.05
     },
-    "新昌生活": {
-      "url_count": 1,
-      "best_bw": 0.73
-    },
     "嵊泗新闻综合": {
       "url_count": 1,
       "best_bw": 0.66
@@ -4856,10 +5607,6 @@
     "武进生活": {
       "url_count": 1,
       "best_bw": 2.26
-    },
-    "苍南新闻综合": {
-      "url_count": 2,
-      "best_bw": 0.87
     },
     "Fetish": {
       "url_count": 1,
@@ -4904,10 +5651,6 @@
     "CaT（三角洲行动） - 巴克什刽子手/ 张姐带你把把百万撤离/四幻神的掌控者": {
       "url_count": 1,
       "best_bw": 0.55
-    },
-    "浙江卫视4K超高清": {
-      "url_count": 1,
-      "best_bw": 1.37
     },
     "金华新闻综合": {
       "url_count": 1,
@@ -4973,10 +5716,6 @@
       "url_count": 1,
       "best_bw": 0.86
     },
-    "辽宁生活": {
-      "url_count": 1,
-      "best_bw": 1.71
-    },
     "HOY77": {
       "url_count": 1,
       "best_bw": 0.04
@@ -5017,10 +5756,6 @@
       "url_count": 1,
       "best_bw": 0.3
     },
-    "四川卫视": {
-      "url_count": 7,
-      "best_bw": 3.33
-    },
     "超级洛鱼 - 有哥哥可以点点展馆嘛": {
       "url_count": 1,
       "best_bw": 0.55
@@ -5041,25 +5776,13 @@
       "url_count": 1,
       "best_bw": 2.82
     },
-    "中山综合": {
-      "url_count": 1,
-      "best_bw": 2.04
-    },
     "金铲铲小鸡（天使之王） - 金铲铲跑刀王": {
       "url_count": 1,
       "best_bw": 2.89
     },
-    "徐州公共频道": {
-      "url_count": 1,
-      "best_bw": 1.77
-    },
     "武义新闻综合": {
       "url_count": 3,
       "best_bw": 1.19
-    },
-    "铜陵新闻综合": {
-      "url_count": 1,
-      "best_bw": 1.72
     },
     "妙妙大王（永劫无间） - 野排大王/国一沈妙/灯牌上号一直打/有问必答": {
       "url_count": 1,
@@ -5121,10 +5844,6 @@
       "url_count": 1,
       "best_bw": 1.35
     },
-    "巴音郭楞州维吾尔语": {
-      "url_count": 1,
-      "best_bw": 0.8
-    },
     "奇台综合频道": {
       "url_count": 1,
       "best_bw": 1.75
@@ -5152,10 +5871,6 @@
     "锦州教育频道": {
       "url_count": 1,
       "best_bw": 1.29
-    },
-    "PBS Kids Hawaii": {
-      "url_count": 1,
-      "best_bw": 0.07
     },
     "TITV": {
       "url_count": 1,
@@ -5197,29 +5912,13 @@
       "url_count": 1,
       "best_bw": 0.66
     },
-    "STUDIO": {
-      "url_count": 1,
-      "best_bw": 1.92
-    },
-    "Guangzhou TV": {
-      "url_count": 1,
-      "best_bw": 1.24
-    },
     "Kangba TV": {
       "url_count": 1,
       "best_bw": 1.14
     },
-    "Xinjiang TV 8": {
-      "url_count": 1,
-      "best_bw": 1.77
-    },
     "春晚2024": {
       "url_count": 1,
       "best_bw": 0.64
-    },
-    "湖南经视": {
-      "url_count": 2,
-      "best_bw": 0.99
     },
     "福州少儿": {
       "url_count": 1,
@@ -5237,10 +5936,6 @@
       "url_count": 1,
       "best_bw": 0.73
     },
-    "Compilation": {
-      "url_count": 1,
-      "best_bw": 0.78
-    },
     "Cuckold": {
       "url_count": 1,
       "best_bw": 0.79
@@ -5257,10 +5952,6 @@
       "url_count": 1,
       "best_bw": 0.97
     },
-    "余姚综合": {
-      "url_count": 3,
-      "best_bw": 1.2
-    },
     "龙泉新闻综合": {
       "url_count": 1,
       "best_bw": 0.54
@@ -5273,21 +5964,9 @@
       "url_count": 1,
       "best_bw": 0.1
     },
-    "春晚2000": {
-      "url_count": 1,
-      "best_bw": 0.09
-    },
-    "春晚2004": {
-      "url_count": 1,
-      "best_bw": 0.12
-    },
     "春晚2017": {
       "url_count": 1,
       "best_bw": 0.13
-    },
-    "NTD TV China": {
-      "url_count": 1,
-      "best_bw": 0.04
     },
     "泸县综合频道": {
       "url_count": 1,
@@ -5332,10 +6011,6 @@
     "音乐Fans小琼": {
       "url_count": 1,
       "best_bw": 1.67
-    },
-    "音乐Wu哥": {
-      "url_count": 1,
-      "best_bw": 1.57
     },
     "黑糖音乐秀": {
       "url_count": 1,
@@ -5413,10 +6088,6 @@
       "url_count": 1,
       "best_bw": 0.23
     },
-    "オリコンニュース": {
-      "url_count": 1,
-      "best_bw": 0.17
-    },
     "草莓🍓 - 快手直播": {
       "url_count": 1,
       "best_bw": 2.03
@@ -5449,10 +6120,6 @@
       "url_count": 1,
       "best_bw": 0.66
     },
-    "辽宁经济": {
-      "url_count": 1,
-      "best_bw": 1.68
-    },
     "30A Darcizzle Offshore": {
       "url_count": 1,
       "best_bw": 1.5
@@ -5460,10 +6127,6 @@
     "辽宁公共": {
       "url_count": 1,
       "best_bw": 1.95
-    },
-    "Nothing Scripted": {
-      "url_count": 1,
-      "best_bw": 1.18
     },
     "长春综合": {
       "url_count": 1,
@@ -5577,10 +6240,6 @@
       "url_count": 1,
       "best_bw": 2.04
     },
-    "咸丰新闻综合": {
-      "url_count": 1,
-      "best_bw": 0.9
-    },
     "固镇综合": {
       "url_count": 1,
       "best_bw": 1.73
@@ -5621,25 +6280,13 @@
       "url_count": 1,
       "best_bw": 0.53
     },
-    "行唐综合频道": {
-      "url_count": 1,
-      "best_bw": 2.79
-    },
     "Mnet": {
       "url_count": 1,
       "best_bw": 0.58
     },
-    "澳视澳门": {
-      "url_count": 1,
-      "best_bw": 0.72
-    },
     "PBS Kids Alaska": {
       "url_count": 1,
       "best_bw": 0.22
-    },
-    "국민방송": {
-      "url_count": 1,
-      "best_bw": 0.73
     },
     "Persiana Junior": {
       "url_count": 1,
@@ -5660,10 +6307,6 @@
     "FIFA+": {
       "url_count": 1,
       "best_bw": 0.04
-    },
-    "TNT Sports Premium Argentina": {
-      "url_count": 1,
-      "best_bw": 2.7
     },
     "Hallmark Movies & More": {
       "url_count": 1,
@@ -5713,10 +6356,6 @@
       "url_count": 1,
       "best_bw": 0.1
     },
-    "安徽卫视": {
-      "url_count": 10,
-      "best_bw": 2.99
-    },
     "星空卫视": {
       "url_count": 1,
       "best_bw": 2.06
@@ -5736,10 +6375,6 @@
     "TVBE": {
       "url_count": 1,
       "best_bw": 1.66
-    },
-    "TVB 北京": {
-      "url_count": 1,
-      "best_bw": 1.28
     },
     "天映经典": {
       "url_count": 1,
@@ -5785,17 +6420,9 @@
       "url_count": 1,
       "best_bw": 0.95
     },
-    "上虞新商都": {
-      "url_count": 1,
-      "best_bw": 0.96
-    },
     "文成综合频道": {
       "url_count": 1,
       "best_bw": 1.07
-    },
-    "吉林市新闻综合": {
-      "url_count": 1,
-      "best_bw": 1.41
     },
     "CCTV-8": {
       "url_count": 4,
@@ -5817,10 +6444,6 @@
       "url_count": 1,
       "best_bw": 1.15
     },
-    "寰宇新闻": {
-      "url_count": 1,
-      "best_bw": 0.13
-    },
     "CCTV-怀旧剧场": {
       "url_count": 1,
       "best_bw": 0.89
@@ -5840,10 +6463,6 @@
     "磐石": {
       "url_count": 1,
       "best_bw": 1.5
-    },
-    "公主岭综合": {
-      "url_count": 1,
-      "best_bw": 1.51
     },
     "春晚2003": {
       "url_count": 1,
@@ -5965,14 +6584,6 @@
       "url_count": 1,
       "best_bw": 0.89
     },
-    "Hardcore": {
-      "url_count": 1,
-      "best_bw": 1.47
-    },
-    "湖南电影": {
-      "url_count": 1,
-      "best_bw": 0.63
-    },
     "周星驰电影": {
       "url_count": 1,
       "best_bw": 0.64
@@ -5984,10 +6595,6 @@
     "功夫电影": {
       "url_count": 1,
       "best_bw": 1.25
-    },
-    "妙手仁心": {
-      "url_count": 1,
-      "best_bw": 1.3
     },
     "战争电影": {
       "url_count": 1,
@@ -6004,10 +6611,6 @@
     "李连杰电影": {
       "url_count": 1,
       "best_bw": 0.9
-    },
-    "枪战电影": {
-      "url_count": 1,
-      "best_bw": 1.06
     },
     "电影战争片": {
       "url_count": 1,
@@ -6037,10 +6640,6 @@
       "url_count": 1,
       "best_bw": 1.42
     },
-    "陀枪师姐": {
-      "url_count": 1,
-      "best_bw": 1.66
-    },
     "西游记2": {
       "url_count": 1,
       "best_bw": 2.88
@@ -6061,10 +6660,6 @@
       "url_count": 1,
       "best_bw": 0.84
     },
-    "湖南都市": {
-      "url_count": 2,
-      "best_bw": 1.21
-    },
     "遂昌综合频道": {
       "url_count": 1,
       "best_bw": 0.74
@@ -6072,10 +6667,6 @@
     "无锡 电视": {
       "url_count": 1,
       "best_bw": 2.66
-    },
-    "内江综合频道": {
-      "url_count": 1,
-      "best_bw": 1.05
     },
     "乐至综合": {
       "url_count": 2,
@@ -6101,10 +6692,6 @@
       "url_count": 2,
       "best_bw": 0.96
     },
-    "WCETV Digital Channel 31.8": {
-      "url_count": 1,
-      "best_bw": 0.12
-    },
     "广东卫视": {
       "url_count": 4,
       "best_bw": 1.94
@@ -6129,10 +6716,6 @@
       "url_count": 1,
       "best_bw": 0.07
     },
-    "廉江综合": {
-      "url_count": 1,
-      "best_bw": 0.93
-    },
     "安安（三角洲行动） - 史上最牛福之人": {
       "url_count": 1,
       "best_bw": 1.99
@@ -6149,10 +6732,6 @@
       "url_count": 1,
       "best_bw": 0.54
     },
-    "马鞍山科教生活": {
-      "url_count": 1,
-      "best_bw": 0.69
-    },
     "武汉新闻综合": {
       "url_count": 1,
       "best_bw": 0.76
@@ -6160,10 +6739,6 @@
     "恩施文旅": {
       "url_count": 1,
       "best_bw": 0.93
-    },
-    "叙州综合": {
-      "url_count": 1,
-      "best_bw": 2.56
     },
     "青神综合": {
       "url_count": 1,
@@ -6185,10 +6760,6 @@
       "url_count": 1,
       "best_bw": 0.08
     },
-    "PBS Kids Pacific": {
-      "url_count": 1,
-      "best_bw": 0.1
-    },
     "T Sports 7": {
       "url_count": 1,
       "best_bw": 0.25
@@ -6201,10 +6772,6 @@
       "url_count": 1,
       "best_bw": 0.75
     },
-    "FunBox": {
-      "url_count": 1,
-      "best_bw": 2.25
-    },
     "Goal TV": {
       "url_count": 1,
       "best_bw": 0.06
@@ -6212,10 +6779,6 @@
     "CEC汉语文化": {
       "url_count": 1,
       "best_bw": 0.9
-    },
-    "BRTV Kaku Childrens Channel": {
-      "url_count": 1,
-      "best_bw": 2.47
     },
     "Xinjiang TV 5": {
       "url_count": 1,
@@ -6425,14 +6988,6 @@
       "url_count": 1,
       "best_bw": 1.69
     },
-    "辉姐（上午7.28直播） - 快手直播": {
-      "url_count": 1,
-      "best_bw": 2.43
-    },
-    "🎐𓈒柒柒呀∗˚ - 快手直播": {
-      "url_count": 1,
-      "best_bw": 1.85
-    },
     "页鹿Gox - 快手直播": {
       "url_count": 1,
       "best_bw": 2.14
@@ -6441,17 +6996,9 @@
       "url_count": 1,
       "best_bw": 2.1
     },
-    "Siping TV": {
-      "url_count": 1,
-      "best_bw": 0.91
-    },
     "15zhoking（东东明星） - 尽心尽力回复好每一个弹幕": {
       "url_count": 1,
       "best_bw": 0.75
-    },
-    "宁波新闻综合": {
-      "url_count": 1,
-      "best_bw": 1.54
     },
     "拾秋（三角洲行动） - 极速流Az3跑刀教学天花板，1小时稳定500W纯币！": {
       "url_count": 1,
@@ -6461,17 +7008,9 @@
       "url_count": 1,
       "best_bw": 1.41
     },
-    "Asianet Movies": {
-      "url_count": 1,
-      "best_bw": 0.04
-    },
     "内江科教生活": {
       "url_count": 1,
       "best_bw": 1.08
-    },
-    "黑龙江少儿": {
-      "url_count": 1,
-      "best_bw": 1.35
     },
     "30A Music": {
       "url_count": 1,
@@ -6525,10 +7064,6 @@
       "url_count": 1,
       "best_bw": 1.1
     },
-    "晋城文化生活": {
-      "url_count": 1,
-      "best_bw": 1.47
-    },
     "长白山电视台": {
       "url_count": 2,
       "best_bw": 0.87
@@ -6565,10 +7100,6 @@
       "url_count": 1,
       "best_bw": 2.45
     },
-    "劲爆体育": {
-      "url_count": 1,
-      "best_bw": 0.92
-    },
     "鹿不二。 - 纳尼，跟我海斗技术一样糟糕": {
       "url_count": 1,
       "best_bw": 1.24
@@ -6576,10 +7107,6 @@
     "会东综合": {
       "url_count": 1,
       "best_bw": 1.79
-    },
-    "宝兴综合": {
-      "url_count": 1,
-      "best_bw": 0.65
     },
     "那坡综合": {
       "url_count": 1,
@@ -6593,10 +7120,6 @@
       "url_count": 1,
       "best_bw": 0.78
     },
-    "宝鸡新闻综合": {
-      "url_count": 1,
-      "best_bw": 1.11
-    },
     "CATCHPLAY电影台": {
       "url_count": 1,
       "best_bw": 0.48
@@ -6604,10 +7127,6 @@
     "锦州新闻综合": {
       "url_count": 1,
       "best_bw": 1.09
-    },
-    "澳门资讯": {
-      "url_count": 1,
-      "best_bw": 0.8
     },
     "ABN": {
       "url_count": 1,
@@ -6689,10 +7208,6 @@
       "url_count": 1,
       "best_bw": 0.91
     },
-    "ユーロニュース": {
-      "url_count": 1,
-      "best_bw": 0.85
-    },
     "春晚1994": {
       "url_count": 1,
       "best_bw": 0.37
@@ -6705,17 +7220,9 @@
       "url_count": 1,
       "best_bw": 1.09
     },
-    "汪清": {
-      "url_count": 1,
-      "best_bw": 1.04
-    },
     "NewsWorld": {
       "url_count": 1,
       "best_bw": 0.25
-    },
-    "九州・沖縄　街ネタ (情報／ワイドショー)": {
-      "url_count": 1,
-      "best_bw": 0.14
     },
     "演歌・歌謡": {
       "url_count": 1,
@@ -6728,14 +7235,6 @@
     "郭易辰 - 百强第一": {
       "url_count": 1,
       "best_bw": 1.22
-    },
-    "BRTV i生活": {
-      "url_count": 1,
-      "best_bw": 0.76
-    },
-    "永吉综合频道": {
-      "url_count": 1,
-      "best_bw": 0.75
     },
     "锡林郭勒盟一套": {
       "url_count": 1,
@@ -6752,10 +7251,6 @@
     "显陇（金铲铲） - 冲击1500分中，目前900分": {
       "url_count": 1,
       "best_bw": 0.68
-    },
-    "南京18生活": {
-      "url_count": 1,
-      "best_bw": 1.05
     },
     "Xiamen Star TV China": {
       "url_count": 1,
@@ -6801,10 +7296,6 @@
       "url_count": 1,
       "best_bw": 0.59
     },
-    "靖宇综合频道": {
-      "url_count": 1,
-      "best_bw": 0.78
-    },
     "冬阳pubg - 前职业回归/全程钢枪/全图追空头": {
       "url_count": 1,
       "best_bw": 0.89
@@ -6820,10 +7311,6 @@
     "玉山新闻综合": {
       "url_count": 1,
       "best_bw": 1.55
-    },
-    "喀什二套": {
-      "url_count": 1,
-      "best_bw": 1.8
     },
     "延边朝鲜语综合": {
       "url_count": 1,
@@ -6849,14 +7336,6 @@
       "url_count": 1,
       "best_bw": 1.71
     },
-    "祁门综合频道": {
-      "url_count": 1,
-      "best_bw": 0.82
-    },
-    "巴南综合频道": {
-      "url_count": 1,
-      "best_bw": 0.69
-    },
     "荣昌综合频道": {
       "url_count": 1,
       "best_bw": 1.67
@@ -6869,33 +7348,13 @@
       "url_count": 1,
       "best_bw": 0.32
     },
-    "Pet Club TV": {
-      "url_count": 2,
-      "best_bw": 1.27
-    },
     "枣强综合": {
       "url_count": 1,
       "best_bw": 2.08
     },
-    "TV조선2": {
-      "url_count": 1,
-      "best_bw": 0.97
-    },
     "EBS 2TV": {
       "url_count": 1,
       "best_bw": 0.93
-    },
-    "Minika Go": {
-      "url_count": 1,
-      "best_bw": 0.73
-    },
-    "春晚2025": {
-      "url_count": 1,
-      "best_bw": 0.08
-    },
-    "河北农民": {
-      "url_count": 1,
-      "best_bw": 1.42
     },
     "Close-Up China": {
       "url_count": 1,
@@ -6921,10 +7380,6 @@
       "url_count": 1,
       "best_bw": 0.59
     },
-    "凤凰香港": {
-      "url_count": 2,
-      "best_bw": 0.73
-    },
     "Sport2": {
       "url_count": 2,
       "best_bw": 0.72
@@ -6940,14 +7395,6 @@
     "Sky News Extra 1": {
       "url_count": 1,
       "best_bw": 1.34
-    },
-    "余杭综合频道": {
-      "url_count": 2,
-      "best_bw": 1.02
-    },
-    "苏州新闻综合": {
-      "url_count": 1,
-      "best_bw": 0.39
     },
     "广德新闻综合": {
       "url_count": 1,
@@ -6965,14 +7412,6 @@
       "url_count": 1,
       "best_bw": 0.6
     },
-    "SBS 스포츠": {
-      "url_count": 1,
-      "best_bw": 0.5
-    },
-    "PBS Kids": {
-      "url_count": 1,
-      "best_bw": 0.09
-    },
     "Taha TV": {
       "url_count": 1,
       "best_bw": 0.73
@@ -6980,10 +7419,6 @@
     "The Movie Club +2": {
       "url_count": 1,
       "best_bw": 0.31
-    },
-    "Arirang TV": {
-      "url_count": 1,
-      "best_bw": 1.43
     },
     "CGTN英文记录": {
       "url_count": 2,
@@ -6996,10 +7431,6 @@
     "长沙新闻频道": {
       "url_count": 1,
       "best_bw": 0.95
-    },
-    "广东民生": {
-      "url_count": 1,
-      "best_bw": 1.18
     },
     "CCTV-16": {
       "url_count": 4,
@@ -7016,10 +7447,6 @@
     "宜昌旅游生活": {
       "url_count": 1,
       "best_bw": 0.72
-    },
-    "余杭未来E频道": {
-      "url_count": 1,
-      "best_bw": 0.92
     },
     "衢江新闻综合": {
       "url_count": 3,
@@ -7040,10 +7467,6 @@
     "Guangdong TV America": {
       "url_count": 1,
       "best_bw": 0.27
-    },
-    "Brunette": {
-      "url_count": 1,
-      "best_bw": 1.09
     },
     "EBC Variety": {
       "url_count": 1,
@@ -7089,10 +7512,6 @@
       "url_count": 1,
       "best_bw": 2.76
     },
-    "沈腾专场": {
-      "url_count": 1,
-      "best_bw": 3.06
-    },
     "灾难片系列": {
       "url_count": 1,
       "best_bw": 2.67
@@ -7100,10 +7519,6 @@
     "神奇宝贝": {
       "url_count": 1,
       "best_bw": 3.08
-    },
-    "穿越片系列": {
-      "url_count": 1,
-      "best_bw": 3.51
     },
     "赛车专场": {
       "url_count": 1,
@@ -7125,10 +7540,6 @@
       "url_count": 1,
       "best_bw": 2.01
     },
-    "China en Vivo": {
-      "url_count": 1,
-      "best_bw": 0.02
-    },
     "洞头综合": {
       "url_count": 1,
       "best_bw": 1.0
@@ -7145,17 +7556,9 @@
       "url_count": 1,
       "best_bw": 0.03
     },
-    "ArirangTV": {
-      "url_count": 2,
-      "best_bw": 1.78
-    },
     "Big Dick": {
       "url_count": 1,
       "best_bw": 0.72
-    },
-    "Interracial": {
-      "url_count": 1,
-      "best_bw": 0.94
     },
     "Viva 美好購物1台": {
       "url_count": 1,
@@ -7193,10 +7596,6 @@
       "url_count": 1,
       "best_bw": 0.04
     },
-    "长子综合": {
-      "url_count": 1,
-      "best_bw": 1.29
-    },
     "兵团卫视": {
       "url_count": 2,
       "best_bw": 1.56
@@ -7212,10 +7611,6 @@
     "谍战电影": {
       "url_count": 1,
       "best_bw": 1.1
-    },
-    "浙江经视": {
-      "url_count": 1,
-      "best_bw": 1.15
     },
     "春晚2002": {
       "url_count": 1,
@@ -7281,29 +7676,9 @@
       "url_count": 1,
       "best_bw": 0.46
     },
-    "南京新闻综合": {
-      "url_count": 1,
-      "best_bw": 0.69
-    },
-    "BRTV文艺": {
-      "url_count": 1,
-      "best_bw": 0.86
-    },
-    "山歌": {
-      "url_count": 1,
-      "best_bw": 2.84
-    },
-    "动画大师姐": {
-      "url_count": 1,
-      "best_bw": 3.28
-    },
     "蚕豆电台": {
       "url_count": 1,
       "best_bw": 2.64
-    },
-    "饭拍": {
-      "url_count": 1,
-      "best_bw": 2.8
     },
     "甘肃卫视": {
       "url_count": 6,
@@ -7316,14 +7691,6 @@
     "云霄综合": {
       "url_count": 4,
       "best_bw": 2.49
-    },
-    "30A Golf Kingdom": {
-      "url_count": 1,
-      "best_bw": 1.8
-    },
-    "溧阳新闻综合": {
-      "url_count": 1,
-      "best_bw": 1.03
     },
     "山东少儿": {
       "url_count": 1,
@@ -7341,10 +7708,6 @@
       "url_count": 1,
       "best_bw": 1.06
     },
-    "山东卫视": {
-      "url_count": 4,
-      "best_bw": 1.03
-    },
     "柳河综合": {
       "url_count": 1,
       "best_bw": 0.54
@@ -7361,10 +7724,6 @@
       "url_count": 1,
       "best_bw": 2.68
     },
-    "广西新闻": {
-      "url_count": 1,
-      "best_bw": 0.96
-    },
     "阿拉善新闻综合": {
       "url_count": 1,
       "best_bw": 0.92
@@ -7380,10 +7739,6 @@
     "萧山生活": {
       "url_count": 2,
       "best_bw": 3.05
-    },
-    "CCTV-4 America": {
-      "url_count": 1,
-      "best_bw": 0.08
     },
     "之江纪录": {
       "url_count": 3,
@@ -7425,10 +7780,6 @@
       "url_count": 1,
       "best_bw": 0.68
     },
-    "甘肃移动电视": {
-      "url_count": 1,
-      "best_bw": 0.47
-    },
     "Zoo Moo": {
       "url_count": 1,
       "best_bw": 0.15
@@ -7444,10 +7795,6 @@
     "Arryadia": {
       "url_count": 1,
       "best_bw": 1.6
-    },
-    "VoA TV China": {
-      "url_count": 1,
-      "best_bw": 0.06
     },
     "音乐欣赏": {
       "url_count": 1,
@@ -7497,10 +7844,6 @@
       "url_count": 1,
       "best_bw": 0.89
     },
-    "Latina": {
-      "url_count": 1,
-      "best_bw": 1.24
-    },
     "福建雷神 - 全图找人钢/单人1v4/国服雷神/狙神": {
       "url_count": 1,
       "best_bw": 3.31
@@ -7516,10 +7859,6 @@
     "米糕（三角洲行动） - 绝密航天极速流单三摸红跑刀/大红点位跑刀教学": {
       "url_count": 1,
       "best_bw": 0.89
-    },
-    "POV": {
-      "url_count": 1,
-      "best_bw": 0.74
     },
     "兰溪新闻综合": {
       "url_count": 2,
@@ -7560,10 +7899,6 @@
     "CGTN Global Biz": {
       "url_count": 1,
       "best_bw": 0.11
-    },
-    "MILF": {
-      "url_count": 1,
-      "best_bw": 0.71
     },
     "都市": {
       "url_count": 1,
@@ -7609,10 +7944,6 @@
       "url_count": 2,
       "best_bw": 1.78
     },
-    "点掌财经": {
-      "url_count": 1,
-      "best_bw": 0.27
-    },
     "德化新闻综合": {
       "url_count": 1,
       "best_bw": 2.59
@@ -7649,10 +7980,6 @@
       "url_count": 1,
       "best_bw": 0.23
     },
-    "都安综合": {
-      "url_count": 1,
-      "best_bw": 1.83
-    },
     "Toon Goggles Junior": {
       "url_count": 1,
       "best_bw": 0.19
@@ -7676,14 +8003,6 @@
     "春晚2015": {
       "url_count": 1,
       "best_bw": 0.13
-    },
-    "Zhejiang International Channel": {
-      "url_count": 1,
-      "best_bw": 1.11
-    },
-    "江山电视台": {
-      "url_count": 1,
-      "best_bw": 0.8
     },
     "赣州经济生活": {
       "url_count": 1,
@@ -7737,10 +8056,6 @@
       "url_count": 1,
       "best_bw": 0.88
     },
-    "YBTV-2": {
-      "url_count": 1,
-      "best_bw": 3.15
-    },
     "玲珑（暗区pc） - 一个粉丝灯牌加一个比心兔兔上车吃一把": {
       "url_count": 1,
       "best_bw": 0.81
@@ -7748,10 +8063,6 @@
     "小开k - 虐": {
       "url_count": 1,
       "best_bw": 0.91
-    },
-    "港台电视31": {
-      "url_count": 1,
-      "best_bw": 0.08
     },
     "20岁天才歌手Running - 最终席位《东宫皇子之夺》day4": {
       "url_count": 1,
@@ -7820,10 +8131,6 @@
     "JDG光明 - 冬至快乐 暗影君王.光明": {
       "url_count": 1,
       "best_bw": 1.96
-    },
-    "Karsamzing苏弟 - 虎牙直播": {
-      "url_count": 1,
-      "best_bw": 1.3
     },
     "MT丶季多鱼 - 虎牙直播": {
       "url_count": 1,
@@ -8245,17 +8552,9 @@
       "url_count": 1,
       "best_bw": 0.81
     },
-    "南康综合频道": {
-      "url_count": 1,
-      "best_bw": 0.43
-    },
     "富顺综合": {
       "url_count": 1,
       "best_bw": 1.61
-    },
-    "농협TV": {
-      "url_count": 1,
-      "best_bw": 0.98
     },
     "CHANNEL 5": {
       "url_count": 1,
@@ -8313,10 +8612,6 @@
       "url_count": 1,
       "best_bw": 1.36
     },
-    "布尔津汉语综合": {
-      "url_count": 1,
-      "best_bw": 0.91
-    },
     "山东体育休闲": {
       "url_count": 1,
       "best_bw": 3.22
@@ -8328,10 +8623,6 @@
     "哪吒传奇": {
       "url_count": 1,
       "best_bw": 3.21
-    },
-    "徐克专场": {
-      "url_count": 1,
-      "best_bw": 2.99
     },
     "瑜伽专场": {
       "url_count": 1,
@@ -8564,10 +8855,6 @@
     "左云电视台": {
       "url_count": 1,
       "best_bw": 0.8
-    },
-    "Sat 7 Kids": {
-      "url_count": 1,
-      "best_bw": 1.36
     },
     "南京文旅记录": {
       "url_count": 1,
@@ -9581,10 +9868,6 @@
       "url_count": 1,
       "best_bw": 1.18
     },
-    "东森综合": {
-      "url_count": 1,
-      "best_bw": 1.45
-    },
     "年代MUCH": {
       "url_count": 1,
       "best_bw": 1.06
@@ -9793,10 +10076,6 @@
       "url_count": 1,
       "best_bw": 0.07
     },
-    "东森电影": {
-      "url_count": 1,
-      "best_bw": 1.12
-    },
     "公视": {
       "url_count": 1,
       "best_bw": 1.16
@@ -9848,10 +10127,6 @@
     "17小鬼PUBG - 17战队指挥/PUBG点子王/超级狗蛋": {
       "url_count": 1,
       "best_bw": 0.79
-    },
-    "𝑇.姜添ᴶᵀ - 初雪": {
-      "url_count": 1,
-      "best_bw": 1.12
     },
     "赵葫芦🍡⁹⁵⁶《葫芦好声音》 - 进来出不去的直播间": {
       "url_count": 1,
@@ -10961,10 +11236,6 @@
       "url_count": 1,
       "best_bw": 0.94
     },
-    "红桃A-1.0 - 谁在划水！": {
-      "url_count": 1,
-      "best_bw": 2.68
-    },
     "Kimmyyy 🎂 12/11 🎂 🇸🇻 - Gymmm": {
       "url_count": 1,
       "best_bw": 4.05
@@ -11873,10 +12144,6 @@
       "url_count": 1,
       "best_bw": 0.02
     },
-    "中天综合": {
-      "url_count": 1,
-      "best_bw": 0.03
-    },
     "好莱坞电影": {
       "url_count": 1,
       "best_bw": 0.02
@@ -12192,10 +12459,6 @@
     "Nan城南一【AJ】 - 虎牙直播": {
       "url_count": 1,
       "best_bw": 1.05
-    },
-    "Mint万坤 - 虎牙直播": {
-      "url_count": 1,
-      "best_bw": 1.24
     },
     "QY-沈佳宜uvu - 虎牙直播": {
       "url_count": 1,
@@ -14520,10 +14783,6 @@
     "集美妮子【ZKL】 - 虎牙直播": {
       "url_count": 1,
       "best_bw": 0.95
-    },
-    "阿驴ob - 虎牙直播": {
-      "url_count": 1,
-      "best_bw": 1.89
     },
     "集美小蛋糕【ZKL】 - 虎牙直播": {
       "url_count": 1,
@@ -18109,10 +18368,6 @@
       "url_count": 1,
       "best_bw": 1.9
     },
-    "张嘉文 - 虎牙直播": {
-      "url_count": 1,
-      "best_bw": 2.77
-    },
     "悦尚-糖糖 - 虎牙直播": {
       "url_count": 1,
       "best_bw": 1.7
@@ -18153,10 +18408,6 @@
       "url_count": 1,
       "best_bw": 2.31
     },
-    "集梦璐璐【18】 - 虎牙直播": {
-      "url_count": 1,
-      "best_bw": 0.82
-    },
     "陈懒懒哎 - 虎牙直播": {
       "url_count": 1,
       "best_bw": 1.85
@@ -18164,10 +18415,6 @@
     "黑欢喜 - 维护环境比啥都重要【4倍亲密】": {
       "url_count": 1,
       "best_bw": 1.57
-    },
-    "魅力第二-少年哥 - 虎牙直播": {
-      "url_count": 1,
-      "best_bw": 2.26
     },
     "O贝贝🐱 - 快手直播": {
       "url_count": 1,
@@ -18860,10 +19107,6 @@
     "eStarPro花海 - 解说:WBvsEDGM": {
       "url_count": 1,
       "best_bw": 1.96
-    },
-    "不命苦的白熊 - 虎牙直播": {
-      "url_count": 1,
-      "best_bw": 0.7
     },
     "乐佰-飞龙快跑 - 虎牙直播": {
       "url_count": 1,
@@ -21437,10 +21680,6 @@
       "url_count": 1,
       "best_bw": 2.04
     },
-    "欣欣子子【AJ】 - 虎牙直播": {
-      "url_count": 1,
-      "best_bw": 1.69
-    },
     "满创-欧欧 - 虎牙直播": {
       "url_count": 1,
       "best_bw": 2.48
@@ -21632,10 +21871,6 @@
     "王者荣耀君不爱笑（共鸣教学） - 共鸣之战最强高玩！新玩法挑战一把不输，输一把发福袋。": {
       "url_count": 1,
       "best_bw": 2.23
-    },
-    "睢宁综合": {
-      "url_count": 1,
-      "best_bw": 0.2
     },
     "总被男人骗- - 快手直播": {
       "url_count": 1,
@@ -22760,10 +22995,6 @@
     "MrGemini - Gemini：王者共创之夜！": {
       "url_count": 1,
       "best_bw": 1.37
-    },
-    "QY-苏浅浅 - 虎牙直播": {
-      "url_count": 1,
-      "best_bw": 1.42
     },
     "Xleft小叮当 - 【双倍+1元牌子】素质帅哥玩耍直播": {
       "url_count": 1,
