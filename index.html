@@ -444,7 +444,10 @@ updateThemeBtn();
 const $ = id => document.getElementById(id);
 const esc = s => { const d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; };
 const fmt = n => (n == null || isNaN(n)) ? '-' : Number(n).toLocaleString('zh-CN');
-function cleanName(s) { return String(s || '').replace(/^[^\p{L}\p{N}]+/u, '').trim() || String(s || ''); }
+function cleanName(s) {
+  // 去掉分类名前的 emoji 与模板残留的 ",#genre#" 后缀（同一分类在模板里可能两种写法并存）
+  return String(s || '').replace(/^[^\p{L}\p{N}]+/u, '').replace(/,?\s*#genre#\s*$/i, '').trim() || String(s || '');
+}
 
 function toast(msg) {
   const el = $('toast');
@@ -487,9 +490,11 @@ function renderBars(el, rows) {
 function render(st) {
   const ch = st.channels || {}, reso = st.resolution || {}, epg = st.epg || {}, funnel = st.funnel || {};
   const sources = st.sources || [];
-  // 「其他」是兜底分类，排在最后，避免长尾噪声占据首屏第一眼
-  const cats = (st.categories || []).slice().sort((a, b) => {
-    const ao = cleanName(a.name).includes('其他') ? 1 : 0, bo = cleanName(b.name).includes('其他') ? 1 : 0;
+  // 规范化分类名并合并重复项（如 "其他频道" 与 "其他频道,#genre#"）；「其他」兜底分类排在最后
+  const catMap = new Map();
+  (st.categories || []).forEach(c => { const n = cleanName(c.name); catMap.set(n, (catMap.get(n) || 0) + c.count); });
+  const cats = [...catMap].map(([name, count]) => ({ name, count })).sort((a, b) => {
+    const ao = a.name.includes('其他') ? 1 : 0, bo = b.name.includes('其他') ? 1 : 0;
     return ao - bo || b.count - a.count;
   });
   const dist = Object.entries(reso.distribution || {}).map(([label, count]) => ({ label, count })).sort((a, b) => b.count - a.count);
@@ -500,7 +505,7 @@ function render(st) {
 
   $('k-ch').textContent = fmt(ch.output);
   $('k-ch-foot').textContent = `可用链接 ${fmt(ch.urls)} 条`;
-  $('k-cat').textContent = fmt(ch.categories);
+  $('k-cat').textContent = fmt(cats.length);
   $('k-epg').textContent = fmt(epg.channels);
   $('k-epg-foot').textContent = epg.programmes != null ? `节目 ${fmt(epg.programmes)} 条` : '节目单';
   $('k-src').textContent = fmt(sources.length);
