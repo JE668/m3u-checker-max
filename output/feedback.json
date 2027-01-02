@@ -1,0 +1,5804 @@
+{
+  "_version": 2,
+  "generated_at": "2027-01-02T10:24:56.123333",
+  "total_channels": 533,
+  "total_sources": 15,
+  "attribution": {
+    "attributed_urls": 842,
+    "unknown_urls": 0
+  },
+  "source_scores": {
+    "https://raw.githubusercontent.com/JE668/m3u-checker-max/refs/heads/main/config/Dolby_Atmos_test.txt": {
+      "valid_channels": 1,
+      "urls": 32,
+      "score": 0.6
+    },
+    "https://iptv-org.github.io/iptv/languages/zho.m3u": {
+      "valid_channels": 28,
+      "urls": 28,
+      "score": 16.7
+    },
+    "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u": {
+      "valid_channels": 32,
+      "urls": 47,
+      "score": 19.0
+    },
+    "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u": {
+      "valid_channels": 25,
+      "urls": 25,
+      "score": 14.9
+    },
+    "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u": {
+      "valid_channels": 29,
+      "urls": 29,
+      "score": 17.3
+    },
+    "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u": {
+      "valid_channels": 168,
+      "urls": 193,
+      "score": 100.0
+    },
+    "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt": {
+      "valid_channels": 95,
+      "urls": 164,
+      "score": 56.5
+    },
+    "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u": {
+      "valid_channels": 19,
+      "urls": 20,
+      "score": 11.3
+    },
+    "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8": {
+      "valid_channels": 47,
+      "urls": 121,
+      "score": 28.0
+    },
+    "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u": {
+      "valid_channels": 101,
+      "urls": 103,
+      "score": 60.1
+    },
+    "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8": {
+      "valid_channels": 21,
+      "urls": 21,
+      "score": 12.5
+    },
+    "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u": {
+      "valid_channels": 39,
+      "urls": 39,
+      "score": 23.2
+    },
+    "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U": {
+      "valid_channels": 16,
+      "urls": 17,
+      "score": 9.5
+    },
+    "https://iptv-org.github.io/iptv/countries/tw.m3u": {
+      "valid_channels": 1,
+      "urls": 1,
+      "score": 0.6
+    },
+    "https://iptv-org.github.io/iptv/countries/hk.m3u": {
+      "valid_channels": 2,
+      "urls": 2,
+      "score": 1.2
+    }
+  },
+  "server_scores": {
+    "14.145.187.72:4022": {
+      "tested": 400,
+      "alive": 159,
+      "best_bw": 4.3,
+      "best_elapsed": 1.94
+    },
+    "14.221.177.26:4022": {
+      "tested": 400,
+      "alive": 5,
+      "best_bw": 4.2,
+      "best_elapsed": 1.99
+    },
+    "114.239.70.69:5180": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "video.bread-tv.com:8091": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "221.120.140.115:8000": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 3.3,
+      "best_elapsed": 2.58
+    },
+    "74.91.26.218:82": {
+      "tested": 14,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "198.204.240.250:82": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "38.75.136.137:98": {
+      "tested": 34,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "117.161.133.51:81": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "27.41.251.17:1080": {
+      "tested": 2,
+      "alive": 2,
+      "best_bw": 1.9,
+      "best_elapsed": 1.12
+    },
+    "113.64.146.48:1688": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.cztv.cc:85": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "125.210.152.18:9090": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "39.135.138.59:18890": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "ip1.xiaomidadi.cn:8004": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "120.39.52.202:5140": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "111.59.24.227:8181": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "39.134.115.163:8080": {
+      "tested": 13,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "110.185.237.164:8888": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.1,
+      "best_elapsed": 1.94
+    },
+    "118.122.2.29:9999": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "1.24.190.98:10080": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "www.pxitv.com:8099": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "119.166.53.110:85": {
+      "tested": 4,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "110.153.180.106:55555": {
+      "tested": 4,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "120.70.60.179:9901": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.5,
+      "best_elapsed": 1.42
+    },
+    "202.69.67.66:443": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "103.58.160.157:8278": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "23.237.10.66:16372": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "antm.dynu.net:14285": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "111.59.139.85:11888": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "online.godstands.tv:5443": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "103.172.187.30:12000": {
+      "tested": 4,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "136.239.159.20:6610": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "103.154.3.101:5001": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "162.19.247.76:22222": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "www.dalitv.com.tw:4568": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "125.227.210.55:1004": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "dns.yiandrive.com:15907": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "[2409:8087": {
+      "tested": 174,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "t11.cdn2020.com:12336": {
+      "tested": 75,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "t12.cdn2020.com:12337": {
+      "tested": 155,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "t15.cdn2020.com:12339": {
+      "tested": 150,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "siwazywcdn2.com:5278": {
+      "tested": 32,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "videomy.yongaomy.com:8091": {
+      "tested": 33,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "t17.cdn2020.com:12341": {
+      "tested": 69,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "video1.rhsj520.com:8091": {
+      "tested": 15,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "t12.cdn2020.com:12338": {
+      "tested": 7,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "220.194.178.58:8888": {
+      "tested": 5,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "121.19.134.246:808": {
+      "tested": 7,
+      "alive": 7,
+      "best_bw": 1.6,
+      "best_elapsed": 1.31
+    },
+    "222.223.119.21:8888": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.mastvnet.com:800": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "38.64.72.148:80": {
+      "tested": 10,
+      "alive": 8,
+      "best_bw": 7.6,
+      "best_elapsed": 0.28
+    },
+    "tv.redrainl.site:9500": {
+      "tested": 6,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "61.216.67.119:1935": {
+      "tested": 5,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "39.135.138.58:18890": {
+      "tested": 143,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "39.135.138.60:18890": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "39.134.115.191:8080": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "www.guzhenm.com:7001": {
+      "tested": 2,
+      "alive": 2,
+      "best_bw": 1.9,
+      "best_elapsed": 1.11
+    },
+    "www.guzhenm.com:7004": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 2.0,
+      "best_elapsed": 1.02
+    },
+    "112.30.194.221:20080": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "111.39.71.77:8099": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "60.171.171.101:8278": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "112.26.80.214:1935": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "220.180.24.62:1935": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "zbxclive.cbg.cn:1935": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "183.64.174.171:40123": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "183.64.174.171:50123": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "wanzhoulive.cbg.cn:8017": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "123.146.162.24:8013": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "123.146.162.24:8017": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "222.179.42.129:8181": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.0,
+      "best_elapsed": 2.05
+    },
+    "183.230.184.51:65500": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "218.201.85.71:3170": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "222.179.155.21:1935": {
+      "tested": 4,
+      "alive": 2,
+      "best_bw": 1.2,
+      "best_elapsed": 1.33
+    },
+    "125.62.24.185:80": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "183.64.181.25:40023": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.3,
+      "best_elapsed": 1.66
+    },
+    "222.178.181.121:12034": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "fjnhdb.chinashadt.com:2036": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "fjwysdb.chinashadt.com:2036": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "220.161.87.62:8090": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.todaydunhuang.com:1935": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "124.152.34.102:8030": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.2,
+      "best_elapsed": 1.68
+    },
+    "125.74.200.110:10080": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "120.237.252.67:8800": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.yjtvw.com:8081": {
+      "tested": 8,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "video.epaper.pybtv.cn:8080": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "111.59.63.32:9901": {
+      "tested": 5,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "zhz.gxhzxw.com:2935": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "111.12.75.177:9100": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "hbzx.chinashadt.com:2036": {
+      "tested": 4,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "hbfc.chinashadt.com:2036": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "111.225.205.64:8081": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "hbjx.chinashadt.com:1935": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "hbsz.chinashadt.com:2036": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "hbzqdb.chinashadt.com:1937": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.0,
+      "best_elapsed": 2.07
+    },
+    "hblxx.chinashadt.com:2036": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "hbbz.chinashadt.com:2036": {
+      "tested": 4,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "60.10.185.184:1935": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "60.10.203.69:8000": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "hbpx.chinashadt.com:2036": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "hebcx.chinashadt.com:2036": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "121.18.115.162:8082": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "hblh.chinashadt.com:2036": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "218.10.43.24:81": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "221.209.44.174:1980": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.dxhmt.cn:9080": {
+      "tested": 9,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.dxhmt.cn:9081": {
+      "tested": 96,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "tvpull.dxhmt.cn:9081": {
+      "tested": 102,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.qinyangtv.com:82": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "120.194.173.75:6060": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "61.184.30.36:9090": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "221.233.242.239:280": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "119.36.30.199:8888": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "59.175.226.142:280": {
+      "tested": 2,
+      "alive": 2,
+      "best_bw": 1.8,
+      "best_elapsed": 1.16
+    },
+    "58.19.198.159:2021": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.hnxttv.com:9601": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "119.39.242.52:1935": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "59.51.68.40:1936": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "hnhs.chinashadt.com:1936": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "hnyz.chinashadt.com:2036": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.tongdaotv.com:8087": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "m.m3u8.wifiwx.com:80": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "3gvod.zjgonline.com.cn:1935": {
+      "tested": 4,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "jsbh.chinashadt.com:2036": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "suining-tv-hls.cm.jstv.com:80": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "visit.jjbctv.com:1935": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "117.169.120.223:8080": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "jxyx.chinashadt.com:2036": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "42.176.185.28:9901": {
+      "tested": 6,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "httplive.slave.bfgd.com.cn:14311": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "59.47.133.234:64230": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "59.47.133.234:64231": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "110.19.181.138:10080": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "zb.hezegd.com:1935": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "video.dztv.tv:1935": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "sdqz.chinashadt.com:2036": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.xtgdw.cn:1935": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "111.17.214.12:1935": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "119.184.188.117:1935": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "jzlive.jztvnews.com:90": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "jzlive.jztvnews.com:83": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "jzdb.jztvnews.com:83": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "111.53.105.2:8084": {
+      "tested": 6,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "sxjc.chinashadt.com:2036": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "111.53.96.67:8081": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "60.220.198.84:81": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "zzlive.zzc-media.com:8092": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "59.48.42.6:62204": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "jxlive.jxrmtzx.com:8091": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "tv.drs.ncntv.com.cn:8100": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live1.gatv.com.cn:85": {
+      "tested": 4,
+      "alive": 3,
+      "best_bw": 1.8,
+      "best_elapsed": 1.18
+    },
+    "tv.dzsm.com:8100": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "110.189.153.160:1001": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "110.189.153.160:1002": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "scdytv.cn:1935": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "zb.pzhgd.com:9095": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "njzb.scnj.tv:90": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "tv.drs.ganzitv.com:8100": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.cdht-tv.com:8190": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "171.221.250.130:18888": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "118.122.78.172:89": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "60.255.120.30:89": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "lmt.kjzx.net:98": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "222.208.224.227:81": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "palive.patv123.com:8091": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.schstv.com:90": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.2,
+      "best_elapsed": 1.74
+    },
+    "live.jinchuanrmt.com:90": {
+      "tested": 4,
+      "alive": 3,
+      "best_bw": 1.7,
+      "best_elapsed": 1.27
+    },
+    "139.203.180.9:90": {
+      "tested": 2,
+      "alive": 2,
+      "best_bw": 1.7,
+      "best_elapsed": 1.24
+    },
+    "live.spccmc.com:90": {
+      "tested": 3,
+      "alive": 3,
+      "best_bw": 1.7,
+      "best_elapsed": 1.27
+    },
+    "live.iwcmt.cn:90": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "xjlive.xjsc.gov.cn:8091": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.zmmek.com:90": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "tv.drs.lzgbdst.com:8100": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "117.172.215.250:8083": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "175.155.106.72:89": {
+      "tested": 2,
+      "alive": 2,
+      "best_bw": 1.5,
+      "best_elapsed": 1.43
+    },
+    "112.45.133.129:90": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.schdxww.com:90": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "103.252.251.199:18085": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.hyxrmt.com:85": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "luzhi.xuyongrongmei.com:1935": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live2.gatv.com.cn:86": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "125.65.94.91:12351": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "125.65.94.91:12353": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "221.238.209.44:81": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "202.107.188.141:5002": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "117.190.130.4:8081": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "218.31.201.189:9000": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.5,
+      "best_elapsed": 1.44
+    },
+    "218.84.12.186:8001": {
+      "tested": 3,
+      "alive": 3,
+      "best_bw": 1.2,
+      "best_elapsed": 1.74
+    },
+    "218.84.12.186:8002": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "222.81.61.37:9898": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "117.190.118.175:9090": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "test5.btzx.com.cn:80": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "124.88.144.73:1935": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "tv.drs.hhtv.cc:8100": {
+      "tested": 5,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "tvdrs.wsrtv.com.cn:8100": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "file.pebtv.cn:8101": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "101.35.240.114:88": {
+      "tested": 68,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "event.pull.hebtv.com:443": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 2.8,
+      "best_elapsed": 0.74
+    },
+    "114.254.89.131:2222": {
+      "tested": 57,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "125.74.6.15:8088": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "180.97.247.27:8088": {
+      "tested": 94,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "125.74.6.39:8088": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "111.40.196.33:443": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "mqiptv.com:8014": {
+      "tested": 62,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "mqiptv.com:67836": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "223.110.242.162:6610": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "223.110.242.198:6610": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "223.110.242.156:6610": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "223.110.242.142:6610": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "223.110.242.134:6610": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "223.110.244.139:6610": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "223.110.242.158:6610": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "223.110.242.133:6610": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "223.110.244.203:6610": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "223.110.242.214:6610": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "223.110.244.204:6610": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "223.110.244.212:6610": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "zteres.sn.chinamobile.com:6060": {
+      "tested": 55,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "static.france24.com:80": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "584b0aa350b92.streamlock.net:1935": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "web.onair-radio.eu:1935": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 4.2,
+      "best_elapsed": 0.5
+    },
+    "218.202.220.2:5000": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "cdn.appv.jagobd.com:444": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "media1.lesea.com:1935": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "121.19.134.180:808": {
+      "tested": 46,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "113.25.252.226:9901": {
+      "tested": 45,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "121.19.134.146:808": {
+      "tested": 58,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "221.13.235.165:9901": {
+      "tested": 24,
+      "alive": 1,
+      "best_bw": 1.6,
+      "best_elapsed": 1.29
+    },
+    "221.13.234.212:9901": {
+      "tested": 23,
+      "alive": 1,
+      "best_bw": 1.6,
+      "best_elapsed": 1.28
+    },
+    "120.198.95.220:9901": {
+      "tested": 53,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "125.42.150.17:9901": {
+      "tested": 29,
+      "alive": 1,
+      "best_bw": 1.7,
+      "best_elapsed": 1.27
+    },
+    "125.42.150.208:9901": {
+      "tested": 29,
+      "alive": 1,
+      "best_bw": 1.8,
+      "best_elapsed": 1.18
+    },
+    "61.136.172.236:9901": {
+      "tested": 34,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "36.136.38.87:9901": {
+      "tested": 15,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "222.169.85.8:9901": {
+      "tested": 34,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "112.99.193.34:9901": {
+      "tested": 44,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "124.228.160.187:9901": {
+      "tested": 23,
+      "alive": 14,
+      "best_bw": 1.9,
+      "best_elapsed": 1.09
+    },
+    "49.234.31.101:7033": {
+      "tested": 7,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "222.134.245.16:9901": {
+      "tested": 19,
+      "alive": 1,
+      "best_bw": 1.3,
+      "best_elapsed": 1.67
+    },
+    "218.13.170.98:9901": {
+      "tested": 18,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "49.234.31.101:7040": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "120.196.232.43:8088": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "183.196.25.171:808": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "gmxw.7766.org:808": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "124.165.251.82:85": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.qthnews.org.cn:1935": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.4,
+      "best_elapsed": 1.54
+    },
+    "60.222.246.220:19433": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.1,
+      "best_elapsed": 1.93
+    },
+    "live.zzyxxw.com:85": {
+      "tested": 3,
+      "alive": 3,
+      "best_bw": 1.6,
+      "best_elapsed": 1.28
+    },
+    "live.zzyxxw.com:2443": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.9,
+      "best_elapsed": 1.13
+    },
+    "tvfile.jyrmt.cn:80": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.2,
+      "best_elapsed": 1.78
+    },
+    "182.150.115.21:8030": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.6,
+      "best_elapsed": 1.31
+    },
+    "srs.iyb983.cn:443": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 15.3,
+      "best_elapsed": 0.14
+    },
+    "channel.wcrmt.cn:80": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.5,
+      "best_elapsed": 1.39
+    },
+    "zb.gxlbamc.com:1935": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "tv.mcrm.org.cn:1935": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 0.8,
+      "best_elapsed": 2.64
+    },
+    "lxfile.lxxcb.cn:80": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.8,
+      "best_elapsed": 1.18
+    },
+    "ali-m-l.cztv.com:80": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "live.zohi.tv:80": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 2.4,
+      "best_elapsed": 0.86
+    },
+    "112.27.5.218:9901": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.4,
+      "best_elapsed": 1.48
+    },
+    "jwplay.hebyun.com.cn:443": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 2.1,
+      "best_elapsed": 0.99
+    },
+    "www.wxhcgbds.com:8081": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "61.221.215.25:8800": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.7,
+      "best_elapsed": 1.26
+    },
+    "idclive.hljtv.com:4430": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "112.123.243.37:50085": {
+      "tested": 26,
+      "alive": 1,
+      "best_bw": 0.9,
+      "best_elapsed": 2.31
+    },
+    "45.192.97.170:8880": {
+      "tested": 16,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "122.136.195.178:8085": {
+      "tested": 14,
+      "alive": 13,
+      "best_bw": 1.7,
+      "best_elapsed": 1.21
+    },
+    "120.237.39.10:9901": {
+      "tested": 5,
+      "alive": 2,
+      "best_bw": 1.8,
+      "best_elapsed": 1.17
+    },
+    "101.66.194.149:9901": {
+      "tested": 8,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "104.152.209.49:8181": {
+      "tested": 6,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "221.14.142.118:9003": {
+      "tested": 3,
+      "alive": 3,
+      "best_bw": 1.5,
+      "best_elapsed": 1.37
+    },
+    "63.141.230.178:82": {
+      "tested": 20,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "116.77.33.98:44330": {
+      "tested": 2,
+      "alive": 2,
+      "best_bw": 1.1,
+      "best_elapsed": 1.83
+    },
+    "124.228.160.201:9901": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "113.26.251.182:8009": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "119.39.9.8:9901": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "183.223.157.123:85": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 0.7,
+      "best_elapsed": 2.96
+    },
+    "173.208.212.130:8181": {
+      "tested": 14,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "49.70.189.165:60001": {
+      "tested": 2,
+      "alive": 2,
+      "best_bw": 1.7,
+      "best_elapsed": 1.22
+    },
+    "60.187.245.80:9901": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.5,
+      "best_elapsed": 1.44
+    },
+    "101.66.194.243:9901": {
+      "tested": 6,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "218.104.239.114:9901": {
+      "tested": 3,
+      "alive": 3,
+      "best_bw": 1.2,
+      "best_elapsed": 1.81
+    },
+    "124.90.45.52:9901": {
+      "tested": 14,
+      "alive": 1,
+      "best_bw": 0.8,
+      "best_elapsed": 2.56
+    },
+    "113.195.172.192:1808": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.9,
+      "best_elapsed": 1.08
+    },
+    "27.129.145.110:4433": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "192.187.124.34:81": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "183.129.255.66:8480": {
+      "tested": 3,
+      "alive": 1,
+      "best_bw": 0.9,
+      "best_elapsed": 2.4
+    },
+    "123.138.216.44:9901": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.3,
+      "best_elapsed": 1.68
+    },
+    "118.122.144.115:8888": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 0.7,
+      "best_elapsed": 3.1
+    },
+    "49.87.154.246:85": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 2.0,
+      "best_elapsed": 1.03
+    },
+    "222.90.21.30:9901": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.8,
+      "best_elapsed": 1.2
+    },
+    "101.66.198.104:9901": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "101.66.198.154:9901": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "120.40.39.246:352": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 0.7,
+      "best_elapsed": 2.94
+    },
+    "120.238.84.45:9901": {
+      "tested": 3,
+      "alive": 3,
+      "best_bw": 1.3,
+      "best_elapsed": 1.55
+    },
+    "61.138.99.166:10080": {
+      "tested": 3,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "60.187.244.200:85": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 0.9,
+      "best_elapsed": 2.35
+    },
+    "118.193.115.2:9901": {
+      "tested": 1,
+      "alive": 1,
+      "best_bw": 1.7,
+      "best_elapsed": 1.26
+    },
+    "120.198.86.186:9901": {
+      "tested": 2,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "101.66.198.56:9901": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "119.62.24.75:50085": {
+      "tested": 2,
+      "alive": 2,
+      "best_bw": 1.7,
+      "best_elapsed": 1.23
+    },
+    "101.66.195.168:9901": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    },
+    "111.230.238.223:1905": {
+      "tested": 1,
+      "alive": 0,
+      "best_bw": 0.0,
+      "best_elapsed": null
+    }
+  },
+  "dead_ips": [
+    "101.35.240.114:88",
+    "101.66.194.149:9901",
+    "101.66.194.243:9901",
+    "101.66.198.104:9901",
+    "103.172.187.30:12000",
+    "104.152.209.49:8181",
+    "110.153.180.106:55555",
+    "111.53.105.2:8084",
+    "111.59.139.85:11888",
+    "111.59.63.32:9901",
+    "112.30.194.221:20080",
+    "112.99.193.34:9901",
+    "113.25.252.226:9901",
+    "114.254.89.131:2222",
+    "119.166.53.110:85",
+    "120.198.95.220:9901",
+    "121.18.115.162:8082",
+    "121.19.134.146:808",
+    "121.19.134.180:808",
+    "123.146.162.24:8013",
+    "123.146.162.24:8017",
+    "124.88.144.73:1935",
+    "173.208.212.130:8181",
+    "180.97.247.27:8088",
+    "183.196.25.171:808",
+    "218.13.170.98:9901",
+    "220.194.178.58:8888",
+    "222.169.85.8:9901",
+    "223.110.242.134:6610",
+    "36.136.38.87:9901",
+    "38.75.136.137:98",
+    "39.134.115.163:8080",
+    "39.135.138.58:18890",
+    "3gvod.zjgonline.com.cn:1935",
+    "42.176.185.28:9901",
+    "45.192.97.170:8880",
+    "49.234.31.101:7033",
+    "49.234.31.101:7040",
+    "59.51.68.40:1936",
+    "61.136.172.236:9901",
+    "61.138.99.166:10080",
+    "61.184.30.36:9090",
+    "61.216.67.119:1935",
+    "63.141.230.178:82",
+    "74.91.26.218:82",
+    "[2409:8087",
+    "file.pebtv.cn:8101",
+    "hbbz.chinashadt.com:2036",
+    "hbfc.chinashadt.com:2036",
+    "hbzx.chinashadt.com:2036",
+    "idclive.hljtv.com:4430",
+    "ip1.xiaomidadi.cn:8004",
+    "jxyx.chinashadt.com:2036",
+    "live.cztv.cc:85",
+    "live.dxhmt.cn:9080",
+    "live.dxhmt.cn:9081",
+    "live.mastvnet.com:800",
+    "live.todaydunhuang.com:1935",
+    "live.yjtvw.com:8081",
+    "mqiptv.com:8014",
+    "njzb.scnj.tv:90",
+    "siwazywcdn2.com:5278",
+    "t11.cdn2020.com:12336",
+    "t12.cdn2020.com:12337",
+    "t12.cdn2020.com:12338",
+    "t15.cdn2020.com:12339",
+    "t17.cdn2020.com:12341",
+    "tv.drs.hhtv.cc:8100",
+    "tv.drs.ncntv.com.cn:8100",
+    "tv.redrainl.site:9500",
+    "tvpull.dxhmt.cn:9081",
+    "video.dztv.tv:1935",
+    "video1.rhsj520.com:8091",
+    "videomy.yongaomy.com:8091",
+    "wanzhoulive.cbg.cn:8017",
+    "zb.hezegd.com:1935",
+    "zteres.sn.chinamobile.com:6060"
+  ],
+  "channel_scores": {
+    "未命名频道": {
+      "url_count": 32,
+      "best_bw": 92.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/m3u-checker-max/refs/heads/main/config/Dolby_Atmos_test.txt"
+      ]
+    },
+    "Close-Up China": {
+      "url_count": 1,
+      "best_bw": 28.1,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "民视新闻": {
+      "url_count": 6,
+      "best_bw": 14.0,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "CCTV-4 America": {
+      "url_count": 1,
+      "best_bw": 7.9,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "NTD TV West": {
+      "url_count": 1,
+      "best_bw": 6.5,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "NTD TV China": {
+      "url_count": 1,
+      "best_bw": 3.7,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "Pornstar": {
+      "url_count": 1,
+      "best_bw": 3.8,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Harbin Movie Channel": {
+      "url_count": 1,
+      "best_bw": 0.7,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "Chaozhou Comprehensive Channel": {
+      "url_count": 1,
+      "best_bw": 1.9,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "CCTV+ 2": {
+      "url_count": 1,
+      "best_bw": 3.9,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "WXTV": {
+      "url_count": 1,
+      "best_bw": 3.0,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "湖南卫视": {
+      "url_count": 2,
+      "best_bw": 10.2,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "Good TV": {
+      "url_count": 1,
+      "best_bw": 2.4,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "东方卫视": {
+      "url_count": 7,
+      "best_bw": 4.2,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "辽源新闻": {
+      "url_count": 1,
+      "best_bw": 1.7,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "QTV-5": {
+      "url_count": 1,
+      "best_bw": 2.2,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "Nei Monggol TV": {
+      "url_count": 1,
+      "best_bw": 1.9,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "人间卫视": {
+      "url_count": 1,
+      "best_bw": 1.7,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "DW": {
+      "url_count": 1,
+      "best_bw": 13.1,
+      "sources": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "TVBS亞洲": {
+      "url_count": 3,
+      "best_bw": 7.6,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "Chuxiong News Channel": {
+      "url_count": 1,
+      "best_bw": 2.5,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "Chifeng Comprehensive News Chanel": {
+      "url_count": 1,
+      "best_bw": 2.8,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "CCTV-13": {
+      "url_count": 8,
+      "best_bw": 4.3,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "Lanzhou Culture & Tourism Channel": {
+      "url_count": 1,
+      "best_bw": 1.5,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "东莞新闻综合": {
+      "url_count": 2,
+      "best_bw": 3.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "邯郸公共频道": {
+      "url_count": 1,
+      "best_bw": 2.3,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "CETV-1": {
+      "url_count": 3,
+      "best_bw": 3.0,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "江津经济生活": {
+      "url_count": 1,
+      "best_bw": 0.6,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "固镇新闻": {
+      "url_count": 1,
+      "best_bw": 1.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "九台综合": {
+      "url_count": 1,
+      "best_bw": 0.7,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "双辽综合": {
+      "url_count": 1,
+      "best_bw": 0.7,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "句容影视频道": {
+      "url_count": 1,
+      "best_bw": 1.5,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "江夏新闻综合": {
+      "url_count": 2,
+      "best_bw": 1.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "德惠综合": {
+      "url_count": 1,
+      "best_bw": 1.5,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "晋城新闻": {
+      "url_count": 1,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "金川新闻综合": {
+      "url_count": 3,
+      "best_bw": 1.7,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "乐至综合频道": {
+      "url_count": 1,
+      "best_bw": 1.5,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "汾西综合": {
+      "url_count": 1,
+      "best_bw": 2.2,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "泸县新闻综合": {
+      "url_count": 4,
+      "best_bw": 2.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "夹江新闻综合": {
+      "url_count": 2,
+      "best_bw": 1.5,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "春晚2014": {
+      "url_count": 1,
+      "best_bw": 20.8,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "松潘新闻综合": {
+      "url_count": 2,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "新疆卫视": {
+      "url_count": 5,
+      "best_bw": 3.3,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "CGTN英文记录": {
+      "url_count": 2,
+      "best_bw": 6.3,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "兵团五师双河新闻综合": {
+      "url_count": 1,
+      "best_bw": 3.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "汶川新闻综合": {
+      "url_count": 1,
+      "best_bw": 0.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "HTV Houston Television": {
+      "url_count": 1,
+      "best_bw": 45.8,
+      "sources": [
+        "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U"
+      ]
+    },
+    "法政先锋": {
+      "url_count": 1,
+      "best_bw": 3.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "洞头综合": {
+      "url_count": 1,
+      "best_bw": 1.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "Sky News Extra 1": {
+      "url_count": 1,
+      "best_bw": 95.9,
+      "sources": [
+        "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U"
+      ]
+    },
+    "广安公共频道": {
+      "url_count": 1,
+      "best_bw": 1.8,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "北京卡酷少儿": {
+      "url_count": 2,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "CCTV-1": {
+      "url_count": 10,
+      "best_bw": 4.0,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "CCTV-5": {
+      "url_count": 5,
+      "best_bw": 2.8,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "金鹰卡通": {
+      "url_count": 3,
+      "best_bw": 2.8,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "CGTN": {
+      "url_count": 2,
+      "best_bw": 15.6,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u",
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "湖南娱乐频道": {
+      "url_count": 1,
+      "best_bw": 3.1,
+      "sources": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "河北卫视": {
+      "url_count": 6,
+      "best_bw": 3.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "睢宁综合": {
+      "url_count": 1,
+      "best_bw": 5.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "湖南电视剧": {
+      "url_count": 1,
+      "best_bw": 2.7,
+      "sources": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "陕西卫视": {
+      "url_count": 3,
+      "best_bw": 2.4,
+      "sources": [
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "延边卫视": {
+      "url_count": 6,
+      "best_bw": 17.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "ABN China": {
+      "url_count": 1,
+      "best_bw": 8.9,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "太谷新闻综合": {
+      "url_count": 2,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "湖州文化娱乐": {
+      "url_count": 1,
+      "best_bw": 2.5,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "广州综合": {
+      "url_count": 3,
+      "best_bw": 3.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "东南卫视": {
+      "url_count": 4,
+      "best_bw": 2.2,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "浙江少儿": {
+      "url_count": 1,
+      "best_bw": 1.2,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "南京教科": {
+      "url_count": 1,
+      "best_bw": 1.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "CCTV-12": {
+      "url_count": 10,
+      "best_bw": 4.2,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "Angel TV Chinese": {
+      "url_count": 1,
+      "best_bw": 76.6,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "浙江钱江都市": {
+      "url_count": 2,
+      "best_bw": 1.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "CCTV-11": {
+      "url_count": 10,
+      "best_bw": 4.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "CCTV-7": {
+      "url_count": 5,
+      "best_bw": 3.6,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "山西卫视": {
+      "url_count": 2,
+      "best_bw": 1.7,
+      "sources": [
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "宁夏卫视": {
+      "url_count": 4,
+      "best_bw": 2.8,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "CCTV-15": {
+      "url_count": 7,
+      "best_bw": 3.4,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "江西卫视": {
+      "url_count": 2,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "BabyFirst": {
+      "url_count": 1,
+      "best_bw": 29.9,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "BRTV Kaku Childrens Channel": {
+      "url_count": 1,
+      "best_bw": 3.3,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "Guangzhou TV": {
+      "url_count": 1,
+      "best_bw": 2.8,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "Arirang TV": {
+      "url_count": 1,
+      "best_bw": 36.7,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "星空卫视": {
+      "url_count": 1,
+      "best_bw": 0.9,
+      "sources": [
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "VoA TV China": {
+      "url_count": 1,
+      "best_bw": 3.0,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "TV BRICS Chinese": {
+      "url_count": 1,
+      "best_bw": 4.4,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "Hunan Economy Channel": {
+      "url_count": 1,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "Kangba TV": {
+      "url_count": 1,
+      "best_bw": 1.1,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "Xinjiang TV 8": {
+      "url_count": 1,
+      "best_bw": 1.5,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "CGNTV Chinese": {
+      "url_count": 1,
+      "best_bw": 5.9,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "TTV News": {
+      "url_count": 1,
+      "best_bw": 7.6,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "Guizhou TV": {
+      "url_count": 1,
+      "best_bw": 2.7,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "RTHK TV 31": {
+      "url_count": 1,
+      "best_bw": 49.8,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "Supreme Master TV": {
+      "url_count": 1,
+      "best_bw": 9.4,
+      "sources": [
+        "https://iptv-org.github.io/iptv/countries/tw.m3u"
+      ]
+    },
+    "CCTV-14": {
+      "url_count": 8,
+      "best_bw": 4.3,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "Yanbian Cinese Comprehensive Channel": {
+      "url_count": 1,
+      "best_bw": 8.7,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "云霄综合": {
+      "url_count": 4,
+      "best_bw": 1.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "DHA": {
+      "url_count": 1,
+      "best_bw": 3.0,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "DAAI TV": {
+      "url_count": 1,
+      "best_bw": 3.8,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "Xizang TV Chinese": {
+      "url_count": 1,
+      "best_bw": 0.9,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "Love Nature": {
+      "url_count": 1,
+      "best_bw": 1.5,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "Pet Club TV": {
+      "url_count": 2,
+      "best_bw": 2.2,
+      "sources": [
+        "https://iptv-org.github.io/iptv/countries/hk.m3u",
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "Xizang TV Tibetan": {
+      "url_count": 1,
+      "best_bw": 2.5,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "辽宁卫视": {
+      "url_count": 5,
+      "best_bw": 3.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "固镇影视频道": {
+      "url_count": 1,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "Taiwan Indigenous TV": {
+      "url_count": 1,
+      "best_bw": 1.1,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "璧山综合频道": {
+      "url_count": 1,
+      "best_bw": 1.0,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "荣昌综合频道": {
+      "url_count": 1,
+      "best_bw": 1.3,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "临夏市电视台": {
+      "url_count": 1,
+      "best_bw": 1.2,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "梅河口综合": {
+      "url_count": 1,
+      "best_bw": 2.3,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "枣强综合": {
+      "url_count": 1,
+      "best_bw": 1.0,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "宁武综合": {
+      "url_count": 1,
+      "best_bw": 2.6,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "怀仁综合频道": {
+      "url_count": 1,
+      "best_bw": 1.9,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "黑水新闻综合": {
+      "url_count": 1,
+      "best_bw": 1.2,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "壶关电视台": {
+      "url_count": 1,
+      "best_bw": 1.1,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "吉木萨尔综合": {
+      "url_count": 1,
+      "best_bw": 1.5,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "沐川综合频道": {
+      "url_count": 1,
+      "best_bw": 1.0,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "春晚2025": {
+      "url_count": 1,
+      "best_bw": 36.3,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "河北": {
+      "url_count": 1,
+      "best_bw": 2.8,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "苏州": {
+      "url_count": 2,
+      "best_bw": 6.2,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "ArirangTV": {
+      "url_count": 2,
+      "best_bw": 37.9,
+      "sources": [
+        "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U"
+      ]
+    },
+    "春晚2024": {
+      "url_count": 1,
+      "best_bw": 3.1,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "ChannelNewsAsia F": {
+      "url_count": 1,
+      "best_bw": 77.3,
+      "sources": [
+        "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U"
+      ]
+    },
+    "Alhorreya TV": {
+      "url_count": 1,
+      "best_bw": 20.3,
+      "sources": [
+        "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U"
+      ]
+    },
+    "Bloomberg TV Asia": {
+      "url_count": 1,
+      "best_bw": 3.6,
+      "sources": [
+        "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U"
+      ]
+    },
+    "WCCA-TV": {
+      "url_count": 1,
+      "best_bw": 13.2,
+      "sources": [
+        "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U"
+      ]
+    },
+    "Bloomberg HT": {
+      "url_count": 1,
+      "best_bw": 2.4,
+      "sources": [
+        "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U"
+      ]
+    },
+    "党建新闻": {
+      "url_count": 1,
+      "best_bw": 16.6,
+      "sources": [
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "Groovy TV |": {
+      "url_count": 1,
+      "best_bw": 4.2,
+      "sources": [
+        "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U"
+      ]
+    },
+    "CGTN法语": {
+      "url_count": 2,
+      "best_bw": 17.7,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "河南卫视": {
+      "url_count": 5,
+      "best_bw": 3.8,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "Nothing Scripted": {
+      "url_count": 1,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U"
+      ]
+    },
+    "广西国际": {
+      "url_count": 1,
+      "best_bw": 4.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "象山综合": {
+      "url_count": 1,
+      "best_bw": 3.6,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "福州生活": {
+      "url_count": 1,
+      "best_bw": 2.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "南宁都市生活": {
+      "url_count": 1,
+      "best_bw": 2.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "四川科教": {
+      "url_count": 1,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "七台河新闻综合": {
+      "url_count": 1,
+      "best_bw": 1.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "CCTV-4": {
+      "url_count": 4,
+      "best_bw": 3.9,
+      "sources": [
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "古县综合": {
+      "url_count": 1,
+      "best_bw": 2.5,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "浙江卫视": {
+      "url_count": 3,
+      "best_bw": 3.4,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "万荣综合": {
+      "url_count": 1,
+      "best_bw": 1.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "西藏卫视": {
+      "url_count": 2,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "音乐欣赏": {
+      "url_count": 1,
+      "best_bw": 1.7,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "邢台综合": {
+      "url_count": 1,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "广德生活": {
+      "url_count": 1,
+      "best_bw": 2.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "镇江二套社会民生": {
+      "url_count": 1,
+      "best_bw": 2.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "青川综合": {
+      "url_count": 1,
+      "best_bw": 1.5,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "韩国EBS少儿": {
+      "url_count": 1,
+      "best_bw": 2.3,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "荥经综合": {
+      "url_count": 1,
+      "best_bw": 3.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "名山综合": {
+      "url_count": 1,
+      "best_bw": 3.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "CCTV-17": {
+      "url_count": 7,
+      "best_bw": 3.3,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "镇江新闻综合": {
+      "url_count": 1,
+      "best_bw": 2.5,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "海宁新闻综合": {
+      "url_count": 1,
+      "best_bw": 1.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "安徽卫视": {
+      "url_count": 8,
+      "best_bw": 3.9,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "梨园频道": {
+      "url_count": 1,
+      "best_bw": 1.7,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "嘉兴新闻综合": {
+      "url_count": 2,
+      "best_bw": 1.3,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "山东卫视": {
+      "url_count": 2,
+      "best_bw": 3.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "雅安新闻综合": {
+      "url_count": 1,
+      "best_bw": 3.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "井研综合": {
+      "url_count": 1,
+      "best_bw": 1.2,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "内蒙古卫视": {
+      "url_count": 3,
+      "best_bw": 2.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "CCTV-10": {
+      "url_count": 8,
+      "best_bw": 3.6,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "重庆卫视": {
+      "url_count": 5,
+      "best_bw": 2.7,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "江苏卫视": {
+      "url_count": 5,
+      "best_bw": 3.3,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "甘肃卫视": {
+      "url_count": 3,
+      "best_bw": 3.1,
+      "sources": [
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "天津卫视": {
+      "url_count": 5,
+      "best_bw": 2.7,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "旺苍新闻综合": {
+      "url_count": 2,
+      "best_bw": 1.7,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "湖南国际频道": {
+      "url_count": 1,
+      "best_bw": 11.2,
+      "sources": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "湖南爱晚": {
+      "url_count": 1,
+      "best_bw": 3.3,
+      "sources": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "湖南都市": {
+      "url_count": 2,
+      "best_bw": 3.0,
+      "sources": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "汪清": {
+      "url_count": 1,
+      "best_bw": 1.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "湖南经视": {
+      "url_count": 1,
+      "best_bw": 3.4,
+      "sources": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "东丰": {
+      "url_count": 1,
+      "best_bw": 2.7,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "磐石": {
+      "url_count": 1,
+      "best_bw": 2.5,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "东辽综合": {
+      "url_count": 1,
+      "best_bw": 2.6,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "磐石综合": {
+      "url_count": 1,
+      "best_bw": 2.2,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "柳河综合": {
+      "url_count": 1,
+      "best_bw": 2.2,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "辉南新闻综合": {
+      "url_count": 1,
+      "best_bw": 2.4,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "双辽": {
+      "url_count": 1,
+      "best_bw": 1.2,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "江津新闻综合": {
+      "url_count": 1,
+      "best_bw": 1.2,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "CCTV -50P": {
+      "url_count": 1,
+      "best_bw": 3.3,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "辉南新闻": {
+      "url_count": 1,
+      "best_bw": 2.2,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "东丰综合": {
+      "url_count": 1,
+      "best_bw": 1.2,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "柳河": {
+      "url_count": 1,
+      "best_bw": 2.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "汪清综合": {
+      "url_count": 1,
+      "best_bw": 1.1,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "CCTV-2": {
+      "url_count": 6,
+      "best_bw": 3.8,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "CCTV-16": {
+      "url_count": 4,
+      "best_bw": 3.9,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "CCTV-6": {
+      "url_count": 6,
+      "best_bw": 4.0,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "CCTV-3": {
+      "url_count": 6,
+      "best_bw": 3.3,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "CCTV-4K": {
+      "url_count": 1,
+      "best_bw": 2.7,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "CCTV-9": {
+      "url_count": 5,
+      "best_bw": 4.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "CCTV-兵器科技": {
+      "url_count": 1,
+      "best_bw": 3.3,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "CCTV-世界地理": {
+      "url_count": 2,
+      "best_bw": 3.0,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "广安公共": {
+      "url_count": 1,
+      "best_bw": 1.7,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "CCTV-第一剧场": {
+      "url_count": 2,
+      "best_bw": 3.7,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "CCTV-央视文化精品": {
+      "url_count": 1,
+      "best_bw": 2.8,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "CCTV-怀旧剧场": {
+      "url_count": 1,
+      "best_bw": 3.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "广安新闻综合": {
+      "url_count": 1,
+      "best_bw": 1.7,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "CCTV-风云足球": {
+      "url_count": 2,
+      "best_bw": 3.7,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "CCTV-女性时尚": {
+      "url_count": 1,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "CETV-4": {
+      "url_count": 1,
+      "best_bw": 3.5,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "CGTN西班牙语": {
+      "url_count": 1,
+      "best_bw": 3.5,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "CCTV-高尔夫网球": {
+      "url_count": 1,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "IPTV1": {
+      "url_count": 1,
+      "best_bw": 3.7,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "IPTV3": {
+      "url_count": 1,
+      "best_bw": 3.7,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "IPTV2": {
+      "url_count": 1,
+      "best_bw": 3.5,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "CGTN阿拉伯语": {
+      "url_count": 1,
+      "best_bw": 2.4,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "HZTV-2": {
+      "url_count": 1,
+      "best_bw": 2.6,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "HZTV-1": {
+      "url_count": 1,
+      "best_bw": 2.5,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "iHOT-爱体育": {
+      "url_count": 2,
+      "best_bw": 3.0,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "中山综合": {
+      "url_count": 1,
+      "best_bw": 3.4,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "云南卫视": {
+      "url_count": 4,
+      "best_bw": 3.4,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "iHOT-爱电影": {
+      "url_count": 1,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "佛山综合": {
+      "url_count": 1,
+      "best_bw": 3.0,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "佛山顺德": {
+      "url_count": 1,
+      "best_bw": 3.0,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "兵团卫视": {
+      "url_count": 3,
+      "best_bw": 3.0,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "书法频道": {
+      "url_count": 1,
+      "best_bw": 2.2,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "北京卫视4K超高清": {
+      "url_count": 1,
+      "best_bw": 3.9,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "云浮综合": {
+      "url_count": 1,
+      "best_bw": 2.3,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "北京卫视": {
+      "url_count": 4,
+      "best_bw": 2.9,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "南方购物-精选": {
+      "url_count": 1,
+      "best_bw": 3.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "吉林卫视": {
+      "url_count": 4,
+      "best_bw": 3.8,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "四川卫视": {
+      "url_count": 2,
+      "best_bw": 3.5,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "南国都市4K超高清": {
+      "url_count": 1,
+      "best_bw": 2.2,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "大湾区卫视": {
+      "url_count": 1,
+      "best_bw": 3.4,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "嘉佳卡通": {
+      "url_count": 1,
+      "best_bw": 2.7,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "岭南戏曲": {
+      "url_count": 1,
+      "best_bw": 3.5,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "广东体育": {
+      "url_count": 2,
+      "best_bw": 3.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "广东卫视": {
+      "url_count": 4,
+      "best_bw": 3.6,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "广东卫视4K超高清": {
+      "url_count": 2,
+      "best_bw": 4.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "广东民生": {
+      "url_count": 1,
+      "best_bw": 3.8,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "广东经济科教": {
+      "url_count": 2,
+      "best_bw": 3.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "广西卫视": {
+      "url_count": 4,
+      "best_bw": 3.2,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "广州新闻": {
+      "url_count": 2,
+      "best_bw": 2.5,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "早期教育": {
+      "url_count": 1,
+      "best_bw": 3.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "梅州客家生活": {
+      "url_count": 1,
+      "best_bw": 2.3,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "江苏卫视4K超高清": {
+      "url_count": 1,
+      "best_bw": 2.6,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "海南卫视": {
+      "url_count": 2,
+      "best_bw": 3.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "深圳卫视": {
+      "url_count": 4,
+      "best_bw": 3.3,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "深圳卫视4K超高清": {
+      "url_count": 4,
+      "best_bw": 3.7,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "湖北卫视": {
+      "url_count": 2,
+      "best_bw": 4.0,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "深圳龙岗频道": {
+      "url_count": 1,
+      "best_bw": 2.5,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "深圳电视剧频道": {
+      "url_count": 1,
+      "best_bw": 2.3,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "珠海": {
+      "url_count": 1,
+      "best_bw": 3.5,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "深圳都市频道": {
+      "url_count": 2,
+      "best_bw": 2.2,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "清远新闻综合": {
+      "url_count": 1,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "睛彩广场舞": {
+      "url_count": 1,
+      "best_bw": 3.6,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "电视指南": {
+      "url_count": 1,
+      "best_bw": 2.2,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "贵州卫视": {
+      "url_count": 3,
+      "best_bw": 3.6,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "百视通体育直播室7": {
+      "url_count": 1,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "金鹰纪实": {
+      "url_count": 2,
+      "best_bw": 3.2,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "前郭综合频道": {
+      "url_count": 1,
+      "best_bw": 1.2,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "NTD TV Canada": {
+      "url_count": 1,
+      "best_bw": 52.0,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "NTD TV Canada West": {
+      "url_count": 1,
+      "best_bw": 64.3,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "农安新闻综合": {
+      "url_count": 1,
+      "best_bw": 2.8,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "吉林市新闻综合": {
+      "url_count": 1,
+      "best_bw": 2.5,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "通化新闻": {
+      "url_count": 1,
+      "best_bw": 2.7,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "白城新闻综合": {
+      "url_count": 1,
+      "best_bw": 2.7,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "NTD TV Asia-Pacific": {
+      "url_count": 1,
+      "best_bw": 3.6,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "黑龙江卫视": {
+      "url_count": 5,
+      "best_bw": 3.6,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "四平新闻综合": {
+      "url_count": 1,
+      "best_bw": 1.7,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "Siping TV": {
+      "url_count": 1,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "固镇新闻频道": {
+      "url_count": 1,
+      "best_bw": 1.9,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "集安综合频道": {
+      "url_count": 1,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "松原新闻综合": {
+      "url_count": 1,
+      "best_bw": 1.5,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "Baicheng TV": {
+      "url_count": 1,
+      "best_bw": 1.8,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "韶关新闻综合": {
+      "url_count": 1,
+      "best_bw": 2.4,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "魅力时尚": {
+      "url_count": 1,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt"
+      ]
+    },
+    "福州少儿": {
+      "url_count": 1,
+      "best_bw": 2.5,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "CCTV-8": {
+      "url_count": 2,
+      "best_bw": 1.9,
+      "sources": [
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "CCTV-5+": {
+      "url_count": 2,
+      "best_bw": 1.5,
+      "sources": [
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+        "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"
+      ]
+    },
+    "Lanzhou Comprehensive News Channel": {
+      "url_count": 1,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "Chine Merveille": {
+      "url_count": 1,
+      "best_bw": 47.7,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "China en Vivo": {
+      "url_count": 1,
+      "best_bw": 57.7,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "China Travel": {
+      "url_count": 1,
+      "best_bw": 70.3,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "CGTN Global Biz": {
+      "url_count": 1,
+      "best_bw": 16.8,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "Discovering China": {
+      "url_count": 1,
+      "best_bw": 16.8,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "唯心電视": {
+      "url_count": 2,
+      "best_bw": 2.5,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "青海卫视": {
+      "url_count": 2,
+      "best_bw": 1.7,
+      "sources": [
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8"
+      ]
+    },
+    "奎屯汉语": {
+      "url_count": 1,
+      "best_bw": 1.2,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "奎屯汉语综合": {
+      "url_count": 1,
+      "best_bw": 1.1,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "余杭综合": {
+      "url_count": 1,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "新昌生活": {
+      "url_count": 1,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "余姚姚江文化": {
+      "url_count": 3,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "庆元新闻综合": {
+      "url_count": 1,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "洞头综合频道": {
+      "url_count": 1,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "余杭未来E频道": {
+      "url_count": 1,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "东阳影视生活": {
+      "url_count": 1,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "余姚综合": {
+      "url_count": 3,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "余姚新闻综合": {
+      "url_count": 2,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "平湖新闻综合": {
+      "url_count": 2,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "平湖民生休闲": {
+      "url_count": 2,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "上虞新商都": {
+      "url_count": 1,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "上虞新闻综合": {
+      "url_count": 2,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "嵊州新闻综合": {
+      "url_count": 2,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "庆元综合": {
+      "url_count": 1,
+      "best_bw": 1.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "开化国家公园": {
+      "url_count": 3,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "文成综合": {
+      "url_count": 2,
+      "best_bw": 1.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "嵊泗新闻综合": {
+      "url_count": 1,
+      "best_bw": 1.8,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "文成综合频道": {
+      "url_count": 1,
+      "best_bw": 1.8,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "嵊泗综合": {
+      "url_count": 1,
+      "best_bw": 1.7,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "新昌新闻综合": {
+      "url_count": 1,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "缙云综合频道": {
+      "url_count": 1,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "浙江钱江": {
+      "url_count": 1,
+      "best_bw": 1.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "松阳综合频道": {
+      "url_count": 1,
+      "best_bw": 1.4,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "苍南新闻综合": {
+      "url_count": 2,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "萧山新闻综合": {
+      "url_count": 2,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "余杭综合频道": {
+      "url_count": 1,
+      "best_bw": 1.9,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "余杭未来E": {
+      "url_count": 1,
+      "best_bw": 1.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "遂昌综合频道": {
+      "url_count": 1,
+      "best_bw": 3.7,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "云和新闻综合": {
+      "url_count": 2,
+      "best_bw": 1.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "武义新闻综合": {
+      "url_count": 2,
+      "best_bw": 1.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "兰溪新闻综合": {
+      "url_count": 1,
+      "best_bw": 1.9,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "普陀新闻综合": {
+      "url_count": 1,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "开化新闻综合": {
+      "url_count": 1,
+      "best_bw": 1.0,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "松阳综合": {
+      "url_count": 1,
+      "best_bw": 1.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "上虞文化影视": {
+      "url_count": 1,
+      "best_bw": 0.9,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "缙云综合": {
+      "url_count": 2,
+      "best_bw": 1.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "文成二套": {
+      "url_count": 1,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "Hunan TV": {
+      "url_count": 1,
+      "best_bw": 15.3,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "龙游新闻综合": {
+      "url_count": 3,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "临平新闻频道": {
+      "url_count": 1,
+      "best_bw": 1.2,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "诸暨新闻综合": {
+      "url_count": 3,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "龙游生活娱乐": {
+      "url_count": 3,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "象山新闻综合": {
+      "url_count": 1,
+      "best_bw": 1.1,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "衢江新闻综合": {
+      "url_count": 2,
+      "best_bw": 1.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "东森超视": {
+      "url_count": 1,
+      "best_bw": 7.4,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "台视新闻": {
+      "url_count": 6,
+      "best_bw": 16.8,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "HTV 2 Houston Television": {
+      "url_count": 1,
+      "best_bw": 55.7,
+      "sources": [
+        "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U"
+      ]
+    },
+    "HTV 2 - Houston Television": {
+      "url_count": 1,
+      "best_bw": 60.0,
+      "sources": [
+        "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U"
+      ]
+    },
+    "HTV 1 Houston Television": {
+      "url_count": 1,
+      "best_bw": 48.5,
+      "sources": [
+        "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U"
+      ]
+    },
+    "TVBS-Asia": {
+      "url_count": 1,
+      "best_bw": 7.4,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "遂昌综合": {
+      "url_count": 1,
+      "best_bw": 0.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "White Plains Community Media | 720p": {
+      "url_count": 1,
+      "best_bw": 51.2,
+      "sources": [
+        "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U"
+      ]
+    },
+    "春晚1986": {
+      "url_count": 1,
+      "best_bw": 21.1,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚1995": {
+      "url_count": 1,
+      "best_bw": 21.9,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚1987": {
+      "url_count": 1,
+      "best_bw": 19.0,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚1996": {
+      "url_count": 1,
+      "best_bw": 22.1,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚1999": {
+      "url_count": 1,
+      "best_bw": 23.1,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚1983": {
+      "url_count": 1,
+      "best_bw": 15.7,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2001": {
+      "url_count": 1,
+      "best_bw": 41.4,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚1984": {
+      "url_count": 1,
+      "best_bw": 16.8,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚1989": {
+      "url_count": 1,
+      "best_bw": 17.6,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚1994": {
+      "url_count": 1,
+      "best_bw": 18.4,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚1993": {
+      "url_count": 1,
+      "best_bw": 18.0,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2002": {
+      "url_count": 1,
+      "best_bw": 65.8,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚1985": {
+      "url_count": 1,
+      "best_bw": 15.9,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚1991": {
+      "url_count": 1,
+      "best_bw": 16.8,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚1988": {
+      "url_count": 1,
+      "best_bw": 16.4,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2004": {
+      "url_count": 1,
+      "best_bw": 68.2,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2005": {
+      "url_count": 1,
+      "best_bw": 70.7,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2003": {
+      "url_count": 1,
+      "best_bw": 50.8,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2008": {
+      "url_count": 1,
+      "best_bw": 68.0,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2007": {
+      "url_count": 1,
+      "best_bw": 58.3,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2000": {
+      "url_count": 1,
+      "best_bw": 23.7,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2010": {
+      "url_count": 1,
+      "best_bw": 58.9,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2017": {
+      "url_count": 1,
+      "best_bw": 72.2,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2013": {
+      "url_count": 1,
+      "best_bw": 55.2,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2006": {
+      "url_count": 1,
+      "best_bw": 46.6,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2009": {
+      "url_count": 1,
+      "best_bw": 41.4,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2022": {
+      "url_count": 1,
+      "best_bw": 69.7,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2011": {
+      "url_count": 1,
+      "best_bw": 33.8,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2018": {
+      "url_count": 1,
+      "best_bw": 29.9,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2015": {
+      "url_count": 1,
+      "best_bw": 26.3,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2021": {
+      "url_count": 1,
+      "best_bw": 27.7,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "春晚2020": {
+      "url_count": 1,
+      "best_bw": 26.6,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "普陀电视台": {
+      "url_count": 1,
+      "best_bw": 0.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "龙泉新闻综合": {
+      "url_count": 1,
+      "best_bw": 1.8,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "Anal": {
+      "url_count": 1,
+      "best_bw": 4.0,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Big Tits": {
+      "url_count": 1,
+      "best_bw": 4.0,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Compilation": {
+      "url_count": 1,
+      "best_bw": 4.1,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Brunette": {
+      "url_count": 1,
+      "best_bw": 4.0,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Blonde": {
+      "url_count": 1,
+      "best_bw": 3.9,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Asian": {
+      "url_count": 1,
+      "best_bw": 3.7,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Big Dick": {
+      "url_count": 1,
+      "best_bw": 3.7,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Cuckold": {
+      "url_count": 1,
+      "best_bw": 4.0,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "庆元综合频道": {
+      "url_count": 1,
+      "best_bw": 1.0,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "Blowjob": {
+      "url_count": 1,
+      "best_bw": 3.7,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Big Ass": {
+      "url_count": 1,
+      "best_bw": 3.5,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Fetish": {
+      "url_count": 1,
+      "best_bw": 3.8,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Gangbang": {
+      "url_count": 1,
+      "best_bw": 3.8,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Hardcore": {
+      "url_count": 1,
+      "best_bw": 4.0,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Latina": {
+      "url_count": 1,
+      "best_bw": 4.0,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Interracial": {
+      "url_count": 1,
+      "best_bw": 3.9,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Gay": {
+      "url_count": 1,
+      "best_bw": 3.8,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Lesbian": {
+      "url_count": 1,
+      "best_bw": 3.6,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "萧山生活频道": {
+      "url_count": 1,
+      "best_bw": 0.8,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "Live Cams": {
+      "url_count": 1,
+      "best_bw": 4.1,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "MILF": {
+      "url_count": 1,
+      "best_bw": 3.7,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "POV": {
+      "url_count": 1,
+      "best_bw": 3.6,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Rough": {
+      "url_count": 1,
+      "best_bw": 4.0,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Russian": {
+      "url_count": 1,
+      "best_bw": 3.7,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Teen": {
+      "url_count": 1,
+      "best_bw": 3.7,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "Threesome": {
+      "url_count": 1,
+      "best_bw": 4.0,
+      "sources": [
+        "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u"
+      ]
+    },
+    "南京新闻综合": {
+      "url_count": 1,
+      "best_bw": 4.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "Harbin Lifestyle Channel": {
+      "url_count": 1,
+      "best_bw": 0.8,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "Harbin Comprehensive News Channel": {
+      "url_count": 1,
+      "best_bw": 0.7,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "QTV-2": {
+      "url_count": 1,
+      "best_bw": 2.2,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "乐至综合": {
+      "url_count": 1,
+      "best_bw": 1.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "句容影院": {
+      "url_count": 1,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "句容生活频道": {
+      "url_count": 1,
+      "best_bw": 2.7,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "Good 2": {
+      "url_count": 1,
+      "best_bw": 2.4,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "句容生活": {
+      "url_count": 1,
+      "best_bw": 2.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "九台": {
+      "url_count": 1,
+      "best_bw": 1.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "永吉综合频道": {
+      "url_count": 1,
+      "best_bw": 2.2,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "桦甸": {
+      "url_count": 1,
+      "best_bw": 2.2,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "江源综合频道": {
+      "url_count": 1,
+      "best_bw": 2.4,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "南国都市": {
+      "url_count": 2,
+      "best_bw": 2.6,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "桦甸综合": {
+      "url_count": 1,
+      "best_bw": 1.2,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "Dongguan Comprehensive News Channel": {
+      "url_count": 1,
+      "best_bw": 3.5,
+      "sources": [
+        "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u"
+      ]
+    },
+    "周星驰电影": {
+      "url_count": 1,
+      "best_bw": 7.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "大时代": {
+      "url_count": 1,
+      "best_bw": 6.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "无心法师": {
+      "url_count": 1,
+      "best_bw": 7.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "怪兽电影": {
+      "url_count": 1,
+      "best_bw": 7.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "功夫电影": {
+      "url_count": 1,
+      "best_bw": 5.7,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "楚汉骄雄": {
+      "url_count": 1,
+      "best_bw": 9.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "古天乐电影": {
+      "url_count": 1,
+      "best_bw": 5.7,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "大唐双龙传": {
+      "url_count": 1,
+      "best_bw": 5.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "强森电影": {
+      "url_count": 1,
+      "best_bw": 6.6,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "李连杰电影": {
+      "url_count": 1,
+      "best_bw": 8.5,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "寻秦记": {
+      "url_count": 2,
+      "best_bw": 6.3,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "妙手仁心": {
+      "url_count": 1,
+      "best_bw": 5.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "战争电影": {
+      "url_count": 1,
+      "best_bw": 6.5,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "沈腾电影": {
+      "url_count": 1,
+      "best_bw": 10.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "创世纪": {
+      "url_count": 1,
+      "best_bw": 4.6,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "刑事侦缉档案": {
+      "url_count": 1,
+      "best_bw": 4.2,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "洗冤录": {
+      "url_count": 1,
+      "best_bw": 8.2,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "电影战争片": {
+      "url_count": 1,
+      "best_bw": 13.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "电影功夫片": {
+      "url_count": 1,
+      "best_bw": 12.6,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "宇宙科幻合集": {
+      "url_count": 1,
+      "best_bw": 3.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "电影丧尸片": {
+      "url_count": 1,
+      "best_bw": 9.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "甄子丹电影": {
+      "url_count": 1,
+      "best_bw": 9.5,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "电影谍战": {
+      "url_count": 1,
+      "best_bw": 12.2,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "枪战电影": {
+      "url_count": 1,
+      "best_bw": 4.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "电影嫣然影厅": {
+      "url_count": 1,
+      "best_bw": 9.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "电影搞笑喜剧": {
+      "url_count": 1,
+      "best_bw": 9.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "电影犯罪片": {
+      "url_count": 1,
+      "best_bw": 10.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "武侠电影": {
+      "url_count": 1,
+      "best_bw": 5.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "玄幻电影": {
+      "url_count": 1,
+      "best_bw": 7.6,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "扫黄先锋": {
+      "url_count": 1,
+      "best_bw": 4.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "谍战电影": {
+      "url_count": 1,
+      "best_bw": 13.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "刘德华电影": {
+      "url_count": 1,
+      "best_bw": 3.3,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "电影刘德华": {
+      "url_count": 1,
+      "best_bw": 7.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "电影梁家辉": {
+      "url_count": 1,
+      "best_bw": 8.1,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "电影周星星": {
+      "url_count": 1,
+      "best_bw": 7.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "电影蜘蛛侠": {
+      "url_count": 1,
+      "best_bw": 8.5,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "电影动作电影": {
+      "url_count": 1,
+      "best_bw": 7.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "电影贺岁": {
+      "url_count": 1,
+      "best_bw": 7.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "倚天屠龙记": {
+      "url_count": 1,
+      "best_bw": 2.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "CGTN英语": {
+      "url_count": 1,
+      "best_bw": 5.7,
+      "sources": [
+        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+      ]
+    },
+    "电影高分动作": {
+      "url_count": 1,
+      "best_bw": 7.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "金庸武侠": {
+      "url_count": 1,
+      "best_bw": 10.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "金枝欲孽": {
+      "url_count": 1,
+      "best_bw": 10.2,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "电影谍战片": {
+      "url_count": 1,
+      "best_bw": 6.7,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "野蛮亲家": {
+      "url_count": 1,
+      "best_bw": 7.6,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "罪犯电影": {
+      "url_count": 1,
+      "best_bw": 6.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "狄仁杰电影": {
+      "url_count": 1,
+      "best_bw": 4.6,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "笑看风云": {
+      "url_count": 1,
+      "best_bw": 5.2,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "NTD TV": {
+      "url_count": 1,
+      "best_bw": 7.8,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "猫和老鼠": {
+      "url_count": 1,
+      "best_bw": 3.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "灌篮高手": {
+      "url_count": 1,
+      "best_bw": 3.6,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "黄渤电影": {
+      "url_count": 1,
+      "best_bw": 5.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "末日电影合集": {
+      "url_count": 1,
+      "best_bw": 2.7,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "电影八点档": {
+      "url_count": 1,
+      "best_bw": 3.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "陀枪师姐": {
+      "url_count": 1,
+      "best_bw": 5.3,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "王晶电影": {
+      "url_count": 1,
+      "best_bw": 3.7,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "鹿鼎记": {
+      "url_count": 1,
+      "best_bw": 5.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "神雕侠侣": {
+      "url_count": 1,
+      "best_bw": 3.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "成龙电影": {
+      "url_count": 1,
+      "best_bw": 2.2,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "CTi News": {
+      "url_count": 1,
+      "best_bw": 15.3,
+      "sources": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "电影喜剧专场": {
+      "url_count": 1,
+      "best_bw": 3.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "Genius Go Go Go": {
+      "url_count": 1,
+      "best_bw": 15.7,
+      "sources": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "EF运通": {
+      "url_count": 1,
+      "best_bw": 14.2,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "JP1": {
+      "url_count": 1,
+      "best_bw": 15.6,
+      "sources": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "MOMO購物2台": {
+      "url_count": 1,
+      "best_bw": 14.0,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "KPop": {
+      "url_count": 1,
+      "best_bw": 9.2,
+      "sources": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "NU2": {
+      "url_count": 1,
+      "best_bw": 13.1,
+      "sources": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "NU": {
+      "url_count": 1,
+      "best_bw": 14.5,
+      "sources": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "Taiwan Plus TV": {
+      "url_count": 1,
+      "best_bw": 13.8,
+      "sources": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "Viva 美好購物1台": {
+      "url_count": 1,
+      "best_bw": 16.3,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "MOMO購物1台": {
+      "url_count": 1,
+      "best_bw": 9.5,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "东森財经": {
+      "url_count": 1,
+      "best_bw": 16.1,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "三立新闻": {
+      "url_count": 2,
+      "best_bw": 15.1,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "中视新闻": {
+      "url_count": 1,
+      "best_bw": 14.7,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "华视综合娱乐": {
+      "url_count": 1,
+      "best_bw": 14.7,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "中视": {
+      "url_count": 1,
+      "best_bw": 15.0,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "Viva 美好購物2台": {
+      "url_count": 1,
+      "best_bw": 14.4,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "东森购物3": {
+      "url_count": 1,
+      "best_bw": 13.6,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "信大": {
+      "url_count": 1,
+      "best_bw": 13.8,
+      "sources": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    },
+    "东森购物2": {
+      "url_count": 1,
+      "best_bw": 15.9,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "大爱1台": {
+      "url_count": 2,
+      "best_bw": 15.6,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "原住民族电视台": {
+      "url_count": 1,
+      "best_bw": 14.7,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "寰宇新闻": {
+      "url_count": 1,
+      "best_bw": 15.2,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "大爱2台": {
+      "url_count": 1,
+      "best_bw": 14.1,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "幸福空间居家台": {
+      "url_count": 1,
+      "best_bw": 14.5,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "镜新闻Mnews": {
+      "url_count": 1,
+      "best_bw": 13.1,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "邢台生活": {
+      "url_count": 1,
+      "best_bw": 2.3,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "金川乡村频道": {
+      "url_count": 2,
+      "best_bw": 1.7,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "邯郸科技教育": {
+      "url_count": 1,
+      "best_bw": 2.3,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "平泉影视频道": {
+      "url_count": 1,
+      "best_bw": 2.3,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "清河经济综艺": {
+      "url_count": 1,
+      "best_bw": 2.3,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "平泉综合频道": {
+      "url_count": 1,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "涉县新闻综合": {
+      "url_count": 1,
+      "best_bw": 2.5,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "鉴证实录": {
+      "url_count": 1,
+      "best_bw": 2.7,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "青县新闻": {
+      "url_count": 1,
+      "best_bw": 2.4,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "任丘综合": {
+      "url_count": 1,
+      "best_bw": 2.4,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "丰宁综合频道": {
+      "url_count": 1,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "邯郸新闻": {
+      "url_count": 1,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "双滦新闻频道": {
+      "url_count": 1,
+      "best_bw": 2.2,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "兴隆综合": {
+      "url_count": 1,
+      "best_bw": 2.5,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "西游记2": {
+      "url_count": 1,
+      "best_bw": 2.2,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "清苑新闻频道": {
+      "url_count": 1,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "迁西综合频道": {
+      "url_count": 1,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "昌黎综合频道": {
+      "url_count": 1,
+      "best_bw": 2.1,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "河北农民": {
+      "url_count": 2,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u",
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "Pearl": {
+      "url_count": 1,
+      "best_bw": 1.9,
+      "sources": [
+        "https://iptv-org.github.io/iptv/countries/hk.m3u"
+      ]
+    },
+    "Beautiful Life TV": {
+      "url_count": 1,
+      "best_bw": 1.7,
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/zho.m3u"
+      ]
+    },
+    "少儿科教": {
+      "url_count": 1,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "营山电视台": {
+      "url_count": 2,
+      "best_bw": 2.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "苏州社会经济": {
+      "url_count": 1,
+      "best_bw": 8.4,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "苏州生活资讯": {
+      "url_count": 1,
+      "best_bw": 6.8,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "Sky News Extra 2": {
+      "url_count": 1,
+      "best_bw": 1.5,
+      "sources": [
+        "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U"
+      ]
+    },
+    "Sky News Extra 3": {
+      "url_count": 1,
+      "best_bw": 1.5,
+      "sources": [
+        "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U"
+      ]
+    },
+    "河北公共": {
+      "url_count": 1,
+      "best_bw": 1.5,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "九师电视台": {
+      "url_count": 1,
+      "best_bw": 3.1,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "苏州文化生活": {
+      "url_count": 1,
+      "best_bw": 2.9,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "河北影视": {
+      "url_count": 1,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "晋城公共": {
+      "url_count": 1,
+      "best_bw": 1.0,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "河北都市": {
+      "url_count": 1,
+      "best_bw": 1.6,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "沐川综合": {
+      "url_count": 1,
+      "best_bw": 1.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "兵团五师双河影": {
+      "url_count": 1,
+      "best_bw": 1.0,
+      "sources": [
+        "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u"
+      ]
+    },
+    "双阳综合": {
+      "url_count": 1,
+      "best_bw": 1.9,
+      "sources": [
+        "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"
+      ]
+    },
+    "河北经济": {
+      "url_count": 1,
+      "best_bw": 0.9,
+      "sources": [
+        "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u"
+      ]
+    },
+    "长沙新闻频道": {
+      "url_count": 1,
+      "best_bw": 2.5,
+      "sources": [
+        "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"
+      ]
+    }
+  }
+}
