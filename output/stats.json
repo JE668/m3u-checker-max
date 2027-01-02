@@ -1,145 +1,116 @@
 {
  "schema": 1,
- "generated_at": "2027-01-02T10:24:56",
- "elapsed_seconds": 611.8,
+ "generated_at": "2027-01-02T11:11:30",
+ "elapsed_seconds": 284.0,
  "funnel": {
-  "fetched_urls": 2519,
-  "passed": 916,
+  "fetched_urls": 1241,
+  "passed": 379,
   "whitelist": 0,
-  "blacklisted": 1,
-  "to_test": 5688
+  "blacklisted": 2,
+  "to_test": 3496
  },
  "channels": {
-  "valid": 533,
-  "output": 289,
-  "urls": 525,
-  "categories": 33,
+  "valid": 644,
+  "output": 372,
+  "urls": 667,
+  "categories": 34,
   "adult": 74
  },
  "resolution": {
-  "probed": 842,
-  "identified": 717,
+  "probed": 1012,
+  "identified": 848,
   "distribution": {
-   "1080p": 356,
-   "4K": 38,
+   "576p": 176,
+   "1080p": 436,
+   "4K": 41,
    "480p": 21,
-   "576p": 132,
-   "720p": 131,
-   "640x360": 21,
-   "426x240": 1,
-   "320x240": 7,
-   "720x404": 3,
-   "480x270": 2,
+   "720p": 129,
+   "426x240": 2,
+   "640x360": 27,
    "320x216": 1,
-   "720x400": 1,
+   "720x404": 3,
+   "320x240": 7,
+   "480x270": 2,
    "816x464": 1,
    "640x464": 1,
    "848x476": 1
   },
-  "filtered_low": 295,
-  "unknown_kept": 135,
+  "filtered_low": 350,
+  "unknown_kept": 183,
   "unknown_filtered_strict": 0,
   "probe_failures": {
-   "ffprobe_failed": 42,
-   "no_video_stream": 52,
-   "timeout": 31
+   "no_video_stream": 24,
+   "ffprobe_failed": 18,
+   "timeout": 2
   }
  },
  "epg": {
-  "channels": 1282,
-  "programmes": 68773
+  "channels": 150,
+  "programmes": 6782
  },
  "sources": [
   {
-   "name": "source-m3u.txt",
-   "url": "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
-   "ok": 164,
-   "total": 800,
-   "rate": 20.5
-  },
-  {
    "name": "iptv.m3u",
    "url": "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u",
-   "ok": 103,
-   "total": 461,
-   "rate": 22.3
+   "ok": 27,
+   "total": 391,
+   "rate": 6.9
+  },
+  {
+   "name": "source-m3u.txt",
+   "url": "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-m3u.txt",
+   "ok": 159,
+   "total": 352,
+   "rate": 45.2
   },
   {
    "name": "iptv.m3u",
    "url": "https://raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
-   "ok": 193,
-   "total": 236,
-   "rate": 81.8
-  },
-  {
-   "name": "cn_all.m3u8",
-   "url": "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
-   "ok": 121,
-   "total": 193,
-   "rate": 62.7
+   "ok": 66,
+   "total": 93,
+   "rate": 71.0
   },
   {
    "name": "M3U",
    "url": "https://raw.githubusercontent.com/vamoschuck/TV/main/M3U",
-   "ok": 17,
-   "total": 186,
-   "rate": 9.1
-  },
-  {
-   "name": "itvlist.m3u",
-   "url": "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u",
-   "ok": 20,
-   "total": 160,
-   "rate": 12.5
-  },
-  {
-   "name": "IPTV.m3u",
-   "url": "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u",
-   "ok": 47,
-   "total": 100,
-   "rate": 47.0
+   "ok": 0,
+   "total": 61,
+   "rate": 0.0
   },
   {
    "name": "cn.m3u",
    "url": "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u",
-   "ok": 29,
-   "total": 83,
-   "rate": 34.9
+   "ok": 12,
+   "total": 59,
+   "rate": 20.3
+  },
+  {
+   "name": "IPTV.m3u",
+   "url": "https://raw.githubusercontent.com/MercuryZz/IPTVN/refs/heads/Files/IPTV.m3u",
+   "ok": 11,
+   "total": 55,
+   "rate": 20.0
+  },
+  {
+   "name": "itvlist.m3u",
+   "url": "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u",
+   "ok": 19,
+   "total": 48,
+   "rate": 39.6
   },
   {
    "name": "zho.m3u",
    "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
-   "ok": 28,
-   "total": 57,
-   "rate": 49.1
+   "ok": 10,
+   "total": 42,
+   "rate": 23.8
   },
   {
-   "name": "iptv.m3u",
-   "url": "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
-   "ok": 39,
-   "total": 44,
-   "rate": 88.6
-  },
-  {
-   "name": "IPTV-all.m3u",
-   "url": "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u",
-   "ok": 25,
-   "total": 40,
-   "rate": 62.5
-  },
-  {
-   "name": "Adult.m3u",
-   "url": "https://raw.githubusercontent.com/chicanoandres702/Adult-m3u/refs/heads/main/Adult.m3u",
-   "ok": 40,
-   "total": 40,
-   "rate": 100.0
-  },
-  {
-   "name": "%2B18%20Channels",
-   "url": "https://raw.githubusercontent.com/Izanami1618/AdultChannels/refs/heads/main/%2B18%20Channels",
-   "ok": 34,
-   "total": 39,
-   "rate": 87.2
+   "name": "cn_all.m3u8",
+   "url": "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
+   "ok": 14,
+   "total": 35,
+   "rate": 40.0
   },
   {
    "name": "Dolby_Atmos_test.txt",
@@ -149,18 +120,32 @@
    "rate": 100.0
   },
   {
-   "name": "cnTV_AutoUpdate.m3u8",
-   "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8",
-   "ok": 21,
-   "total": 31,
-   "rate": 67.7
+   "name": "IPTV-all.m3u",
+   "url": "https://raw.githubusercontent.com/vicjl/myIPTV/refs/heads/main/IPTV-all.m3u",
+   "ok": 10,
+   "total": 25,
+   "rate": 40.0
   },
   {
-   "name": "hk.m3u",
-   "url": "https://iptv-org.github.io/iptv/countries/hk.m3u",
-   "ok": 2,
-   "total": 7,
-   "rate": 28.6
+   "name": "%2B18%20Channels",
+   "url": "https://raw.githubusercontent.com/Izanami1618/AdultChannels/refs/heads/main/%2B18%20Channels",
+   "ok": 7,
+   "total": 12,
+   "rate": 58.3
+  },
+  {
+   "name": "cnTV_AutoUpdate.m3u8",
+   "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8",
+   "ok": 4,
+   "total": 11,
+   "rate": 36.4
+  },
+  {
+   "name": "iptv.m3u",
+   "url": "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+   "ok": 5,
+   "total": 10,
+   "rate": 50.0
   },
   {
    "name": "tw.m3u",
@@ -168,6 +153,13 @@
    "ok": 1,
    "total": 4,
    "rate": 25.0
+  },
+  {
+   "name": "hk.m3u",
+   "url": "https://iptv-org.github.io/iptv/countries/hk.m3u",
+   "ok": 0,
+   "total": 3,
+   "rate": 0.0
   },
   {
    "name": "Gather.m3u",
@@ -184,6 +176,13 @@
    "rate": 0.0
   },
   {
+   "name": "Adult.m3u",
+   "url": "https://raw.githubusercontent.com/chicanoandres702/Adult-m3u/refs/heads/main/Adult.m3u",
+   "ok": 2,
+   "total": 2,
+   "rate": 100.0
+  },
+  {
    "name": "IPTV.m3u",
    "url": "https://raw.githubusercontent.com/gnodgl/IPTV/master/IPTV.m3u",
    "ok": 0,
@@ -194,77 +193,81 @@
  "failures": [
   {
    "label": "服务器死亡",
-   "count": 3169
-  },
-  {
-   "label": "流数据不足",
-   "count": 432
+   "count": 2255
   },
   {
    "label": "连接超时",
-   "count": 340
+   "count": 267
   },
   {
-   "label": "其他",
-   "count": 232
-  },
-  {
-   "label": "HTTP 4xx",
-   "count": 229
-  },
-  {
-   "label": "带宽不足",
-   "count": 215
+   "label": "流数据不足",
+   "count": 159
   },
   {
    "label": "连接失败",
-   "count": 145
+   "count": 142
+  },
+  {
+   "label": "HTTP 4xx",
+   "count": 133
+  },
+  {
+   "label": "其他",
+   "count": 106
+  },
+  {
+   "label": "带宽不足",
+   "count": 46
   },
   {
    "label": "HTTP 5xx",
-   "count": 7
-  },
-  {
-   "label": "HTTP 304",
-   "count": 1
+   "count": 6
   },
   {
    "label": "其他异常",
-   "count": 1
+   "count": 2
   },
   {
-   "label": "读取超时",
+   "label": "HTTP 304",
    "count": 1
   }
  ],
  "categories": [
   {
    "name": "📺其他频道",
-   "count": 206
-  },
-  {
-   "name": "📺央视频道",
-   "count": 37
+   "count": 227
   },
   {
    "name": "☘️浙江频道",
-   "count": 35
+   "count": 54
+  },
+  {
+   "name": "📺央视频道",
+   "count": 50
+  },
+  {
+   "name": "☘️广东频道",
+   "count": 45
+  },
+  {
+   "name": "📡卫视频道",
+   "count": 41
   },
   {
    "name": "🎉春晚频道",
    "count": 35
   },
   {
-   "name": "📡卫视频道",
-   "count": 32
-  },
-  {
-   "name": "☘️广东频道",
-   "count": 23
-  },
-  {
    "name": "☘️吉林频道",
    "count": 16
+  },
+  {
+   "name": "☘️四川频道",
+   "count": 15
+  },
+  {
+   "name": "🏀体育频道",
+   "count": 14
   },
   {
    "name": "🌊港·澳·台",
@@ -275,51 +278,63 @@
    "count": 13
   },
   {
-   "name": "☘️四川频道",
-   "count": 13
-  },
-  {
-   "name": "☘️江苏频道",
-   "count": 9
-  },
-  {
    "name": "☘️湖南频道",
-   "count": 9
-  },
-  {
-   "name": "📺其他频道,#genre#",
-   "count": 7
+   "count": 11
   },
   {
    "name": "☘️4K/8K超高清频道",
-   "count": 6
+   "count": 10
+  },
+  {
+   "name": "☘️江苏频道",
+   "count": 10
+  },
+  {
+   "name": "📺IPTV系列",
+   "count": 10
   },
   {
    "name": "🪁动画频道",
-   "count": 6
+   "count": 7
   },
   {
    "name": "☘️山西频道",
    "count": 6
   },
   {
-   "name": "🏀体育频道",
+   "name": "☘️广西频道",
+   "count": 6
+  },
+  {
+   "name": "📺数字频道",
+   "count": 5
+  },
+  {
+   "name": "📺中国教育电视台",
    "count": 4
+  },
+  {
+   "name": "📺iHOT系列",
+   "count": 4
+  },
+  {
+   "name": "📺中国国际电视台",
+   "count": 3
+  },
+  {
+   "name": "📚教育频道",
+   "count": 3
   },
   {
    "name": "☘️福建频道",
    "count": 3
   },
   {
-   "name": "📺IPTV系列",
-   "count": 3
-  },
-  {
-   "name": "📺中国教育电视台",
+   "name": "🎥电影频道",
    "count": 2
   },
   {
-   "name": "🎥电影频道",
+   "name": "🎬剧场频道",
    "count": 2
   },
   {
@@ -327,11 +342,11 @@
    "count": 2
   },
   {
-   "name": "☘️安徽频道",
+   "name": "☘️辽宁频道",
    "count": 2
   },
   {
-   "name": "☘️广西频道",
+   "name": "☘️安徽频道",
    "count": 2
   },
   {
@@ -339,23 +354,7 @@
    "count": 2
   },
   {
-   "name": "📺iHOT系列",
-   "count": 2
-  },
-  {
-   "name": "📺数字频道",
-   "count": 2
-  },
-  {
-   "name": "📺中国国际电视台",
-   "count": 1
-  },
-  {
-   "name": "🎬剧场频道",
-   "count": 1
-  },
-  {
-   "name": "📚教育频道",
+   "name": "☘️上海频道",
    "count": 1
   },
   {
@@ -363,11 +362,11 @@
    "count": 1
   },
   {
-   "name": "☘️辽宁频道",
+   "name": "☘️黑龙江频道",
    "count": 1
   },
   {
-   "name": "☘️黑龙江频道",
+   "name": "☘️江西频道",
    "count": 1
   },
   {
@@ -377,13 +376,9 @@
   {
    "name": "☘️甘肃频道",
    "count": 1
-  },
-  {
-   "name": "📺中国国际电视台,#genre#",
-   "count": 1
   }
  ],
  "files": {
-  "live_m3u_bytes": 156403
+  "live_m3u_bytes": 198316
  }
 }
