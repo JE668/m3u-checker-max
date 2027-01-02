@@ -197,6 +197,89 @@ class TestFetchSourceMetaContract(unittest.TestCase):
         self.assertIn("get-m3u", err)
 
 
+class TestFetchSourceMetaFallback(unittest.TestCase):
+    """CDN 代理不可用（非 200 / 请求异常）时回退直连 raw.githubusercontent.com。"""
+
+    def _resp(self, status, payload=None, text=None):
+        resp = mock.Mock()
+        resp.status_code = status
+        resp.text = text if text is not None else json.dumps(payload)
+        return resp
+
+    def _call(self, responder):
+        calls = []
+
+        def fake_get(url, timeout=10):
+            calls.append(url)
+            return responder(url)
+
+        with mock.patch.object(F, "get_session") as ms:
+            ms.return_value.get.side_effect = fake_get
+            with redirect_stderr(io.StringIO()) as buf:
+                result = F.fetch_source_meta()
+        return result, buf.getvalue(), calls
+
+    def test_raw_url_is_direct_github(self):
+        self.assertTrue(F.SOURCE_META_RAW_URL.startswith("https://raw.githubusercontent.com/JE668/get-m3u/"))
+        self.assertNotIn(C.CDN_BASE, F.SOURCE_META_RAW_URL)
+        self.assertEqual(F.SOURCE_META_URL, f"{C.CDN_BASE}/{F.SOURCE_META_RAW_URL}")
+
+    def test_cdn_200_does_not_touch_fallback(self):
+        payload = {"_version": 2, "1.2.3.4:4000": {"bandwidth_mbps": 2.5}}
+        result, err, calls = self._call(lambda url: self._resp(200, payload))
+        self.assertEqual(calls, [F.SOURCE_META_URL])
+        self.assertEqual(result, {"1.2.3.4:4000": {"bandwidth_mbps": 2.5}})
+        self.assertNotIn("回退", err)
+
+    def test_cdn_non_200_falls_back_to_raw_with_warning(self):
+        payload = {"_version": 2, "_method": {"name": "sample_download", "sample_bytes": 1048576},
+                   "1.2.3.4:4000": {"bandwidth_mbps": 2.5}}
+
+        def responder(url):
+            if url == F.SOURCE_META_URL:
+                return self._resp(429, text="error code: 1027")
+            return self._resp(200, payload)
+
+        result, err, calls = self._call(responder)
+        self.assertEqual(calls, [F.SOURCE_META_URL, F.SOURCE_META_RAW_URL])
+        self.assertIn("HTTP 429", err)
+        self.assertIn("回退直连 raw.githubusercontent.com", err)
+        self.assertIn("已加载探针元数据: 1 台服务器 (v2)", err)
+        self.assertEqual(result, {"1.2.3.4:4000": {"bandwidth_mbps": 2.5}})
+
+    def test_cdn_request_exception_falls_back(self):
+        payload = {"_version": 2, "1.2.3.4:4000": {"bandwidth_mbps": 2.5}}
+
+        def responder(url):
+            if url == F.SOURCE_META_URL:
+                raise F.requests.exceptions.ConnectionError("cdn down")
+            return self._resp(200, payload)
+
+        result, err, calls = self._call(responder)
+        self.assertEqual(calls, [F.SOURCE_META_URL, F.SOURCE_META_RAW_URL])
+        self.assertIn("请求异常", err)
+        self.assertIn("回退直连 raw.githubusercontent.com", err)
+        self.assertEqual(result, {"1.2.3.4:4000": {"bandwidth_mbps": 2.5}})
+
+    def test_both_unavailable_returns_none_with_warnings(self):
+        def responder(url):
+            if url == F.SOURCE_META_URL:
+                return self._resp(429, text="error code: 1027")
+            return self._resp(503, text="unavailable")
+
+        result, err, calls = self._call(responder)
+        self.assertEqual(calls, [F.SOURCE_META_URL, F.SOURCE_META_RAW_URL])
+        self.assertIsNone(result)
+        self.assertIn("HTTP 429", err)
+        self.assertIn("回退直连 raw.githubusercontent.com", err)
+        self.assertIn("HTTP 503", err)
+
+    def test_parse_failure_warns_and_returns_none(self):
+        result, err, calls = self._call(lambda url: self._resp(200, text="<html>not json</html>"))
+        self.assertIsNone(result)
+        self.assertIn("解析失败", err)
+
+
 class TestFetcher(unittest.TestCase):
     def test_save_parse_results(self):
         """save_parse_results 须复现原内联写文件行为，且对已有条目去重。"""

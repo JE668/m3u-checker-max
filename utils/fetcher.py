@@ -10,6 +10,7 @@ import requests
 from utils.config import (
     _AI_AVAILABLE,
     ALIAS_FILE,
+    SOURCE_META_RAW_URL,
     SOURCE_META_URL,
     SOURCES_FILE,
     UNMATCHED_FILE,
@@ -228,47 +229,69 @@ def fetch_source_meta() -> Optional[dict]:
     - _version 缺失 → 按 v1 兼容处理并警告（契约校验）
     - _version > 2 → 警告未知新版本，已知字段仍兼容
     - _generated_at 距现在 > 24h → 警告上游 get-m3u 可能已停摆
+    - CDN 代理非 200 或请求异常 → 告警并回退直连 raw.githubusercontent.com 重试
     """
-    try:
-        r = get_session().get(SOURCE_META_URL, timeout=10)
-        if r.status_code == 200:
+    candidates = (
+        (SOURCE_META_URL, "CDN 代理"),
+        (SOURCE_META_RAW_URL, "直连 raw.githubusercontent.com"),
+    )
+    for idx, (url, label) in enumerate(candidates):
+        has_fallback = idx < len(candidates) - 1
+        try:
+            r = get_session().get(url, timeout=10)
+        except requests.RequestException as e:
+            if has_fallback:
+                live_print(f"⚠️ 探针元数据 {label} 请求异常 ({e})，回退直连 raw.githubusercontent.com")
+            else:
+                live_print(f"⚠️ 探针元数据 {label} 不可用: {e}")
+            continue
+        if r.status_code != 200:
+            if has_fallback:
+                live_print(f"⚠️ 探针元数据 {label} 返回 HTTP {r.status_code}，回退直连 raw.githubusercontent.com")
+            else:
+                live_print(f"⚠️ 探针元数据 {label} 返回 HTTP {r.status_code}，不可用")
+            continue
+        try:
             meta = json.loads(r.text)
-            # 契约校验：_version 字段
-            meta_version = meta.pop("_version", None)
-            if meta_version is None:
-                live_print("⚠️ 探针元数据缺少 _version 契约字段，按 v1 兼容处理")
-                meta_version = 1
-            elif not isinstance(meta_version, int) or meta_version < 1:
-                live_print(f"⚠️ 探针元数据版本异常 (v{meta_version})，按 v1 处理")
-                meta_version = 1
-            elif meta_version > 2:
-                live_print(f"⚠️ 探针元数据为未知新版本 (v{meta_version})，已知字段仍兼容")
+        except (ValueError, json.JSONDecodeError) as e:
+            live_print(f"⚠️ 探针元数据解析失败: {e}")
+            return None
+        if not isinstance(meta, dict):
+            live_print("⚠️ 探针元数据格式异常（非 JSON 对象）")
+            return None
 
-            # v2：采样口径（仅记录日志，排序仍用 bandwidth_mbps）
-            method = meta.pop("_method", None)
-            if isinstance(method, dict):
-                live_print(f"📏 探针口径: {method.get('name', '?')} / 采样 {method.get('sample_bytes', '?')}B "
-                           f"/ 超时 {method.get('timeout_seconds', '?')}s / 指标 {method.get('metric', '?')}")
+        # 契约校验：_version 字段
+        meta_version = meta.pop("_version", None)
+        if meta_version is None:
+            live_print("⚠️ 探针元数据缺少 _version 契约字段，按 v1 兼容处理")
+            meta_version = 1
+        elif not isinstance(meta_version, int) or meta_version < 1:
+            live_print(f"⚠️ 探针元数据版本异常 (v{meta_version})，按 v1 处理")
+            meta_version = 1
+        elif meta_version > 2:
+            live_print(f"⚠️ 探针元数据为未知新版本 (v{meta_version})，已知字段仍兼容")
 
-            # 陈旧度检测：上游 get-m3u 停摆时此处会暴露
-            generated_at = meta.pop("_generated_at", None)
-            if generated_at:
-                try:
-                    ts = datetime.strptime(generated_at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-                    age_h = (datetime.now(timezone.utc) - ts).total_seconds() / 3600
-                    if age_h > 24:
-                        live_print(f"⚠️ 探针元数据已陈旧 ({age_h:.0f}h 前生成)，上游 get-m3u 可能已停摆")
-                except ValueError:
-                    live_print(f"⚠️ 探针元数据 _generated_at 格式异常: {generated_at}")
+        # v2：采样口径（仅记录日志，排序仍用 bandwidth_mbps）
+        method = meta.pop("_method", None)
+        if isinstance(method, dict):
+            live_print(f"📏 探针口径: {method.get('name', '?')} / 采样 {method.get('sample_bytes', '?')}B "
+                       f"/ 超时 {method.get('timeout_seconds', '?')}s / 指标 {method.get('metric', '?')}")
 
-            # host_port 统一为 lowercase（URL 解析可能大小写敏感）；忽略非字典值
-            meta = {k.lower(): v for k, v in meta.items() if isinstance(v, dict)}
-            live_print(f"📡 已加载探针元数据: {len(meta)} 台服务器 (v{meta_version})")
-            return meta
-    except requests.RequestException as e:
-        live_print(f"⚠️ 探针元数据不可用: {e}")
-    except (ValueError, json.JSONDecodeError) as e:
-        live_print(f"⚠️ 探针元数据解析失败: {e}")
+        # 陈旧度检测：上游 get-m3u 停摆时此处会暴露
+        generated_at = meta.pop("_generated_at", None)
+        if generated_at:
+            try:
+                ts = datetime.strptime(generated_at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+                age_h = (datetime.now(timezone.utc) - ts).total_seconds() / 3600
+                if age_h > 24:
+                    live_print(f"⚠️ 探针元数据已陈旧 ({age_h:.0f}h 前生成)，上游 get-m3u 可能已停摆")
+            except ValueError:
+                live_print(f"⚠️ 探针元数据 _generated_at 格式异常: {generated_at}")
+
+        # host_port 统一为 lowercase（URL 解析可能大小写敏感）；忽略非字典值
+        meta = {k.lower(): v for k, v in meta.items() if isinstance(v, dict)}
+        live_print(f"📡 已加载探针元数据: {len(meta)} 台服务器 (v{meta_version})")
+        return meta
     return None
 
 # ===============================
