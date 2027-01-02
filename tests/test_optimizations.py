@@ -9,6 +9,7 @@
 import io
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import time
@@ -174,10 +175,19 @@ class TestFetchSourceMetaContract(unittest.TestCase):
         self.assertEqual(result["1.2.3.4:4000"]["bandwidth_mbps"], 2.5)
 
     def test_newer_version_warns_but_compatible(self):
-        payload = {"_version": 2, "1.2.3.4:4000": {"bandwidth_mbps": 2.5}}
+        payload = {"_version": 3, "1.2.3.4:4000": {"bandwidth_mbps": 2.5}}
         result, err = self._call(payload)
         self.assertIn("未知新版本", err)
         self.assertIn("1.2.3.4:4000", result)
+
+    def test_v2_meta_with_method_is_clean(self):
+        """get-m3u v2：_method 是口径元数据，不能被当成一台服务器；且不告警未知版本。"""
+        payload = {"_version": 2, "_method": {"name": "sample_download", "sample_bytes": 1048576},
+                   "1.2.3.4:4000": {"bandwidth_mbps": 2.5}}
+        result, err = self._call(payload)
+        self.assertNotIn("未知新版本", err)
+        self.assertNotIn("_method", result)
+        self.assertEqual(result, {"1.2.3.4:4000": {"bandwidth_mbps": 2.5}})
 
     def test_stale_meta_warns_over_24h(self):
         stale = (datetime.now(timezone.utc) - timedelta(hours=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -251,59 +261,40 @@ class TestSpeedtest(unittest.TestCase):
         self.assertLessEqual(events.count("ok"), S.SUCCESS_LOG_SAMPLE_LIMIT)
         self.assertEqual(events.count("fail"), 1)
 
-    def test_probe_resolution_pipe(self):
-        """单次下载管道模式：ffprobe 不可用时 (0,0)；可用时解析管道字节。"""
+    def test_probe_resolution_direct_url(self):
+        """直连 URL 探测（v2）：ffprobe 不可用→(0,0)；可用→解析 JSON；超时→(0,0) 且计数。
+
+        回归背景：v1 先 stdin.close() 再 communicate()，在 Python 3.12 抛
+        ValueError 被宽泛 except 吞掉 → 全量返回 (0,0)；且 pipe 无法解析 HLS 相对分片。
+        """
         S._ffprobe_checked = True
         S._ffprobe_available = False
+        S.reset_probe_failure_stats()
         self.assertEqual(S.probe_resolution("x"), (0, 0))
+        self.assertEqual(S.get_probe_failure_stats().get("ffprobe_missing"), 1)
         S._ffprobe_available = True
 
-        captured = []
+        calls = {}
 
-        class FakeResp:
-            def __init__(self, chunks):
-                self._chunks = chunks
-                self.status_code = 200
-                self.closed = False
+        def fake_run(cmd, **kwargs):
+            calls["cmd"] = cmd
+            calls["kwargs"] = kwargs
+            return subprocess.CompletedProcess(cmd, 0, b'{"streams":[{"width":1920,"height":1080}]}', b"")
 
-            def __enter__(self):
-                return self
+        S.subprocess.run = fake_run
+        self.assertEqual(S.probe_resolution("http://example.com/a.m3u8"), (1920, 1080))
+        self.assertIn("-i", calls["cmd"])
+        self.assertEqual(calls["cmd"][calls["cmd"].index("-i") + 1], "http://example.com/a.m3u8")
+        self.assertNotIn("pipe:0", calls["cmd"])
+        self.assertIn("timeout", calls["kwargs"])
 
-            def __exit__(self, *a):
-                self.closed = True
+        def timeout_run(cmd, **kwargs):
+            raise subprocess.TimeoutExpired(cmd, 1)
 
-            def iter_content(self, chunk_size=65536):
-                for c in self._chunks:
-                    yield c
-
-        class FakeStdin:
-            def write(self, c):
-                captured.append(c)
-
-            def close(self):
-                pass
-
-        class FakeProc:
-            def __init__(self, *a, **k):
-                self.stdin = FakeStdin()
-
-            def communicate(self, timeout=None):
-                return ('{"streams":[{"width":1920,"height":1080}]}', "")
-
-            def kill(self):
-                pass
-
-        S.get_session = lambda: type("S", (), {"get": lambda self, u, **k: FakeResp([b"x" * 65536, b"y" * 65536])})()
-        captured_kwargs = {}
-        def fake_popen(*a, **k):
-            captured_kwargs.update(k)
-            return FakeProc()
-        S.subprocess.Popen = fake_popen
-        self.assertEqual(S.probe_resolution("x"), (1920, 1080))
-        self.assertEqual(sum(len(c) for c in captured), 128 * 1024)
-        # 回归 #1：stdin 必须以二进制模式打开（不能 text=True），否则往 stdin 写 bytes 会抛 TypeError
-        self.assertNotIn("text", captured_kwargs)
-        self.assertNotEqual(captured_kwargs.get("text"), True)
+        S.subprocess.run = timeout_run
+        S.reset_probe_failure_stats()
+        self.assertEqual(S.probe_resolution("http://example.com/b.ts"), (0, 0))
+        self.assertEqual(S.get_probe_failure_stats().get("timeout"), 1)
 
 
 class TestConfig(unittest.TestCase):
@@ -332,6 +323,8 @@ class TestMainCIState(unittest.TestCase):
             epg_report={"channels": 5},
             start_time=1700000000.0,
             resolution_map={"http://a/1": (1920, 1080)},
+            url_bandwidth={"http://a/1": 4.2},
+            probe_failures={"timeout": 1},
             logs_success=[("CCTV-1", "http://a/1")],
             logs_fail=[("BAD", "http://bad", "timeout")],
             fail_counts={"timeout": 1},
@@ -368,6 +361,7 @@ class TestMainCIState(unittest.TestCase):
             "resolution_map": st.resolution_map, "logs_success": st.logs_success,
             "logs_fail": st.logs_fail, "fail_counts": st.fail_counts,
             "source_stats": st.source_stats, "_version": 1,
+            "url_bandwidth": st.url_bandwidth, "probe_failures": st.probe_failures,
         }
         # 经 _ser 归一化后两份结构必须完全一致（证明序列化等价，无遗漏/多余）
         self.assertEqual(self._old_ser(old), self._old_ser(new_blob))
@@ -393,6 +387,7 @@ class TestMainCIState(unittest.TestCase):
                 "chan_to_cat", "chans_in_cat", "channel_to_station", "channel_model",
                 "epg_report", "start_time", "resolution_map", "logs_success",
                 "logs_fail", "fail_counts", "source_stats",
+                "url_bandwidth", "probe_failures",
             },
         )
 

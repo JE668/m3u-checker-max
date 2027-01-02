@@ -223,9 +223,10 @@ def save_parse_results(unmatched_names: Set[str], ai_pending_aliases: Dict[str, 
 def fetch_source_meta() -> Optional[dict]:
     """获取 get-m3u 探针元数据，返回 {host_port: {bandwidth_mbps: float}}
 
-    支持带 _version 字段的 JSON（v1）和旧版无版本字段格式（向后兼容）。
+    支持带 _version 字段的 JSON（v1/v2）和旧版无版本字段格式（向后兼容）。
+    - v2 新增 _method（采样口径：sample_bytes / timeout_seconds / metric）
     - _version 缺失 → 按 v1 兼容处理并警告（契约校验）
-    - _version > 1 → 警告未知新版本，已知字段仍兼容
+    - _version > 2 → 警告未知新版本，已知字段仍兼容
     - _generated_at 距现在 > 24h → 警告上游 get-m3u 可能已停摆
     """
     try:
@@ -240,8 +241,14 @@ def fetch_source_meta() -> Optional[dict]:
             elif not isinstance(meta_version, int) or meta_version < 1:
                 live_print(f"⚠️ 探针元数据版本异常 (v{meta_version})，按 v1 处理")
                 meta_version = 1
-            elif meta_version > 1:
+            elif meta_version > 2:
                 live_print(f"⚠️ 探针元数据为未知新版本 (v{meta_version})，已知字段仍兼容")
+
+            # v2：采样口径（仅记录日志，排序仍用 bandwidth_mbps）
+            method = meta.pop("_method", None)
+            if isinstance(method, dict):
+                live_print(f"📏 探针口径: {method.get('name', '?')} / 采样 {method.get('sample_bytes', '?')}B "
+                           f"/ 超时 {method.get('timeout_seconds', '?')}s / 指标 {method.get('metric', '?')}")
 
             # 陈旧度检测：上游 get-m3u 停摆时此处会暴露
             generated_at = meta.pop("_generated_at", None)
@@ -254,8 +261,8 @@ def fetch_source_meta() -> Optional[dict]:
                 except ValueError:
                     live_print(f"⚠️ 探针元数据 _generated_at 格式异常: {generated_at}")
 
-            # host_port 统一为 lowercase（URL 解析可能大小写敏感）
-            meta = {k.lower(): v for k, v in meta.items()}
+            # host_port 统一为 lowercase（URL 解析可能大小写敏感）；忽略非字典值
+            meta = {k.lower(): v for k, v in meta.items() if isinstance(v, dict)}
             live_print(f"📡 已加载探针元数据: {len(meta)} 台服务器 (v{meta_version})")
             return meta
     except requests.RequestException as e:

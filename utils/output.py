@@ -1,3 +1,4 @@
+import json
 import os
 import tempfile
 from datetime import datetime
@@ -11,7 +12,9 @@ from utils.config import (
     MIN_RESOLUTION,
     MIN_RESOLUTION_PIXELS,
     OUTPUT_M3U,
+    OUTPUT_STATS,
     OUTPUT_TXT,
+    RESOLUTION_STRICT,
     SUCCESS_LOG_SAMPLE_LIMIT,
     live_print,
 )
@@ -20,7 +23,43 @@ from utils.loaders import get_local_logo_url
 
 __all__ = [
     "write_outputs",
+    "write_stats",
+    "url_sort_key",
 ]
+
+
+def url_sort_key(item, resolution_map: Optional[Dict[str, Tuple[int, int]]] = None):
+    """频道内 URL 排序：白名单免测 → 已知高分辨率 → 未知分辨率 → 其余按连接耗时。
+
+    旧实现只按 elapsed 排序，高分辨率源可能排在未知/低清源之后；且未知分辨率
+    （w*h==0）会被默认放行，用户看到的结果里混着大量非 1080P 源。
+    """
+    url, elapsed = item[0], item[1]
+    w, h = (resolution_map or {}).get(url, (0, 0))
+    known = w > 0 and h > 0
+    return (
+        0 if elapsed < 0 else 1,
+        0 if known else 1,
+        -(w * h) if known else 0,
+        elapsed,
+    )
+
+
+def write_stats(stats: Dict[str, Any]) -> None:
+    """原子写入 output/stats.json —— 仪表盘唯一数据源（不再解析 log.txt）。"""
+    os.makedirs(os.path.dirname(OUTPUT_STATS) or ".", exist_ok=True)
+    tmp = OUTPUT_STATS + ".tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(stats, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, OUTPUT_STATS)
+    except OSError as e:
+        live_print(f"⚠️ 写入 stats.json 失败: {e}")
+        if os.path.exists(tmp):
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
 
 
 def write_outputs(valid_results: Dict[str, List[Tuple[str, float]]], cat_order: List[str], chans_in_cat: Dict[str, List[str]], epg_report: list, logs_success: list, logs_fail: list, logs_whitelist: list, logs_blacklist: list, extra_stats: Optional[Dict[str, Any]] = None, adult_results: Optional[Dict[str, List[Tuple[str, float]]]] = None, channel_to_station: Optional[Dict[str, str]] = None, resolution_map: Optional[Dict[str, Tuple[int, int]]] = None, adult_source_urls: Optional[set] = None, adult_configured: bool = False) -> None:
@@ -37,6 +76,10 @@ def write_outputs(valid_results: Dict[str, List[Tuple[str, float]]], cat_order: 
     # 分辨率过滤统计
     reso_filtered = 0
     reso_ok = 0
+    reso_unknown = 0
+    reso_unknown_filtered = 0
+    channels_written = set()
+    categories_written = []
 
     # ── 原子写入：先写临时文件再 rename，防止中途崩溃产生残缺文件 ──
     _tmp_m3u = OUTPUT_M3U + '.tmp'
@@ -48,19 +91,26 @@ def write_outputs(valid_results: Dict[str, List[Tuple[str, float]]], cat_order: 
                 cat_written_in_txt = False
                 for name in chans_in_cat.get(cat, []):
                     if name in valid_results:
-                        # elapsed 排最前（白名单免测），其余按速度升序
-                        valid_urls = sorted(valid_results[name], key=lambda x: (0 if x[1] < 0 else 1, x[1]))
+                        # 白名单免测 → 已知高分辨率 → 未知分辨率 → 连接耗时
+                        valid_urls = sorted(valid_results[name], key=lambda it: url_sort_key(it, resolution_map))
                         for url, elapsed in valid_urls:
                             # 分辨率过滤
                             res = resolution_map.get(url, (0, 0))
                             w, h = res
-                            if MIN_RESOLUTION_PIXELS > 0 and w * h > 0 and w * h < MIN_RESOLUTION_PIXELS:
+                            known = w > 0 and h > 0
+                            if known and MIN_RESOLUTION_PIXELS > 0 and w * h < MIN_RESOLUTION_PIXELS:
                                 reso_filtered += 1
                                 continue
+                            if not known:
+                                if RESOLUTION_STRICT:
+                                    reso_unknown_filtered += 1
+                                    continue
+                                reso_unknown += 1
 
                             if not cat_written_in_txt:
                                 ftxt.write(f"\n{cat}\n")
                                 cat_written_in_txt = True
+                                categories_written.append(cat)
 
                             logo = get_local_logo_url(name)
                             if not logo:
@@ -76,6 +126,7 @@ def write_outputs(valid_results: Dict[str, List[Tuple[str, float]]], cat_order: 
                             fm3u.write(f"{url}\n")
                             ftxt.write(f"{name},{url}\n")
                             reso_ok += 1
+                            channels_written.add(name)
         # 两个文件都写完，原子替换
         os.replace(_tmp_m3u, OUTPUT_M3U)
         os.replace(_tmp_txt, OUTPUT_TXT)
@@ -195,4 +246,13 @@ def write_outputs(valid_results: Dict[str, List[Tuple[str, float]]], cat_order: 
             f.write(f"\n分辨率筛选: 通过={reso_ok}, 过滤={reso_filtered} (阈值={MIN_RESOLUTION})\n")
 
     live_print("✅ 所有结果文件已生成至 output/ 目录")
+    return {
+        "output_urls": reso_ok,
+        "channels_written": len(channels_written),
+        "categories_written": len(categories_written),
+        "resolution_filtered_low": reso_filtered,
+        "resolution_unknown_kept": reso_unknown,
+        "resolution_unknown_filtered_strict": reso_unknown_filtered,
+        "adult_urls": adult_written,
+    }
 

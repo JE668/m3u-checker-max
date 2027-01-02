@@ -40,25 +40,40 @@ class TestModuleImports(unittest.TestCase):
         self.assertIs(C.retry_request, H.retry_request)
 
     def test_feedback_contract_fields(self):
-        """write_feedback 必须产出 server_scores/dead_ips（get-m3u 依赖契约）"""
+        """write_feedback v2：产出 server_scores/dead_ips（get-m3u 依赖契约），
+        且来源按 URL 归因、best_bw 为真实带宽而非耗时。"""
         import json
         import tempfile
         import main as M
         with tempfile.TemporaryDirectory() as td:
             M.FEEDBACK_FILE = os.path.join(td, "feedback.json")
             M.write_feedback(
-                {"CCTV-1": [("http://1.2.3.4:4000/rtp/x", 2.0)]},
-                {}, {},
+                {"CCTV-1": [("http://1.2.3.4:4000/rtp/x", 2.0),
+                            ("http://5.6.7.8:9000/live/y.m3u8", 0.8)]},
+                {"http://1.2.3.4:4000/rtp/x": "https://src/self-m3u.txt",
+                 "http://5.6.7.8:9000/live/y.m3u8": "https://src/public.m3u"},
+                {},
                 to_test=[("CCTV-1", "http://1.2.3.4:4000/rtp/x"),
                          ("X", "http://9.9.9.9:8000/a"),
                          ("Y", "http://9.9.9.9:8000/b"),
                          ("Z", "http://9.9.9.9:8000/c")],
+                url_bandwidth={"http://1.2.3.4:4000/rtp/x": 4.2,
+                               "http://5.6.7.8:9000/live/y.m3u8": 1.5},
             )
             fb = json.load(open(M.FEEDBACK_FILE, encoding="utf-8"))
-        self.assertEqual(fb["_version"], 1)
+        self.assertEqual(fb["_version"], 2)
         self.assertIn("server_scores", fb)
         self.assertIn("dead_ips", fb)
         self.assertEqual(fb["dead_ips"], ["9.9.9.9:8000"])
+        # 一条频道来自两个来源：两个来源都要计入，不能只归给第一条 URL 的来源
+        self.assertEqual(fb["channel_scores"]["CCTV-1"]["sources"],
+                         ["https://src/public.m3u", "https://src/self-m3u.txt"])
+        self.assertEqual(fb["source_scores"]["https://src/self-m3u.txt"]["valid_channels"], 1)
+        self.assertEqual(fb["source_scores"]["https://src/public.m3u"]["urls"], 1)
+        self.assertNotIn("unknown", fb["source_scores"])
+        # best_bw 必须是带宽（Mbps），不是耗时（秒）
+        self.assertEqual(fb["server_scores"]["1.2.3.4:4000"]["best_bw"], 4.2)
+        self.assertEqual(fb["server_scores"]["1.2.3.4:4000"]["best_elapsed"], 2.0)
 
 
 if __name__ == "__main__":

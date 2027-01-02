@@ -327,10 +327,8 @@
     <button class="btn btn-primary" onclick="copyM3U()">📋 复制 M3U</button>
     <a class="btn" href="output/live.m3u" download>⬇ M3U</a>
     <a class="btn" href="output/live.txt" download>⬇ TXT</a>
-    <a class="btn" href="output/adult.m3u" download>限制级M3U</a>
     <a class="btn" href="output/epg.xml" target="_blank">📺 EPG</a>
     <a class="btn" href="output/epg.xml.gz" download>🗜 EPG(GZ)</a>
-    <a class="btn" href="output/log.txt" target="_blank">📄 日志</a>
     <span class="guide-toggle" onclick="toggleGuide()">❓ 使用方法</span>
   </div>
 
@@ -338,12 +336,12 @@
   <div class="guide-box" id="guide-box">
     <div class="mb-2 fw-bold" style="margin-bottom:0.5rem;">📺 在播放器中导入 M3U 地址</div>
     <table style="width:100%;">
-      <tr><td>M3U 地址</td><td><code id="m3u-url-copy">https://gh.felicity.ac.cn/https://raw.githubusercontent.com/JE668/m3u-checker-max/main/output/live.m3u</code></td></tr>
+      <tr><td>M3U 地址</td><td><code id="m3u-url-copy">https://gh.felicity.ac.cn/https://raw.githubusercontent.com/JE668/m3u-checker-max/gh-pages/output/live.m3u</code></td></tr>
       <tr><td>IPTV Smarters</td><td>设置 → 添加播放列表 → M3U URL → 粘贴</td></tr>
       <tr><td>VLC</td><td>媒体 → 打开网络串流 → 粘贴地址</td></tr>
       <tr><td>Kodi / PVR</td><td>PVR IPTV Simple Client → M3U URL → 粘贴</td></tr>
       <tr><td>PotPlayer</td><td>打开链接 → Ctrl+U → 粘贴</td></tr>
-      <tr><td>EPG 地址</td><td><code>https://gh.felicity.ac.cn/https://raw.githubusercontent.com/JE668/m3u-checker-max/main/output/epg.xml</code></td></tr>
+      <tr><td>EPG 地址</td><td><code>https://gh.felicity.ac.cn/https://raw.githubusercontent.com/JE668/m3u-checker-max/gh-pages/output/epg.xml</code></td></tr>
     </table>
   </div>
 
@@ -385,6 +383,14 @@
       </div>
     </div>
 
+    <!-- 分辨率分布 -->
+    <div class="section">
+      <div class="section-title">🖥️ 分辨率分布 <span class="badge" id="reso-badge">0</span></div>
+      <div class="section-body">
+        <div id="reso-list"></div>
+      </div>
+    </div>
+
     <!-- 来源可靠性 -->
     <div class="section">
       <div class="section-title">📡 来源可靠性</div>
@@ -418,7 +424,7 @@ const savedTheme = localStorage.getItem('theme');
 if (savedTheme === 'light') toggleTheme();
 
 /* ── 工具 ── */
-const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+const esc = s => { const d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; };
 
 function toast(msg, icon) {
   const el = document.getElementById('toast');
@@ -435,7 +441,7 @@ function copyM3U() {
 }
 
 function fmtSize(bytes) {
-  if (!bytes || bytes === 0) return '-';
+  if (!bytes) return '-';
   if (bytes < 1024) return bytes + 'B';
   if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + 'KB';
   return (bytes/1024/1024).toFixed(1) + 'MB';
@@ -463,80 +469,41 @@ function getCatColor(name) {
   return '#3b82f6';
 }
 
-/* ── 解析 log.txt ── */
-function parseLog(text) {
-  const lines = text.split('\n');
-  const d = { updateTime: '', runtime: '', categories: [], failures: [], sources: [] };
-  let section = null;
+/* ── 通用条形渲染（失败原因 / 分辨率共用） ── */
+function renderBars(el, rows) {
+  if (!rows.length) { el.innerHTML = '<div style="color:var(--text3);font-size:0.85rem;">暂无数据</div>'; return; }
+  const max = Math.max(...rows.map(r => r.count), 1);
+  el.innerHTML = rows.map((r, i) => {
+    const pct = r.count / max * 100;
+    const cls = ['c1','c2','c3','c4'][Math.min(i, 3)];
+    return `<div class="fail-row">
+      <span class="label">${esc(r.label)}</span>
+      <div class="bar"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div>
+      <span class="num">${r.count}</span>
+    </div>`;
+  }).join('');
+}
 
-  for (const line of lines) {
-    const t = line.trim();
-    if (!t) continue;
+/* ── 渲染（数据源：output/stats.json，单一结构化契约） ── */
+function renderDashboard(st) {
+  const ch = st.channels || {};
+  const reso = st.resolution || {};
+  const epg = st.epg || {};
+  const cats = st.categories || [];
+  const sources = st.sources || [];
 
-    if (t.startsWith('任务时间:')) { d.updateTime = t.replace('任务时间:', '').trim(); continue; }
-    if (t.startsWith('总运行时长:')) { d.runtime = t.replace('总运行时长:', '').trim(); continue; }
-    if (t === '各来源测速结果:') { section = 'sources'; continue; }
-    if (t === '失败原因统计:') { section = 'failures'; continue; }
-    if (t === '分类频道存活情况:') { section = 'categories'; continue; }
-    if (t.startsWith('──')) continue;
-    if (t.startsWith('来源') && t.includes('成功') && t.includes('总计')) continue;
+  document.getElementById('s-ch').textContent  = ch.output != null ? ch.output : '-';
+  document.getElementById('s-cat').textContent = ch.categories != null ? ch.categories : '-';
+  document.getElementById('s-m3u').textContent = fmtSize((st.files || {}).live_m3u_bytes);
+  document.getElementById('s-epg').textContent = epg.channels != null ? epg.channels : '-';
+  document.getElementById('s-src').textContent = sources.length;
 
-    if (section === 'categories') {
-      const m = t.match(/(.+?)\s+(\d+)\s+个频道/);
-      if (m) d.categories.push({ name: m[1].trim(), count: parseInt(m[2]) });
-    }
-    if (section === 'failures') {
-      const m = t.match(/(.+?)\s+(\d+)$/);
-      if (m) d.failures.push({ label: m[1].trim(), count: parseInt(m[2]) });
-    }
-    if (section === 'sources') {
-      const m = t.match(/^(.+?)\s+(\d+)\s+(\d+)\s+([\d.]+)%/);
-      if (m) d.sources.push({ name: m[1].trim(), ok: +m[2], total: +m[3], rate: +m[4] });
-    }
+  if (st.generated_at) {
+    document.getElementById('update-time').textContent = '🕐 ' + st.generated_at.replace('T', ' ').slice(0, 16);
   }
-  return d;
-}
 
-/* ── 获取 EPG 频道数 ── */
-async function fetchEpgCount() {
-  try {
-    const r = await fetch('output/epg.xml');
-    const reader = r.body.getReader();
-    let total = 0, text = '';
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      text += new TextDecoder().decode(value);
-      total += value.length;
-      if (total > 50000) { reader.cancel(); break; }
-    }
-    return (text.match(/<channel\s+id=/g) || []).length;
-  } catch(e) { return null; }
-}
-
-/* ── 获取 M3U 信息 ── */
-async function fetchM3uStats() {
-  try {
-    const [head, txt] = await Promise.all([
-      fetch('output/live.m3u', { method: 'HEAD' }).catch(() => null),
-      fetch('output/live.txt').catch(() => null)
-    ]);
-    let size = '-';
-    if (head) size = fmtSize(parseInt(head.headers.get('content-length') || '0'));
-    let chCount = 0;
-    if (txt) {
-      const data = await txt.text();
-      chCount = data.split('\n').filter(l => l.trim() && l.includes(',')).length;
-    }
-    return { m3uSize: size, chCount };
-  } catch(e) { return { m3uSize: '-', chCount: 0 }; }
-}
-
-/* ── 渲染 ── */
-function renderDashboard(d) {
   // 分类
-  const catGrid = document.getElementById('cat-grid');
-  catGrid.innerHTML = d.categories.map(c => {
+  document.getElementById('cat-grid').innerHTML = cats.map(c => {
     const color = getCatColor(c.name);
     const cls = c.count >= 10 ? 'good' : c.count >= 3 ? 'ok' : 'low';
     return `<div class="cat-item" data-name="${esc(c.name)}">
@@ -544,61 +511,49 @@ function renderDashboard(d) {
       <span class="name">${esc(c.name)}</span>
       <span class="count ${cls}">${c.count}</span>
     </div>`;
-  }).join('');
-  document.getElementById('cat-count-badge').textContent = d.categories.length;
+  }).join('') || '<div style="color:var(--text3);font-size:0.85rem;">暂无数据</div>';
+  document.getElementById('cat-count-badge').textContent = cats.length;
 
-  // 失败
-  const maxFail = Math.max(...d.failures.map(f => f.count), 1);
-  document.getElementById('fail-list').innerHTML = d.failures.map((f, i) => {
-    const pct = f.count / maxFail * 100;
-    const cls = ['c1','c2','c3','c4'][Math.min(i, 3)];
-    return `<div class="fail-row">
-      <span class="label">${esc(f.label)}</span>
-      <div class="bar"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div>
-      <span class="num">${f.count}</span>
-    </div>`;
-  }).join('');
+  // 失败原因
+  renderBars(document.getElementById('fail-list'), (st.failures || []).map(f => ({label: f.label, count: f.count})));
 
-  // 来源
-  document.getElementById('src-tbody').innerHTML = d.sources.map(s => {
-    const cls = s.rate >= 15 ? 'good' : s.rate >= 5 ? 'ok' : 'bad';
+  // 分辨率分布
+  const dist = Object.entries(reso.distribution || {}).map(([label, count]) => ({label, count}))
+    .sort((a, b) => b.count - a.count);
+  renderBars(document.getElementById('reso-list'), dist);
+  document.getElementById('reso-badge').textContent =
+    reso.probed ? `已识别 ${reso.identified}/${reso.probed}` : '未探测';
+
+  // 来源可靠性
+  document.getElementById('src-tbody').innerHTML = sources.map(s => {
+    const rate = s.rate == null ? 0 : s.rate;
+    const cls = rate >= 15 ? 'good' : rate >= 5 ? 'ok' : 'bad';
     return `<tr>
-      <td class="src-name" title="${esc(s.name)}">${esc(s.name)}</td>
+      <td class="src-name" title="${esc(s.url || s.name)}">${esc(s.name)}</td>
       <td class="num-col">${s.ok}</td>
       <td class="num-col">${s.total}</td>
-      <td class="num-col"><span class="src-rate ${cls}">${s.rate.toFixed(1)}%</span></td>
+      <td class="num-col"><span class="src-rate ${cls}">${s.rate == null ? '-' : rate.toFixed(1) + '%'}</span></td>
     </tr>`;
-  }).join('');
+  }).join('') || '<tr><td colspan="4" style="color:var(--text3);">暂无数据</td></tr>';
+
+  if (st.elapsed_seconds != null) {
+    const m = st.elapsed_seconds / 60;
+    document.getElementById('runtime').textContent =
+      `⏱ 总运行时长: ${Math.round(st.elapsed_seconds)}s (${m.toFixed(1)}min) · 输出链接 ${ch.urls != null ? ch.urls : '-'} 条`;
+  }
 }
 
 /* ── 主流程 ── */
 async function main() {
   try {
-    const [logResp, epgCount, m3uStats] = await Promise.all([
-      fetch('output/log.txt'),
-      fetchEpgCount(),
-      fetchM3uStats()
-    ]);
-
-    const d = parseLog(await logResp.text());
-
-    document.getElementById('s-ch').textContent  = m3uStats.chCount;
-    document.getElementById('s-cat').textContent = d.categories.length;
-    document.getElementById('s-m3u').textContent = m3uStats.m3uSize;
-    document.getElementById('s-epg').textContent = epgCount !== null ? epgCount : '-';
-    document.getElementById('s-src').textContent = d.sources.length;
-
-    if (d.updateTime) document.getElementById('update-time').textContent = '🕐 ' + d.updateTime;
-
+    const resp = await fetch('output/stats.json', { cache: 'no-store' });
+    if (!resp.ok) throw new Error('stats.json HTTP ' + resp.status);
+    const st = await resp.json();
     document.getElementById('loading').classList.remove('show');
     document.getElementById('loading').style.display = 'none';
     document.getElementById('dashboard').style.display = 'block';
-
-    renderDashboard(d);
-
-    if (d.runtime) document.getElementById('runtime').textContent = '⏱ 总运行时长: ' + d.runtime;
-
-  } catch(err) {
+    renderDashboard(st);
+  } catch (err) {
     document.getElementById('loading').innerHTML =
       '<div class="sk-item" style="text-align:center;padding:2rem;">' +
       '<div style="font-size:2rem;margin-bottom:0.5rem;">⚠️</div>' +
