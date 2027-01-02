@@ -30,7 +30,7 @@ __all__ = [
     "CHECK_CONNECT_TIMEOUT", "CHECK_READ_TIMEOUT", "CHECK_TOTAL_TIMEOUT",
     "DOWNLOAD_TARGET_BYTES", "MIN_BANDWIDTH_MBPS",
     "PROBE_RESOLUTION", "PROBE_TIMEOUT", "MIN_RESOLUTION",
-    "CDN_BASE", "M3U_HEADER", "SOURCE_META_URL",
+    "CDN_BASE", "M3U_HEADER", "SOURCE_META_URL", "SOURCE_META_RAW_URL",
     "ALIAS_FILE", "DEMO_FILE", "SOURCES_FILE", "EPG_FILE",
     "LOG_FILE", "OUTPUT_M3U", "OUTPUT_TXT",
     "CATEGORY_RULES", "DEFAULT_CATEGORY", "NON_TV_PATTERNS",
@@ -227,7 +227,8 @@ REPO_RAW = f"{CDN_BASE}/https://raw.githubusercontent.com/JE668/m3u-checker-max/
 PAGES_BRANCH = "gh-pages"
 PAGES_RAW = f"{CDN_BASE}/https://raw.githubusercontent.com/JE668/m3u-checker-max/{PAGES_BRANCH}"
 M3U_HEADER = f'#EXTM3U x-tvg-url="{PAGES_RAW}/output/epg.xml.gz"\n'
-SOURCE_META_URL = f"{CDN_BASE}/https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-meta.json"
+SOURCE_META_RAW_URL = "https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-meta.json"
+SOURCE_META_URL = f"{CDN_BASE}/{SOURCE_META_RAW_URL}"
 if 'DOWNLOAD_TARGET_BYTES' not in globals():
     DOWNLOAD_TARGET_BYTES = 1048576
 if 'OUTPUT_STATS' not in globals():
