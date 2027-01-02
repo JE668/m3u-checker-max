@@ -56,7 +56,7 @@
 - **服务器级预筛**：按 host 分组，先抽检样本，整台服务器死亡则跳过所有频道。
 - **带宽阈值过滤**：低于 2Mbps 的弱流自动剔除，保障播放体验。
 - **MPEG-TS 同步字节校验**：0x47 同步检测，防止无效流混入。
-- **分辨率识别**：ffprobe 探测分辨率，支持 4K/1080p/720p 等分类统计。
+- **分辨率识别**：ffprobe 直连 URL 探测（MPEG-TS / HLS / FLV 通用），支持 4K/1080p/720p 分类统计；低于 `MIN_RESOLUTION` 的源被过滤，**未知分辨率默认保留并排在已知高分辨率之后**，可用 `RESOLUTION_STRICT=true` 开启严格模式将其剔除。
 
 ### 🤖 AI 辅助智能
 - **名称标准化**：NVIDIA NIM (**Step 3.5 Flash**) 自动清洗混乱的频道名，去除质量标记、地区后缀。
@@ -89,7 +89,7 @@
 - GitHub Actions 每天 **UTC 22:00 / 04:00 / 10:00 / 16:00** 自动运行。
 - 三阶段流水线：抓取过滤 → 并发测速 → 分类输出。
 - 状态文件跨阶段持久化，单次运行 ≤ 120 分钟。
-- 自动提交变更到仓库。
+- `config/` 变更提交回 `main`；交付物（M3U/TXT/EPG/adult/stats.json/feedback.json）发布到 `gh-pages` 分支，带退避重试；运行状态（AI/测速/分辨率缓存等）走 Actions 缓存，不再堆积进仓库。
 
 ---
 
@@ -101,7 +101,7 @@
 3. 进入 `config/` 目录，按需修改配置。
 4. 进入 **Actions** 页面，点击 **I understand my workflows...**
 5. 手动触发：**Run workflow** → 开始全量检测。
-6. **开启 GitHub Pages**：Settings → Pages → Source 为 `Deploy from a branch` → `main`。
+6. **开启 GitHub Pages**：Settings → Pages → Source 为 `Deploy from a branch` → `gh-pages`（首次运行工作流后自动创建该分支）。
 
 ---
 
@@ -130,6 +130,8 @@
 | `CDN_BASE` | CDN 加速地址 | `https://gh.felicity.ac.cn` |
 | `MIN_RESOLUTION` | 最低分辨率过滤 | `1920x1080` |
 | `PROBE_RESOLUTION` | 是否探测分辨率 | true |
+| `PROBE_TIMEOUT` | 单个源探测超时（秒） | `8` |
+| `RESOLUTION_STRICT` | 严格模式：分辨率未知的源不进主列表 | false |
 
 ---
 
@@ -137,15 +139,19 @@
 
 | 文件 | 说明 |
 |------|------|
-| `output/live.m3u` | M3U 格式成品（含 EPG 地址、分辨率、台标） |
+| `output/live.m3u` | M3U 格式成品（含 EPG 地址、分辨率属性、台标） |
 | `output/live.txt` | TXT 格式成品 |
 | `output/adult.m3u` | 限制级频道 M3U（参与测速后分离） |
 | `output/adult.txt` | 限制级频道 TXT |
 | `output/epg.xml.gz` | 压缩版 EPG 节目单 |
+| `output/stats.json` | 仪表盘唯一数据源（漏斗、频道、分辨率分布、EPG、来源、失败原因） |
+| `output/feedback.json` | 回流给 get-m3u 的反馈数据（v2：按 URL 归因 + 真实带宽） |
 | `output/log.txt` | 运行日志（含来源统计、失败分布、分类存活） |
 | `output/ai_cache.json` | AI 标准化缓存 |
 | `output/unmatched.txt` | 未匹配频道清单 |
 | `output/non-tv-filtered.txt` | 非电视台频道过滤日志 |
+
+> `output/` 不再提交到 `main`。交付物发布在 `gh-pages` 分支（Pages 站点与 raw 链接均从该分支读取）；其余为运行状态，由 Actions 缓存在轮次间恢复。
 
 ---
 

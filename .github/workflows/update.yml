@@ -36,11 +36,27 @@ jobs:
         run: |
           pip install -r requirements.txt
 
+      - name: 🧪 单元测试（守门）
+        run: python -m unittest discover -s tests -q
+
       - name: 🎥 安装 ffmpeg（分辨率检测用）
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
           ffprobe -version | head -1
+
+      - name: ♻️ 恢复运行状态（跨轮缓存）
+        uses: actions/cache@v4
+        with:
+          path: |
+            output/ai_cache.json
+            output/.speed_test_cache.json
+            output/.source_signature
+            output/.adaptive_state.json
+            output/resolution_cache.json
+            output/.epg_cache
+          key: state-${{ github.run_id }}
+          restore-keys: state-
 
       - name: 🌐 启用 IPv6 (Cloudflare WARP)
         if: vars.ENABLE_IPV6 == 'true'
@@ -95,31 +111,73 @@ jobs:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: stdbuf -oL python run_ci.py 3
 
-      - name: 💾 提交并推送
+      - name: 💾 提交配置变更（仅 config/，带退避重试）
         run: |
-          echo "📋 变更检测"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          # 提交 config/ 变更与 output/ 交付物（live.m3u、epg.xml、adult.* 等）
-          # 运行日志与诊断文件由 .gitignore 排除，不纳入版本库
           git add -A config/
-          git add -A output/
-          if ! git diff --staged --quiet; then
-            CHANGED_COUNT=$(git diff --staged --name-only | wc -l | tr -d ' ')
-            CHANGED_FILES=$(git diff --staged --name-only | tr '\n' ' ')
-            echo "变更文件数: ${CHANGED_COUNT}"
-            echo "变更文件列表: ${CHANGED_FILES}"
-            echo ""
-            git commit -m "🔄 Auto Update: $(date +'%Y-%m-%d %H:%M')"
-            git stash --include-untracked || true
-            git pull --rebase origin main
-            git stash pop || true
-            git push
-          else
-            echo "没有发现任何变更，跳过提交。"
-            echo ""
-            echo "✅ 本次运行无变更，无需提交" >> $GITHUB_STEP_SUMMARY
+          if git diff --staged --quiet; then
+            echo "ℹ️ config/ 无变更，跳过提交"
+            exit 0
           fi
+          git commit -m "🔄 Auto Update config: $(date -u +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "✅ config/ 已推送"
+              exit 0
+            fi
+            echo "⚠️ 第 ${i} 次推送失败，退避后重试"
+            sleep $((i * 5))
+          done
+          echo "❌ config/ 推送 3 次均失败" >&2
+          exit 1
+
+      - name: 📤 发布交付物到 gh-pages
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          PUBLISH_DIR=".publish"
+          PUBLISH_FILES="live.m3u live.txt adult.m3u adult.txt epg.xml epg.xml.gz stats.json feedback.json"
+          publish_once() {
+            rm -rf "$PUBLISH_DIR"
+            mkdir -p "$PUBLISH_DIR"
+            cd "$PUBLISH_DIR"
+            git init -q -b gh-pages
+            git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git config user.name "github-actions[bot]"
+            if git fetch --depth=1 origin gh-pages 2>/dev/null; then
+              git reset --hard FETCH_HEAD -q
+              find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+            fi
+            cp ../index.html .
+            cp ../.nojekyll . 2>/dev/null || true
+            mkdir -p output
+            for f in $PUBLISH_FILES; do
+              [ -f "../output/$f" ] && cp "../output/$f" "output/$f"
+            done
+            git add -A
+            if git diff --cached --quiet; then
+              echo "ℹ️ gh-pages 无变更"
+              cd ..
+              return 0
+            fi
+            git commit -q -m "🔄 Publish: $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push -q origin HEAD:gh-pages
+            cd ..
+          }
+          for i in 1 2 3; do
+            if ( publish_once ); then
+              echo "✅ 已发布到 gh-pages"
+              exit 0
+            fi
+            echo "⚠️ 第 ${i} 次发布失败，退避后重试"
+            sleep $((i * 5))
+          done
+          echo "❌ 发布 gh-pages 3 次均失败" >&2
+          exit 1
 
       - name: 🚨 运行异常
         if: failure()

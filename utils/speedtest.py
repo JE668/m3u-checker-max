@@ -45,6 +45,8 @@ __all__ = [
     "apply_filter_lists", "append_auto_blacklist",
     "get_initial_worker_count", "adjust_worker_count",
     "WHITELIST_HEAD_TIMEOUT",
+    "PROBE_VERSION", "get_probe_failure_stats", "reset_probe_failure_stats",
+    "get_url_bandwidth", "reset_url_bandwidth",
 ]
 
 # 白名单存活检测 HEAD 请求超时（秒）：HEAD 只探测存活，1.5s 足够，
@@ -56,6 +58,57 @@ RESOLUTION_CACHE_FILE = "output/resolution_cache.json"
 
 # ── 自适应并发状态 ──
 ADAPTIVE_STATE_FILE = "output/.adaptive_state.json"
+
+# 探测实现版本：写入分辨率缓存 key，版本变更时旧缓存（含历史全 0 数据）自动失效
+PROBE_VERSION = "v2"
+
+# 探测失败原因计数（线程安全），由 get_probe_failure_stats() 读取
+_probe_stats_lock = threading.Lock()
+_probe_failures: Dict[str, int] = {}
+
+# 每个 URL 的实测带宽（Mbps）：run_speed_test 成功时写入，供 feedback / 排序使用
+_URL_BANDWIDTH_LOCK = threading.Lock()
+_URL_BANDWIDTH: Dict[str, float] = {}
+_BW_RE = re.compile(r"\(([\d.]+)Mbps")
+
+
+def _record_probe_failure(reason: str) -> None:
+    with _probe_stats_lock:
+        _probe_failures[reason] = _probe_failures.get(reason, 0) + 1
+
+
+def get_probe_failure_stats() -> Dict[str, int]:
+    with _probe_stats_lock:
+        return dict(_probe_failures)
+
+
+def reset_probe_failure_stats() -> None:
+    with _probe_stats_lock:
+        _probe_failures.clear()
+
+
+def _record_bandwidth(url: str, reason: str) -> None:
+    """从 check_channel 的 reason（如 "TS流(4.2Mbps)"）解析实测带宽并登记。"""
+    m = _BW_RE.search(reason or "")
+    if not m:
+        return
+    try:
+        bw = float(m.group(1))
+    except ValueError:
+        return
+    with _URL_BANDWIDTH_LOCK:
+        _URL_BANDWIDTH[url] = max(_URL_BANDWIDTH.get(url, 0.0), bw)
+
+
+def get_url_bandwidth() -> Dict[str, float]:
+    with _URL_BANDWIDTH_LOCK:
+        return dict(_URL_BANDWIDTH)
+
+
+def reset_url_bandwidth() -> None:
+    with _URL_BANDWIDTH_LOCK:
+        _URL_BANDWIDTH.clear()
+
 
 # ffprobe 可用性检查（首次调用时检测，结果缓存）
 _ffprobe_checked = False
@@ -72,69 +125,64 @@ def _check_ffprobe():
                 live_print("⚠️ ffprobe 未安装，分辨率检测将跳过（所有频道返回 0x0）")
     return _ffprobe_available
 
+def _build_ffprobe_cmd(url: str, timeout: float) -> list:
+    return [
+        "ffprobe", "-v", "quiet", "-print_format", "json",
+        "-show_streams", "-select_streams", "v:0",
+        "-rw_timeout", str(int(timeout * 1_000_000)),
+        "-analyzeduration", "1500000",
+        "-probesize", "5000000",
+        "-i", url,
+    ]
+
+
 def probe_resolution(url: str, timeout: Optional[float] = None) -> Tuple[int, int]:
-    """使用 ffprobe 探测直播流的视频分辨率
+    """使用 ffprobe 探测直播流的视频分辨率（直连 URL，返回 (width, height) 或 (0, 0)）。
 
-    采用「单次下载 + 管道」：通过共享 session 拉流，直接管道喂给 ffprobe，
-    避免 ffprobe 自己再发起一次网络下载（原先的冗余请求），
-    同时复用与 check_channel 一致的 session/UA/代理/重试策略。
-
-    返回: (width, height) 或 (0, 0)
+    历史实现把 HTTP 响应体灌进 `ffprobe -i pipe:0`，有两个致命问题：
+    1. Python 3.12 下先 `stdin.close()` 再 `communicate()` 会抛
+       ValueError("flush of closed file")，被外层宽泛 except 吞掉 → 全部返回 (0,0)；
+    2. HLS 播放列表经管道没有 base URL，无法解析相对分片地址，必然失败。
+    改为让 ffprobe 直接打开 URL 后，MPEG-TS / HLS(m3u8) / FLV 走同一条路径。
+    失败原因分类计数到 _probe_failures，供日志与排查使用。
     """
     if not _check_ffprobe():
+        _record_probe_failure("ffprobe_missing")
         return 0, 0
     if timeout is None:
         timeout = PROBE_TIMEOUT
     try:
-        with get_session().get(url, stream=True, timeout=(CHECK_CONNECT_TIMEOUT, CHECK_READ_TIMEOUT)) as resp:
-            if resp.status_code != 200:
-                return 0, 0
-            proc = subprocess.Popen(
-                ["ffprobe", "-v", "quiet", "-print_format", "json",
-                 "-show_streams", "-select_streams", "v:0",
-                 "-rw_timeout", str(int(timeout * 1000000)),
-                 "-analyzeduration", "1500000",
-                 "-probesize", "5000000",
-                 "-i", "pipe:0"],
-                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE
-            )
-            downloaded = 0
-            try:
-                for chunk in resp.iter_content(chunk_size=64 * 1024):
-                    if not chunk:
-                        continue
-                    try:
-                        proc.stdin.write(chunk)
-                    except (BrokenPipeError, ValueError):
-                        break
-                    downloaded += len(chunk)
-                    if downloaded >= 5000000:  # 达到 probesize 上限即停止喂数据
-                        break
-            finally:
-                try:
-                    proc.stdin.close()
-                except Exception:
-                    pass
-            try:
-                out, _ = proc.communicate(timeout=timeout + 2)
-            except subprocess.TimeoutExpired:
-                proc.kill()
-                out, _ = proc.communicate()
-            if out and out.strip():
-                data = json.loads(out)
-                for stream in data.get("streams", []):
-                    w = stream.get("width", 0)
-                    h = stream.get("height", 0)
-                    if w > 0 and h > 0:
-                        return w, h
-    except requests.exceptions.RequestException:
+        proc = subprocess.run(
+            _build_ffprobe_cmd(url, timeout),
+            capture_output=True,
+            timeout=timeout + 4,
+        )
+    except subprocess.TimeoutExpired:
+        _record_probe_failure("timeout")
         return 0, 0
-    except subprocess.SubprocessError:
+    except (OSError, subprocess.SubprocessError) as e:
+        _record_probe_failure(f"spawn_error:{type(e).__name__}")
         return 0, 0
+
+    # ffprobe 失败时（-v quiet）仍可能输出 "{\n\n}"，不能只看 stdout 是否为空
+    if proc.returncode != 0:
+        _record_probe_failure("ffprobe_failed")
+        return 0, 0
+    out = (proc.stdout or b"").decode("utf-8", "ignore").strip()
+    if not out:
+        _record_probe_failure("empty_output")
+        return 0, 0
+    try:
+        data = json.loads(out)
     except json.JSONDecodeError:
+        _record_probe_failure("parse_error")
         return 0, 0
-    except Exception:
-        return 0, 0
+    for stream in data.get("streams", []):
+        w = stream.get("width", 0) or 0
+        h = stream.get("height", 0) or 0
+        if w > 0 and h > 0:
+            return w, h
+    _record_probe_failure("no_video_stream")
     return 0, 0
 
 
@@ -151,10 +199,14 @@ def probe_resolution_cached(url: str) -> Tuple[int, int]:
     - 成功结果缓存 RESOLUTION_CACHE_TTL（默认 7 天）
     - 失败结果（0,0）只缓存 RESOLUTION_FAIL_TTL（默认 1 天），流恢复后可更快重探
     - 50 线程并发下用锁保护缓存文件的读-改-写
+    - 缓存 key 带 PROBE_VERSION 前缀：探测实现升级后旧缓存自动失效
     """
     import hashlib, json, os, time as _time
 
-    cache_key = hashlib.sha256(url.encode()).hexdigest()[:16]
+    if not RESOLUTION_CACHE_ENABLED:
+        return probe_resolution(url)
+
+    cache_key = hashlib.sha256(f"{PROBE_VERSION}:{url}".encode()).hexdigest()[:16]
 
     # 尝试读取缓存（成功与失败条目使用不同 TTL）
     if os.path.exists(RESOLUTION_CACHE_FILE):
@@ -685,6 +737,7 @@ def run_speed_test(to_test: list, source_meta: Optional[dict] = None, source_url
                 src = source_urls.get(url, "未知")
                 source_ok[src] = source_ok.get(src, 0) + 1
                 source_total[src] = source_total.get(src, 0) + 1
+            _record_bandwidth(url, reason)
             valid_results.setdefault(name, []).append((url, elapsed))
             msg = f"🎯 [{sample_processed}/{total_samples}] 🟢 {_fmt_name(name):<24} | {elapsed:>4}s | {reason:<15} | {url}"
             logs_success.append(msg)  # 完整日志仍写入文件
@@ -746,6 +799,7 @@ def run_speed_test(to_test: list, source_meta: Optional[dict] = None, source_url
                     src = source_urls.get(url, "未知")
                     source_ok[src] = source_ok.get(src, 0) + 1
                     source_total[src] = source_total.get(src, 0) + 1
+                _record_bandwidth(url, reason)
                 valid_results.setdefault(name, []).append((url, elapsed))
                 msg = f"[{full_processed}/{total}] 🟢 {_fmt_name(name):<24} | {elapsed:>4}s | {reason:<15} | {url}"
                 logs_success.append(msg)  # 完整日志仍写入文件

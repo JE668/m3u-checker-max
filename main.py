@@ -41,6 +41,7 @@ from utils.config import (
     _AI_AVAILABLE,
     BLACKLIST_FILE,
     MAX_WORKERS,
+    OUTPUT_M3U,
     PROBE_RESOLUTION,
     PROBE_TIMEOUT,
     WHITELIST_FILE,
@@ -72,12 +73,16 @@ from utils.loaders import (
     load_filter_lists,
 )
 from utils.output import (
+    write_stats,
     write_outputs,
 )
 from utils.speedtest import (
     append_auto_blacklist,
     apply_filter_lists,
+    get_probe_failure_stats,
+    get_url_bandwidth,
     probe_resolution_cached,
+    reset_probe_failure_stats,
     run_speed_test,
 )
 
@@ -110,6 +115,8 @@ class CIState:
     start_time: float = 0.0
     # 阶段2 派生状态
     resolution_map: dict = field(default_factory=dict)
+    url_bandwidth: dict = field(default_factory=dict)  # {url: Mbps} 实测带宽（v2 feedback 用）
+    probe_failures: dict = field(default_factory=dict)  # 分辨率探测失败原因计数
     logs_success: list = field(default_factory=list)
     logs_fail: list = field(default_factory=list)
     fail_counts: dict = field(default_factory=dict)
@@ -232,29 +239,51 @@ def apply_incremental_testing(channels: list, cache: dict = None) -> Tuple[list,
     return to_test, cached_unchanged
 
 
-def write_feedback(valid_results: dict, url_to_source: dict = None, source_stats: dict = None, to_test: list = None):
-    """写入反馈数据供 get-m3u 下游使用
+def _host_key(url: str) -> Optional[str]:
+    """从 URL 提取 host:port（小写）作为服务器键。"""
+    m = re.search(r'://([^/:]+:\d+)', url or '')
+    return m.group(1).lower() if m else None
 
-    除原有 source/channel 评分外，新增 host 级统计：
-    - server_scores: {host_port: {tested, alive, best_bw}} —— 按 IP:端口聚合
+
+def write_feedback(valid_results: dict, url_to_source: dict = None, source_stats: dict = None,
+                   to_test: list = None, url_bandwidth: dict = None):
+    """写入反馈数据供 get-m3u 下游使用（v2）。
+
+    v2 相对 v1 的修正：
+    - 来源归因改为**按 URL 归因**：一条频道可同时来自多个来源，全部保留
+      （v1 只取频道第一条 URL 的来源，且 valid_results 跨轮累积后大量落成 unknown）。
+    - `channel_scores[name].sources` 列出该频道的全部来源。
+    - `server_scores.best_bw` 改为真实实测带宽（Mbps）。v1 误把 elapsed 秒数当带宽写入，
+      导致 get-m3u 按 best_bw 降序排序时实际优先了最慢的服务器。
+    - `best_elapsed` 保留最短连接耗时（秒）信息。
+
+    host 级统计（get-m3u 依赖）：
+    - server_scores: {host_port: {tested, alive, best_bw, best_elapsed}} —— 按 IP:端口聚合
     - dead_ips: 测过 >=3 次但全部无存活频道的 host_port 列表
-    （get-m3u 据此把对应段降权到轮换队列尾部，形成检测→淘汰闭环）
     """
+    url_to_source = url_to_source or {}
+    url_bandwidth = url_bandwidth or {}
+    UNKNOWN = 'unknown'
     try:
-        # 按源 URL 统计
+        # ── 来源维度：按 URL 归因，一条频道可归属多个来源 ──
         source_scores = {}
-        channel_to_source = {}
-
+        channel_sources = {}
+        attributed_urls = 0
+        unknown_urls = 0
         for name, urls in valid_results.items():
-            if urls:
-                channel_to_source[name] = url_to_source.get(urls[0][0], 'unknown') if url_to_source else 'unknown'
-
-        for name, urls in valid_results.items():
-            source = channel_to_source.get(name, 'unknown')
-            if source not in source_scores:
-                source_scores[source] = {"valid_channels": 0, "urls": 0}
-            source_scores[source]["valid_channels"] += 1
-            source_scores[source]["urls"] += len(urls)
+            srcs = set()
+            for url, _elapsed in urls:
+                src = url_to_source.get(url, UNKNOWN)
+                if src == UNKNOWN:
+                    unknown_urls += 1
+                else:
+                    attributed_urls += 1
+                entry = source_scores.setdefault(src, {"valid_channels": 0, "urls": 0})
+                entry["urls"] += 1
+                srcs.add(src)
+            for src in srcs:
+                source_scores[src]["valid_channels"] += 1
+            channel_sources[name] = sorted(srcs)
 
         # 计算评分
         max_channels = max((s["valid_channels"] for s in source_scores.values()), default=1)
@@ -263,40 +292,44 @@ def write_feedback(valid_results: dict, url_to_source: dict = None, source_stats
                 source_scores[source]["valid_channels"] / max_channels * 100, 1
             )
 
-        # ── host 级统计（修复：channel_scores 键是频道名，get-m3u 按 ip:port 查询曾永远落空）──
-        alive_urls = {u for urls in valid_results.values() for u, _ in urls}
+        # ── host 级统计 ──
         server_scores = {}
         for name, url in (to_test or []):
-            m = re.search(r'://([^/:]+:\d+)', url)
-            if not m:
+            hp = _host_key(url)
+            if not hp:
                 continue
-            hp = m.group(1)
-            entry = server_scores.setdefault(hp, {"tested": 0, "alive": 0, "best_bw": 0.0})
+            entry = server_scores.setdefault(hp, {"tested": 0, "alive": 0, "best_bw": 0.0, "best_elapsed": None})
             entry["tested"] += 1
         for name, urls in valid_results.items():
-            for url, bw in urls:
-                m = re.search(r'://([^/:]+:\d+)', url)
-                if not m:
+            for url, elapsed in urls:
+                hp = _host_key(url)
+                if not hp:
                     continue
-                hp = m.group(1)
-                entry = server_scores.setdefault(hp, {"tested": 0, "alive": 0, "best_bw": 0.0})
+                entry = server_scores.setdefault(hp, {"tested": 0, "alive": 0, "best_bw": 0.0, "best_elapsed": None})
                 entry["alive"] += 1
-                entry["best_bw"] = max(entry["best_bw"], bw)
+                bw = float(url_bandwidth.get(url, 0.0) or 0.0)
+                if bw > entry["best_bw"]:
+                    entry["best_bw"] = round(bw, 2)
+                if elapsed is not None and elapsed >= 0:
+                    if entry["best_elapsed"] is None or elapsed < entry["best_elapsed"]:
+                        entry["best_elapsed"] = elapsed
         dead_ips = sorted(hp for hp, s in server_scores.items()
                           if s["tested"] >= 3 and s["alive"] == 0)
 
         feedback = {
-            "_version": 1,
+            "_version": 2,
             "generated_at": datetime.now().isoformat(),
             "total_channels": len(valid_results),
             "total_sources": len(source_scores),
+            "attribution": {"attributed_urls": attributed_urls, "unknown_urls": unknown_urls},
             "source_scores": source_scores,
             "server_scores": server_scores,
             "dead_ips": dead_ips,
             "channel_scores": {
                 name: {
                     "url_count": len(urls),
-                    "best_bw": max((u[1] for u in urls), default=0) if urls else 0
+                    "best_bw": round(max((float(url_bandwidth.get(u, 0.0) or 0.0) for u, _ in urls), default=0.0), 2),
+                    "sources": channel_sources.get(name, []),
                 }
                 for name, urls in valid_results.items()
             }
@@ -305,9 +338,90 @@ def write_feedback(valid_results: dict, url_to_source: dict = None, source_stats
         os.makedirs(os.path.dirname(FEEDBACK_FILE), exist_ok=True)
         with open(FEEDBACK_FILE, 'w', encoding='utf-8') as f:
             json.dump(feedback, f, ensure_ascii=False, indent=2)
-        live_print(f"📤 反馈数据已写入: {FEEDBACK_FILE} (含 dead_ips: {len(dead_ips)} 个)")
+        live_print(f"📤 反馈数据已写入: {FEEDBACK_FILE} (v2, dead_ips: {len(dead_ips)} 个, "
+                   f"来源归因: {attributed_urls}/{attributed_urls + unknown_urls} URL)")
     except Exception as e:
         live_print(f"⚠️ 反馈写入失败: {e}")
+
+
+def build_stats(valid_results, cat_order, cat_live_counts, resolution_map, source_stats, fail_counts,
+                logs_whitelist, logs_blacklist, to_test, adult_count, out_metrics, probe_failures,
+                epg_report, elapsed):
+    """组装 output/stats.json —— 仪表盘唯一数据源（不再解析 log.txt）。"""
+    out_metrics = out_metrics or {}
+    src_ok = source_stats.get("ok", {}) or {}
+    src_total = source_stats.get("total", {}) or {}
+    total_ok = sum(src_ok.values())
+    total_test = sum(src_total.values())
+
+    sources = []
+    for src in sorted(src_total, key=lambda s: src_total[s], reverse=True):
+        ok = src_ok.get(src, 0)
+        total = src_total[src]
+        sources.append({
+            "name": (src.split("/")[-1] or src)[:80],
+            "url": src,
+            "ok": ok,
+            "total": total,
+            "rate": round(ok / total * 100, 1) if total else None,
+        })
+
+    dist = {}
+    identified = 0
+    for _url, (w, h) in (resolution_map or {}).items():
+        if w > 0 and h > 0:
+            identified += 1
+            label = fmt_resolution(w, h)
+            dist[label] = dist.get(label, 0) + 1
+
+    epg_channels = None
+    epg_programmes = None
+    for line in (epg_report or []):
+        m = re.search(r"规范频道数:\s*(\d+).*?节目数:\s*(\d+)", line)
+        if m:
+            epg_channels = int(m.group(1))
+            epg_programmes = int(m.group(2))
+
+    try:
+        m3u_bytes = os.path.getsize(OUTPUT_M3U)
+    except OSError:
+        m3u_bytes = None
+
+    return {
+        "schema": 1,
+        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "elapsed_seconds": round(elapsed, 1),
+        "funnel": {
+            "fetched_urls": total_test,
+            "passed": total_ok,
+            "whitelist": len(logs_whitelist),
+            "blacklisted": len(logs_blacklist),
+            "to_test": len(to_test) if to_test is not None else 0,
+        },
+        "channels": {
+            "valid": len(valid_results),
+            "output": out_metrics.get("channels_written", 0),
+            "urls": out_metrics.get("output_urls", 0),
+            "categories": out_metrics.get("categories_written", 0),
+            "adult": adult_count,
+        },
+        "resolution": {
+            "probed": len(resolution_map or {}),
+            "identified": identified,
+            "distribution": dist,
+            "filtered_low": out_metrics.get("resolution_filtered_low", 0),
+            "unknown_kept": out_metrics.get("resolution_unknown_kept", 0),
+            "unknown_filtered_strict": out_metrics.get("resolution_unknown_filtered_strict", 0),
+            "probe_failures": probe_failures or {},
+        },
+        "epg": {"channels": epg_channels, "programmes": epg_programmes},
+        "sources": sources,
+        "failures": [{"label": k, "count": v} for k, v in
+                     sorted(fail_counts.items(), key=lambda kv: -kv[1])] if fail_counts else [],
+        "categories": [{"name": c, "count": n} for c, n in
+                       sorted(cat_live_counts.items(), key=lambda kv: -kv[1]) if n > 0],
+        "files": {"live_m3u_bytes": m3u_bytes},
+    }
 
 
 def main(ci_phase: Optional[int] = None, ci_state_dir: str = "tmp") -> None:
@@ -495,6 +609,8 @@ def main(ci_phase: Optional[int] = None, ci_state_dir: str = "tmp") -> None:
     # 阶段2：并发测速
     # ════════════════════════════════════════════
     if ci_phase is None or ci_phase >= 2:
+        url_bandwidth = {}  # {url: Mbps} 本次测速实测带宽；命中缓存分支时为空
+        probe_failures = {}  # 分辨率探测失败原因计数
         if ci_phase is not None and ci_phase >= 3:
             st = _load_state(2)
             if not st:
@@ -502,6 +618,8 @@ def main(ci_phase: Optional[int] = None, ci_state_dir: str = "tmp") -> None:
                 return
             valid_results = st.valid_results
             resolution_map = st.resolution_map
+            url_bandwidth = st.url_bandwidth
+            probe_failures = st.probe_failures
             adult_results = st.adult_results
             adult_source_urls = st.adult_source_urls
             adult_configured = st.adult_configured
@@ -554,6 +672,7 @@ def main(ci_phase: Optional[int] = None, ci_state_dir: str = "tmp") -> None:
                     test_results, logs_success, logs_fail, fail_counts, source_stats = run_speed_test(
                         to_test, source_meta=source_meta, source_urls=url_to_source, channel_to_station=channel_to_station
                     )
+                    url_bandwidth = get_url_bandwidth()
 
                     # 合并测速结果到 valid_results
                     for name, url_list in test_results.items():
@@ -611,6 +730,7 @@ def main(ci_phase: Optional[int] = None, ci_state_dir: str = "tmp") -> None:
                     n_total = len(probe_targets)
                     if n_total > 0:
                         live_print(f"🔍 分辨率检测: {n_total} 个频道 (并发 {MAX_WORKERS}, 超时 {PROBE_TIMEOUT}s)")
+                        reset_probe_failure_stats()
                         reso_probed = 0
                         reso_found = 0
 
@@ -631,6 +751,10 @@ def main(ci_phase: Optional[int] = None, ci_state_dir: str = "tmp") -> None:
                                 live_print(f"  🔍 分辨率检测: {reso_probed}/{n_total} | 已识别: {reso_found}")
 
                         live_print(f"✅ 分辨率检测完成: {reso_found}/{reso_probed} 识别成功")
+                        probe_failures = get_probe_failure_stats()
+                        if probe_failures:
+                            detail = ", ".join(f"{k}={v}" for k, v in sorted(probe_failures.items(), key=lambda kv: -kv[1]))
+                            live_print(f"  🧪 探测失败原因: {detail}")
 
                         # 分辨率分类统计
                         reso_stats = {}
@@ -651,6 +775,8 @@ def main(ci_phase: Optional[int] = None, ci_state_dir: str = "tmp") -> None:
             _save_state(2, CIState(
                 valid_results=valid_results,
                 resolution_map=resolution_map,
+                url_bandwidth=url_bandwidth,
+                probe_failures=probe_failures,
                 adult_results=adult_results,
                 adult_source_urls=adult_source_urls,
                 adult_configured=adult_configured,
@@ -760,11 +886,26 @@ def main(ci_phase: Optional[int] = None, ci_state_dir: str = "tmp") -> None:
                 "cat_live_counts": cat_live_counts,
                 "elapsed_seconds": time.time() - start_time,
             }
-            write_outputs(valid_results, cat_order, chans_in_cat, epg_report, logs_success, logs_fail,
-                           logs_whitelist, logs_blacklist, extra_stats,
-                           adult_results=adult_results, channel_to_station=channel_to_station,
-                           resolution_map=resolution_map, adult_source_urls=adult_source_urls,
-                           adult_configured=adult_configured)
+            out_metrics = write_outputs(valid_results, cat_order, chans_in_cat, epg_report, logs_success, logs_fail,
+                                        logs_whitelist, logs_blacklist, extra_stats,
+                                        adult_results=adult_results, channel_to_station=channel_to_station,
+                                        resolution_map=resolution_map, adult_source_urls=adult_source_urls,
+                                        adult_configured=adult_configured)
+
+        with ci_group("📊 生成 stats.json"):
+            try:
+                stats = build_stats(
+                    valid_results, cat_order, cat_live_counts, resolution_map, source_stats, fail_counts,
+                    logs_whitelist, logs_blacklist, to_test,
+                    len(adult_results) if adult_results else 0,
+                    out_metrics, probe_failures, epg_report, time.time() - start_time,
+                )
+                write_stats(stats)
+                live_print(f"  📊 stats.json 已生成: 输出频道 {stats['channels']['output']} / "
+                           f"链接 {stats['channels']['urls']} / 分辨率识别 {stats['resolution']['identified']}"
+                           f"/{stats['resolution']['probed']}")
+            except Exception as e:
+                live_print(f"⚠️ 生成 stats.json 失败: {e}")
 
         with ci_group("🧹 清理临时状态"):
             # CI最后阶段：清理临时状态
@@ -960,7 +1101,7 @@ def main(ci_phase: Optional[int] = None, ci_state_dir: str = "tmp") -> None:
             live_print(f"  🤖 AI 缓存已保存: 运行时命中 {stats['hits']} / 未命中 {stats['misses']}")
 
     # 写入反馈数据
-    write_feedback(valid_results, url_to_source, source_stats, to_test=to_test)
+    write_feedback(valid_results, url_to_source, source_stats, to_test=to_test, url_bandwidth=url_bandwidth)
 
     flush_summary()
 

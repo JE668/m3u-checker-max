@@ -3,614 +3,580 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IPTV 直播源仪表盘 — m3u-checker-max</title>
+<title>IPTV 直播源 — m3u-checker-max</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg: #0a0e17;
-    --surface: #111827;
-    --surface2: #1a2332;
-    --surface3: rgba(148,163,184,0.06);
-    --border: rgba(148,163,184,0.12);
-    --text: #e2e8f0;
-    --text2: #94a3b8;
-    --text3: #64748b;
-    --blue: #3b82f6;
-    --blue-dim: rgba(59,130,246,0.12);
-    --cyan: #22d3ee;
-    --green: #34d399;
-    --orange: #fb923c;
-    --red: #f87171;
-    --purple: #a78bfa;
-    --pink: #f472b6;
-    --radius: 10px;
-    --shadow: 0 4px 24px rgba(0,0,0,0.3);
+    --bg: #F5F8FE;
+    --surface: #FFFFFF;
+    --surface-2: #E9F0FB;
+    --ink: #122340;
+    --ink-2: #455977;
+    --ink-3: #6B7F9C;
+    --line: #D9E3F2;
+    --primary: #134CC9;
+    --primary-ink: #FFFFFF;
+    --primary-soft: #E3ECF9;
+    --accent: #963C08;
+    --ok: #0F7B4F;
+    --warn: #9A5B00;
+    --bad: #B3261E;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(18, 35, 64, .04), 0 10px 30px -18px rgba(18, 35, 64, .25);
+  }
+  body.dark {
+    --bg: #101D43;
+    --surface: #182A56;
+    --surface-2: #1D305D;
+    --ink: #F4F6FF;
+    --ink-2: #B4C5E6;
+    --ink-3: #8FA3CC;
+    --line: #2C4270;
+    --primary: #FFD36A;
+    --primary-ink: #101D43;
+    --primary-soft: #24396B;
+    --accent: #7FC2FF;
+    --ok: #6EE7A8;
+    --warn: #FFC46B;
+    --bad: #FF8A8A;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px -18px rgba(0, 0, 0, .6);
   }
 
-  .light {
-    --bg: #f1f5f9;
-    --surface: #ffffff;
-    --surface2: #e2e8f0;
-    --surface3: rgba(0,0,0,0.03);
-    --border: rgba(0,0,0,0.08);
-    --text: #0f172a;
-    --text2: #475569;
-    --text3: #94a3b8;
-    --blue-dim: rgba(59,130,246,0.08);
-    --shadow: 0 4px 24px rgba(0,0,0,0.08);
-  }
-
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
+    margin: 0;
     background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", system-ui, sans-serif;
-    min-height: 100vh;
-    padding: 1.5rem 0;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
+    transition: background .25s ease, color .25s ease;
   }
-
-  .container { max-width: 1024px; margin: 0 auto; padding: 0 1rem; }
-
-  /* ── 头部 ── */
-  .hero {
-    display: flex; justify-content: space-between; align-items: flex-start;
-    flex-wrap: wrap; gap: 0.5rem;
-    margin-bottom: 1rem;
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 420px;
+    background: radial-gradient(900px 320px at 15% -10%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
   }
-  .hero h1 {
-    font-size: 1.35rem; font-weight: 700;
-    background: linear-gradient(135deg, var(--cyan), var(--blue));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .hero .sub { color: var(--text3); font-size: 0.82rem; margin-top: 2px; }
-  .hero .update { color: var(--text3); font-size: 0.78rem; text-align: right; display: flex; align-items: center; gap: 6px; }
+  .wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .num { font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  a { color: inherit; }
 
-  /* ── 主题/刷新按钮 ── */
-  .top-actions { display: flex; align-items: center; gap: 6px; }
+  /* ── 顶栏 ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 10px; flex: none;
+    background: var(--primary); color: var(--primary-ink);
+    display: grid; place-items: center;
+  }
+  .brand-name { font-weight: 700; font-size: 16px; letter-spacing: .01em; }
+  .brand-sub { font-size: 12px; color: var(--ink-3); margin-top: -2px; }
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .updated { font-size: 12.5px; color: var(--ink-3); margin-right: 6px; white-space: nowrap; }
   .icon-btn {
-    background: var(--surface); border: 1px solid var(--border); color: var(--text2);
-    width: 32px; height: 32px; border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1rem; transition: 0.15s;
+    width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink-2); cursor: pointer;
+    display: grid; place-items: center; transition: border-color .15s, color .15s, transform .15s;
   }
-  .icon-btn:hover { background: var(--blue-dim); border-color: var(--blue); color: var(--blue); }
+  .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .icon-btn:active { transform: scale(.96); }
+  .icon-btn svg { width: 17px; height: 17px; }
 
-  /* ── 统计卡片 ── */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
-    margin-bottom: 1rem;
-  }
-  .stat {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 0.7rem 0.5rem;
-    text-align: center;
-    transition: transform 0.15s, box-shadow 0.15s;
-    position: relative;
-    overflow: hidden;
-  }
-  .stat:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
-  .stat::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0;
-    height: 2px; border-radius: 8px 8px 0 0;
-  }
-  .stat:nth-child(1)::before { background: var(--cyan); }
-  .stat:nth-child(2)::before { background: var(--purple); }
-  .stat:nth-child(3)::before { background: var(--green); }
-  .stat:nth-child(4)::before { background: var(--orange); }
-  .stat:nth-child(5)::before { background: var(--blue); }
+  main { padding: 44px 0 56px; }
 
-  .stat .icon { font-size: 1.1rem; line-height: 1; }
-  .stat-num { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
-  .stat:nth-child(1) .stat-num { color: var(--cyan); }
-  .stat:nth-child(2) .stat-num { color: var(--purple); }
-  .stat:nth-child(3) .stat-num { color: var(--green); }
-  .stat:nth-child(4) .stat-num { color: var(--orange); }
-  .stat:nth-child(5) .stat-num { color: var(--blue); }
-  .stat-label { font-size: 0.65rem; color: var(--text3); letter-spacing: 0.3px; margin-top: 2px; }
+  /* ── 概览 ── */
+  .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  h1.title { font-size: 30px; line-height: 1.25; margin: 0; font-weight: 750; letter-spacing: -.01em; }
+  .lede { margin: 8px 0 0; color: var(--ink-2); max-width: 600px; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 8px; flex: none;
+    font-size: 13px; color: var(--ink-2); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px;
+  }
+  .status-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 18%, transparent); }
 
-  /* ── 操作栏 ── */
-  .toolbar {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-    margin-bottom: 1rem;
+  .kpis { display: grid; grid-template-columns: 1.35fr repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 20px 18px; box-shadow: var(--shadow); min-width: 0;
+    transition: transform .2s ease, border-color .2s ease;
   }
-  .toolbar .btn {
-    background: var(--surface); border: 1px solid var(--border); color: var(--text2);
-    padding: 0.38rem 0.85rem; border-radius: 6px;
-    font-size: 0.8rem; cursor: pointer; text-decoration: none;
-    transition: 0.15s; white-space: nowrap;
-  }
-  .toolbar .btn:hover { background: var(--blue-dim); border-color: var(--blue); color: var(--blue); }
-  .toolbar .btn-primary {
-    background: var(--blue); border-color: var(--blue); color: #fff;
-  }
-  .toolbar .btn-primary:hover { background: #2563eb; color: #fff; }
-  .guide-toggle {
-    color: var(--text3); font-size: 0.78rem; cursor: pointer; user-select: none; margin-left: auto;
-  }
-  .guide-toggle:hover { color: var(--text2); }
+  .kpi:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--primary) 35%, var(--line)); }
+  .kpi.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+  .kpi-label { font-size: 12.5px; color: var(--ink-3); margin-bottom: 8px; }
+  .kpi.primary .kpi-label { color: color-mix(in srgb, var(--primary-ink) 72%, transparent); }
+  .kpi-value { font-size: 34px; font-weight: 720; line-height: 1.05; }
+  .kpi-value small { font-size: 15px; font-weight: 500; margin-left: 4px; opacity: .7; }
+  .kpi-foot { font-size: 12px; color: var(--ink-3); margin-top: 8px; }
+  .kpi.primary .kpi-foot { color: color-mix(in srgb, var(--primary-ink) 72%, transparent); }
 
-  /* ── 使用指南 ── */
-  .guide-box {
-    display: none; background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1rem 1.25rem;
-    margin-bottom: 1rem; font-size: 0.85rem;
+  /* ── 主操作卡 ── */
+  .panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 24px; margin-bottom: 22px;
   }
-  .guide-box.open { display: block; }
-  .guide-box code {
-    background: var(--surface3); padding: 2px 8px; border-radius: 4px;
-    font-size: 0.78rem; color: var(--cyan); word-break: break-all;
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+  .panel-title { font-size: 17px; font-weight: 700; margin: 0; }
+  .panel-hint { font-size: 12.5px; color: var(--ink-3); }
+  .copy-row { display: flex; gap: 10px; align-items: stretch; }
+  .url-box {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 0 14px; height: 48px; color: var(--ink-2); font-size: 13px;
   }
-  .guide-box td { padding: 0.35rem 0; border-bottom: 1px solid var(--border); color: var(--text2); }
-  .guide-box td:first-child { color: var(--text); font-weight: 500; width: 100px; }
+  .url-box svg { flex: none; color: var(--ink-3); }
+  .url-box code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 48px; padding: 0 20px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 600;
+    cursor: pointer; text-decoration: none; white-space: nowrap; transition: border-color .15s, background .15s, transform .12s;
+  }
+  .btn:hover { border-color: var(--primary); }
+  .btn:active { transform: scale(.98); }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+  .btn.primary:hover { filter: brightness(1.06); }
+  .btn svg { width: 16px; height: 16px; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .downloads .btn { height: 38px; padding: 0 14px; font-size: 13px; font-weight: 500; border-radius: 10px; }
+  .downloads .btn svg { width: 14px; height: 14px; color: var(--ink-3); }
+  details.guide { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 14px; }
+  details.guide summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--primary); list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+  details.guide summary::-webkit-details-marker { display: none; }
+  details.guide summary .chev { transition: transform .2s; display: inline-block; }
+  details.guide[open] summary .chev { transform: rotate(90deg); }
+  .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 18px; margin-top: 14px; }
+  .guide-item { font-size: 13px; color: var(--ink-2); }
+  .guide-item b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
 
-  /* ── 骨架屏 ── */
+  /* ── 分类 ── */
+  .section-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
+  .section-title { font-size: 17px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 10px; }
+  .count-chip { font-size: 12px; font-weight: 600; color: var(--ink-2); background: var(--surface-2); border-radius: 999px; padding: 2px 9px; }
+  .search {
+    width: 220px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+    padding: 0 12px 0 36px; font-size: 13.5px; color: var(--ink); outline: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='none' stroke='%236B7F9C' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.5 10.5 14 14'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: 12px center;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
+  .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .cat-item {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px;
+    display: flex; flex-direction: column; gap: 8px; transition: border-color .15s, transform .15s;
+  }
+  .cat-item:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--line)); transform: translateY(-1px); }
+  .cat-item.hidden { display: none; }
+  .cat-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .cat-name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cat-count { font-size: 13px; color: var(--ink-2); flex: none; }
+  .cat-bar { height: 4px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+  .cat-bar i { display: block; height: 100%; border-radius: 4px; background: var(--primary); opacity: .8; }
+
+  /* ── 运维层 ── */
+  details.ops { margin-top: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 65%, transparent); }
+  details.ops > summary {
+    list-style: none; cursor: pointer; padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-weight: 600; font-size: 14px; color: var(--ink-2);
+  }
+  details.ops > summary::-webkit-details-marker { display: none; }
+  details.ops > summary .chev { transition: transform .2s; color: var(--ink-3); }
+  details.ops[open] > summary .chev { transform: rotate(90deg); }
+  .ops-body { padding: 4px 22px 22px; display: grid; gap: 18px; }
+  .ops-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .ops-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 12px; }
+  .ops-card h3 { margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--ink-2); letter-spacing: .02em; }
+  .bar-row { display: grid; grid-template-columns: 92px 1fr 44px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12.5px; color: var(--ink-2); }
+  .bar-row .label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-row .track { height: 6px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+  .bar-row .fill { height: 100%; border-radius: 6px; background: var(--primary); }
+  .bar-row .val { text-align: right; font-variant-numeric: tabular-nums; }
+  .empty { color: var(--ink-3); font-size: 12.5px; padding: 4px 0; }
+  table.src { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.src th { text-align: left; font-weight: 600; color: var(--ink-3); padding: 0 8px 8px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+  table.src td { padding: 8px 8px 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); color: var(--ink-2); }
+  table.src tr:last-child td { border-bottom: none; }
+  table.src td.name { max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+  table.src .right { text-align: right; font-variant-numeric: tabular-nums; }
+  .rate { font-weight: 600; }
+  .rate.good { color: var(--ok); } .rate.mid { color: var(--warn); } .rate.low { color: var(--bad); }
+  .funnel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-2); }
+  .funnel b { color: var(--ink); font-weight: 700; }
+  .funnel .sep { color: var(--ink-3); }
+
+  .footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); }
+  .footer a { color: var(--ink-2); text-decoration: none; }
+  .footer a:hover { color: var(--primary); }
+
+  /* ── 骨架屏 / 错误 ── */
   .skeleton { display: none; }
   .skeleton.show { display: block; }
-  .skeleton .sk-item {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1rem;
+  .sk {
+    border-radius: var(--radius); border: 1px solid var(--line);
+    background: linear-gradient(100deg, var(--surface) 30%, var(--surface-2) 50%, var(--surface) 70%);
+    background-size: 300% 100%; animation: shimmer 1.4s ease infinite;
   }
-  .skeleton .sk-line {
-    height: 14px; border-radius: 7px;
-    background: linear-gradient(90deg, var(--surface2) 25%, var(--surface3) 50%, var(--surface2) 75%);
-    background-size: 200% 100%; animation: shimmer 1.5s infinite;
-    margin-bottom: 10px;
-  }
-  .skeleton .sk-line:last-child { width: 60%; }
-  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  .sk-row { display: grid; grid-template-columns: 1.35fr repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+  .sk-kpi { height: 118px; }
+  .sk-block { height: 132px; margin-bottom: 22px; }
+  .sk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .sk-cell { height: 62px; border-radius: 12px; }
+  @keyframes shimmer { to { background-position: -150% 0; } }
+  .error-box { text-align: center; padding: 48px 20px; color: var(--ink-2); }
+  .error-box .big { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
 
-  /* ── 区块卡片 ── */
-  .section {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    margin-bottom: 1rem;
-    overflow: hidden;
-    transition: box-shadow 0.2s;
-  }
-  .section:hover { box-shadow: var(--shadow); }
+  .fade-in { animation: rise .5s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-  .section-title {
-    display: flex; align-items: center; gap: 8px;
-    padding: 0.75rem 1.25rem;
-    border-bottom: 1px solid var(--border);
-    font-weight: 600; font-size: 0.9rem;
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px);
+    background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 500;
+    padding: 10px 16px; border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50;
   }
-  .section-title .badge {
-    margin-left: auto; background: var(--surface2); color: var(--text2);
-    font-size: 0.7rem; padding: 1px 8px; border-radius: 10px; font-weight: 500;
-  }
-  .section-body { padding: 0.6rem 1.25rem; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  /* ── 分类搜索栏 ── */
-  .cat-search {
-    width: 100%; padding: 0.5rem 0.75rem; margin-bottom: 0.6rem;
-    background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
-    color: var(--text); font-size: 0.82rem; outline: none;
-    transition: border-color 0.15s;
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .kpi.primary { grid-column: span 2; }
+    .sk-row { grid-template-columns: repeat(2, 1fr); }
+    .intro { flex-direction: column; align-items: flex-start; }
   }
-  .cat-search:focus { border-color: var(--blue); }
-
-  /* ── 分类存活表 ── */
-  .cat-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-  }
-  .cat-item {
-    display: flex; align-items: center; gap: 6px;
-    padding: 0.35rem 0.5rem; border-radius: 6px;
-    font-size: 0.84rem; transition: background 0.1s;
-  }
-  .cat-item:hover { background: var(--surface3); }
-  .cat-item .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .cat-item .count { font-weight: 700; font-size: 0.82rem; white-space: nowrap; flex-shrink: 0; }
-  .cat-item .count.good { color: var(--green); }
-  .cat-item .count.ok   { color: var(--orange); }
-  .cat-item .count.low  { color: var(--text3); }
-  .cat-item.hidden { display: none; }
-
-  /* ── 失败分布 ── */
-  .fail-row {
-    display: flex; align-items: center; gap: 8px;
-    padding: 0.3rem 0; font-size: 0.84rem;
-  }
-  .fail-row .label { width: 90px; flex-shrink: 0; color: var(--text2); }
-  .fail-row .bar {
-    flex: 1; height: 16px;
-    background: var(--surface3); border-radius: 4px; overflow: hidden;
-  }
-  .fail-row .bar-fill {
-    height: 100%; border-radius: 4px; transition: width 0.6s ease;
-    min-width: 2px;
-  }
-  .fail-row .bar-fill.c1 { background: linear-gradient(90deg, var(--red), #ef4444); }
-  .fail-row .bar-fill.c2 { background: linear-gradient(90deg, var(--orange), #f97316); }
-  .fail-row .bar-fill.c3 { background: linear-gradient(90deg, var(--purple), #818cf8); }
-  .fail-row .bar-fill.c4 { background: linear-gradient(90deg, var(--text3), #9ca3af); }
-  .fail-row .num { width: 36px; text-align: right; font-weight: 600; font-size: 0.82rem; flex-shrink: 0; }
-
-  /* ── 来源表 ── */
-  .src-table { width: 100%; font-size: 0.84rem; border-collapse: collapse; }
-  .src-table th {
-    text-align: left; color: var(--text3); font-weight: 500; font-size: 0.76rem;
-    padding: 0.4rem 0.5rem 0.3rem 0; border-bottom: 1px solid var(--border);
-  }
-  .src-table td {
-    padding: 0.35rem 0.5rem 0.35rem 0; border-bottom: 1px solid var(--surface3);
-  }
-  .src-table tr:hover td { background: var(--surface3); border-radius: 4px; }
-  .src-table .src-name { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .src-table .num-col { text-align: right; }
-  .src-rate { font-weight: 700; }
-  .src-rate.good { color: var(--green); }
-  .src-rate.ok   { color: var(--orange); }
-  .src-rate.bad  { color: var(--red); }
-
-  /* ── 底部 ── */
-  .runtime {
-    text-align: center; color: var(--text3); font-size: 0.78rem;
-    padding: 0.8rem 0; border-top: 1px solid var(--border); margin-top: 1rem;
-  }
-  .footer {
-    text-align: center; color: var(--text3); font-size: 0.75rem;
-    padding: 1rem 0; opacity: 0.7;
-  }
-  .footer a { color: var(--text3); text-decoration: none; }
-  .footer a:hover { color: var(--blue); }
-
-  /* ── Toast ── */
-  #toast {
-    position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
-    background: var(--surface); border: 1px solid var(--border);
-    color: var(--text); border-radius: 8px;
-    padding: 0.55rem 1.1rem; font-size: 0.84rem;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
-    opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 999;
-  }
-  #toast.show { opacity: 1; }
-
-  /* ── 颜色标识 ── */
-  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-
-  @media (max-width: 768px) {
-    body { padding: 0.8rem 0; }
-    .stats { grid-template-columns: repeat(3, 1fr); }
-    .cat-grid { grid-template-columns: repeat(2, 1fr); }
-    .cat-item { font-size: 0.8rem; }
-    .src-table { font-size: 0.78rem; }
-    .fail-row .label { width: 70px; }
-    .guide-toggle { margin-left: 0; }
-  }
-  @media (max-width: 480px) {
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .cat-grid { grid-template-columns: 1fr; }
-    .hero h1 { font-size: 1.1rem; }
-    .toolbar .btn { font-size: 0.75rem; padding: 0.3rem 0.6rem; }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    main { padding: 28px 0 40px; }
+    h1.title { font-size: 24px; }
+    .copy-row { flex-direction: column; }
+    .url-box { height: 44px; }
+    .search { width: 100%; }
+    .updated { display: none; }
+    .brand-sub { display: none; }
   }
 </style>
 </head>
 <body>
-<div class="container">
-
-  <!-- ── 头部 ── -->
-  <div class="hero">
-    <div>
-      <h1>📡 IPTV 直播源仪表盘</h1>
-      <div class="sub">m3u-checker-max · 全自动验证 · AI 智能分类</div>
-    </div>
-    <div class="top-actions">
-      <span class="update" id="update-time">⏳ 加载中...</span>
-      <button class="icon-btn" onclick="toggleTheme()" title="切换主题" id="theme-btn">🌙</button>
-      <button class="icon-btn" onclick="location.reload()" title="刷新数据">↻</button>
-    </div>
-  </div>
-
-  <!-- ── 统计卡片 ── -->
-  <div class="stats">
-    <div class="stat"><div class="icon">📺</div><div class="stat-num" id="s-ch">-</div><div class="stat-label">直播频道</div></div>
-    <div class="stat"><div class="icon">📂</div><div class="stat-num" id="s-cat">-</div><div class="stat-label">分类</div></div>
-    <div class="stat"><div class="icon">💾</div><div class="stat-num" id="s-m3u">-</div><div class="stat-label">M3U 大小</div></div>
-    <div class="stat"><div class="icon">📅</div><div class="stat-num" id="s-epg">-</div><div class="stat-label">EPG 频道</div></div>
-    <div class="stat"><div class="icon">🔗</div><div class="stat-num" id="s-src">-</div><div class="stat-label">来源</div></div>
-  </div>
-
-  <!-- ── 操作栏 ── -->
-  <div class="toolbar">
-    <button class="btn btn-primary" onclick="copyM3U()">📋 复制 M3U</button>
-    <a class="btn" href="output/live.m3u" download>⬇ M3U</a>
-    <a class="btn" href="output/live.txt" download>⬇ TXT</a>
-    <a class="btn" href="output/adult.m3u" download>限制级M3U</a>
-    <a class="btn" href="output/epg.xml" target="_blank">📺 EPG</a>
-    <a class="btn" href="output/epg.xml.gz" download>🗜 EPG(GZ)</a>
-    <a class="btn" href="output/log.txt" target="_blank">📄 日志</a>
-    <span class="guide-toggle" onclick="toggleGuide()">❓ 使用方法</span>
-  </div>
-
-  <!-- ── 使用指南 ── -->
-  <div class="guide-box" id="guide-box">
-    <div class="mb-2 fw-bold" style="margin-bottom:0.5rem;">📺 在播放器中导入 M3U 地址</div>
-    <table style="width:100%;">
-      <tr><td>M3U 地址</td><td><code id="m3u-url-copy">https://gh.felicity.ac.cn/https://raw.githubusercontent.com/JE668/m3u-checker-max/main/output/live.m3u</code></td></tr>
-      <tr><td>IPTV Smarters</td><td>设置 → 添加播放列表 → M3U URL → 粘贴</td></tr>
-      <tr><td>VLC</td><td>媒体 → 打开网络串流 → 粘贴地址</td></tr>
-      <tr><td>Kodi / PVR</td><td>PVR IPTV Simple Client → M3U URL → 粘贴</td></tr>
-      <tr><td>PotPlayer</td><td>打开链接 → Ctrl+U → 粘贴</td></tr>
-      <tr><td>EPG 地址</td><td><code>https://gh.felicity.ac.cn/https://raw.githubusercontent.com/JE668/m3u-checker-max/main/output/epg.xml</code></td></tr>
-    </table>
-  </div>
-
-  <!-- ── 骨架屏 ── -->
-  <div class="skeleton show" id="loading">
-    <div class="sk-item">
-      <div class="sk-line" style="width:30%"></div>
-      <div class="sk-line"></div>
-      <div class="sk-line"></div>
-      <div class="sk-line"></div>
-    </div>
-    <div class="sk-item">
-      <div class="sk-line" style="width:20%"></div>
-      <div class="sk-line"></div>
-      <div class="sk-line" style="width:50%"></div>
-    </div>
-  </div>
-
-  <!-- ── 仪表盘 ── -->
-  <div id="dashboard" style="display:none;">
-
-    <!-- 分类频道存活 -->
-    <div class="section">
-      <div class="section-title">
-        📺 分类频道存活
-        <span class="badge" id="cat-count-badge">0</span>
+<div class="wrap">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M8 3l4 3 4-3"/></svg>
+        </span>
+        <div>
+          <div class="brand-name">IPTV 直播源</div>
+          <div class="brand-sub">m3u-checker-max</div>
+        </div>
       </div>
-      <div class="section-body">
-        <input class="cat-search" id="cat-search" type="text" placeholder="🔍 搜索分类..." oninput="filterCategories()">
+      <div class="top-actions">
+        <span class="updated num" id="update-time">正在加载…</span>
+        <button class="icon-btn" id="theme-btn" type="button" onclick="toggleTheme()" aria-label="切换深浅色" title="切换深浅色"></button>
+        <button class="icon-btn" type="button" onclick="location.reload()" aria-label="刷新数据" title="刷新数据">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">自动检测 · 每日 4 次</p>
+        <h1 class="title">干净、可用的直播源，一眼看清</h1>
+        <p class="lede">聚合公开源与自建探测，逐条测速、识别分辨率、合并节目单，只留下能播的。</p>
+      </div>
+      <span class="status-pill"><span class="dot"></span><span id="status-text">数据更新中</span></span>
+    </section>
+
+    <!-- 骨架屏 -->
+    <div class="skeleton show" id="loading" aria-hidden="true">
+      <div class="sk-row">
+        <div class="sk sk-kpi"></div><div class="sk sk-kpi"></div><div class="sk sk-kpi"></div><div class="sk sk-kpi"></div><div class="sk sk-kpi"></div>
+      </div>
+      <div class="sk sk-block"></div>
+      <div class="sk-grid"><div class="sk sk-cell"></div><div class="sk sk-cell"></div><div class="sk sk-cell"></div><div class="sk sk-cell"></div><div class="sk sk-cell"></div><div class="sk sk-cell"></div><div class="sk sk-cell"></div><div class="sk sk-cell"></div></div>
+    </div>
+
+    <div id="dashboard" style="display:none">
+      <!-- KPI -->
+      <section class="kpis fade-in" aria-label="核心指标">
+        <div class="kpi primary">
+          <div class="kpi-label">直播频道</div>
+          <div class="kpi-value num" id="k-ch">-</div>
+          <div class="kpi-foot num" id="k-ch-foot">可用链接 - 条</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">频道分类</div>
+          <div class="kpi-value num" id="k-cat">-</div>
+          <div class="kpi-foot">已归类频道</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">EPG 频道</div>
+          <div class="kpi-value num" id="k-epg">-</div>
+          <div class="kpi-foot num" id="k-epg-foot">节目单</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">来源</div>
+          <div class="kpi-value num" id="k-src">-</div>
+          <div class="kpi-foot">公开源 + 自建</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">1080P+ 占比</div>
+          <div class="kpi-value num" id="k-hd">-</div>
+          <div class="kpi-foot num" id="k-hd-foot">已识别分辨率</div>
+        </div>
+      </section>
+
+      <!-- 使用 -->
+      <section class="panel fade-in" aria-label="使用">
+        <div class="panel-head">
+          <h2 class="panel-title">在播放器中使用</h2>
+          <span class="panel-hint">复制下方地址，粘贴到播放器的「M3U 订阅 / 网络串流」</span>
+        </div>
+        <div class="copy-row">
+          <div class="url-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>
+            <code id="m3u-url-copy">https://gh.felicity.ac.cn/https://raw.githubusercontent.com/JE668/m3u-checker-max/gh-pages/output/live.m3u</code>
+          </div>
+          <button class="btn primary" type="button" onclick="copyM3U()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            复制 M3U 地址
+          </button>
+        </div>
+        <div class="downloads">
+          <a class="btn" href="output/live.m3u" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>M3U 文件</a>
+          <a class="btn" href="output/live.txt" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>TXT 文件</a>
+          <a class="btn" href="output/epg.xml.gz" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>EPG 节目单</a>
+        </div>
+        <details class="guide">
+          <summary><span class="chev">›</span>支持哪些播放器？怎么导入？</summary>
+          <div class="guide-grid">
+            <div class="guide-item"><b>VLC</b>媒体 → 打开网络串流 → 粘贴 M3U 地址</div>
+            <div class="guide-item"><b>Kodi / PVR</b>PVR IPTV Simple Client → 设置 M3U 地址</div>
+            <div class="guide-item"><b>IPTV Smarters</b>设置 → 添加播放列表 → M3U URL</div>
+            <div class="guide-item"><b>PotPlayer</b>打开链接（Ctrl+U）→ 粘贴地址</div>
+          </div>
+          <div class="guide-grid" style="margin-top:14px">
+            <div class="guide-item"><b>EPG 地址</b><code style="font-size:12px;word-break:break-all;color:var(--ink-2)">https://gh.felicity.ac.cn/https://raw.githubusercontent.com/JE668/m3u-checker-max/gh-pages/output/epg.xml</code></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 分类 -->
+      <section class="fade-in" aria-label="频道分类">
+        <div class="section-head">
+          <h2 class="section-title">频道分类 <span class="count-chip num" id="cat-count-badge">0</span></h2>
+          <input class="search" id="cat-search" type="search" placeholder="搜索分类" oninput="filterCategories()" aria-label="搜索分类">
+        </div>
         <div class="cat-grid" id="cat-grid"></div>
-      </div>
+      </section>
+
+      <!-- 运维层 -->
+      <details class="ops" id="ops">
+        <summary>
+          <span>运行详情与诊断 <span style="font-weight:400;color:var(--ink-3);margin-left:6px" class="num" id="ops-summary"></span></span>
+          <span class="chev">›</span>
+        </summary>
+        <div class="ops-body">
+          <div class="ops-card">
+            <h3>数据漏斗</h3>
+            <div class="funnel num" id="funnel"></div>
+          </div>
+          <div class="ops-grid">
+            <div class="ops-card">
+              <h3>分辨率分布（按链接）</h3>
+              <div id="reso-list"></div>
+            </div>
+            <div class="ops-card">
+              <h3>失败原因</h3>
+              <div id="fail-list"></div>
+            </div>
+          </div>
+          <div class="ops-card">
+            <h3>来源可靠性</h3>
+            <div style="overflow-x:auto">
+              <table class="src">
+                <thead><tr><th>来源</th><th class="right">成功</th><th class="right">总计</th><th class="right">成功率</th></tr></thead>
+                <tbody id="src-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <footer class="footer">
+        <span>数据每日 4 次自动更新 · <a href="https://github.com/JE668/m3u-checker-max" target="_blank" rel="noopener">JE668/m3u-checker-max</a></span>
+        <span class="num" id="runtime"></span>
+      </footer>
     </div>
-
-    <!-- 失败原因分布 -->
-    <div class="section">
-      <div class="section-title">❌ 失败原因分布</div>
-      <div class="section-body">
-        <div id="fail-list"></div>
-      </div>
-    </div>
-
-    <!-- 来源可靠性 -->
-    <div class="section">
-      <div class="section-title">📡 来源可靠性</div>
-      <div class="section-body" style="overflow-x:auto;">
-        <table class="src-table">
-          <thead><tr><th>来源</th><th class="num-col">成功</th><th class="num-col">总计</th><th class="num-col">成功率</th></tr></thead>
-          <tbody id="src-tbody"></tbody>
-        </table>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="runtime" id="runtime"></div>
-  <div class="footer">
-    <a href="https://github.com/JE668/m3u-checker-max" target="_blank">JE668/m3u-checker-max</a>
-    · 数据每 6 小时自动更新
-  </div>
+  </main>
 </div>
 
-<div id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ── 主题 ── */
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';
+function updateThemeBtn() { document.getElementById('theme-btn').innerHTML = document.body.classList.contains('dark') ? SUN : MOON; }
 function toggleTheme() {
-  const isLight = document.body.classList.toggle('light');
-  document.getElementById('theme-btn').textContent = isLight ? '☀️' : '🌙';
-  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  const dark = document.body.classList.toggle('dark');
+  localStorage.setItem('theme', dark ? 'dark' : 'light');
+  updateThemeBtn();
 }
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme === 'light') toggleTheme();
+if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+updateThemeBtn();
 
 /* ── 工具 ── */
-const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+const $ = id => document.getElementById(id);
+const esc = s => { const d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; };
+const fmt = n => (n == null || isNaN(n)) ? '-' : Number(n).toLocaleString('zh-CN');
+function cleanName(s) { return String(s || '').replace(/^[^\p{L}\p{N}]+/u, '').trim() || String(s || ''); }
 
-function toast(msg, icon) {
-  const el = document.getElementById('toast');
-  el.textContent = (icon || '✅') + ' ' + msg;
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
   el.classList.add('show');
   clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
-function toggleGuide() { document.getElementById('guide-box').classList.toggle('open'); }
-
-function copyM3U() {
-  const url = document.getElementById('m3u-url-copy').textContent;
-  navigator.clipboard.writeText(url).then(() => toast('M3U 地址已复制！'));
+async function copyM3U() {
+  const url = $('m3u-url-copy').textContent.trim();
+  try {
+    await navigator.clipboard.writeText(url);
+    toast('M3U 地址已复制');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = url; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('M3U 地址已复制'); } catch (_) { toast('复制失败，请手动选择地址'); }
+    document.body.removeChild(ta);
+  }
 }
 
-function fmtSize(bytes) {
-  if (!bytes || bytes === 0) return '-';
-  if (bytes < 1024) return bytes + 'B';
-  if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + 'KB';
-  return (bytes/1024/1024).toFixed(1) + 'MB';
-}
-
-/* ── 分类搜索 ── */
 function filterCategories() {
-  const q = document.getElementById('cat-search').value.toLowerCase();
+  const q = $('cat-search').value.trim().toLowerCase();
   document.querySelectorAll('.cat-item').forEach(el => {
-    el.classList.toggle('hidden', q && !el.textContent.toLowerCase().includes(q));
+    el.classList.toggle('hidden', !!q && !el.dataset.name.toLowerCase().includes(q));
   });
 }
 
-/* ── 分类颜色 ── */
-function getCatColor(name) {
-  if (name.includes('央视') || name.includes('CCTV')) return '#ef4444';
-  if (name.includes('卫视')) return '#f97316';
-  if (name.includes('体育')) return '#22c55e';
-  if (name.includes('电影')) return '#a855f7';
-  if (name.includes('动画') || name.includes('少儿')) return '#f472b6';
-  if (name.includes('教育')) return '#6366f1';
-  if (name.includes('4K') || name.includes('8K') || name.includes('超高清')) return '#eab308';
-  if (name.includes('港') || name.includes('澳') || name.includes('台')) return '#06b6d4';
-  if (name.includes('其他')) return '#6b7280';
-  return '#3b82f6';
+function renderBars(el, rows) {
+  if (!rows.length) { el.innerHTML = '<div class="empty">暂无数据</div>'; return; }
+  const max = Math.max(...rows.map(r => r.count), 1);
+  el.innerHTML = rows.map(r => `
+    <div class="bar-row">
+      <span class="label" title="${esc(r.label)}">${esc(r.label)}</span>
+      <div class="track"><div class="fill" style="width:${Math.max(r.count / max * 100, 2)}%"></div></div>
+      <span class="val">${fmt(r.count)}</span>
+    </div>`).join('');
 }
 
-/* ── 解析 log.txt ── */
-function parseLog(text) {
-  const lines = text.split('\n');
-  const d = { updateTime: '', runtime: '', categories: [], failures: [], sources: [] };
-  let section = null;
+function render(st) {
+  const ch = st.channels || {}, reso = st.resolution || {}, epg = st.epg || {}, funnel = st.funnel || {};
+  const sources = st.sources || [];
+  // 「其他」是兜底分类，排在最后，避免长尾噪声占据首屏第一眼
+  const cats = (st.categories || []).slice().sort((a, b) => {
+    const ao = cleanName(a.name).includes('其他') ? 1 : 0, bo = cleanName(b.name).includes('其他') ? 1 : 0;
+    return ao - bo || b.count - a.count;
+  });
+  const dist = Object.entries(reso.distribution || {}).map(([label, count]) => ({ label, count })).sort((a, b) => b.count - a.count);
+  const identified = reso.identified || 0;
+  const hd = (reso.distribution || {})['4K'] || 0;
+  const hdCount = hd + ((reso.distribution || {})['1080p'] || 0);
+  const hdPct = identified > 0 ? Math.round(hdCount / identified * 100) : null;
 
-  for (const line of lines) {
-    const t = line.trim();
-    if (!t) continue;
+  $('k-ch').textContent = fmt(ch.output);
+  $('k-ch-foot').textContent = `可用链接 ${fmt(ch.urls)} 条`;
+  $('k-cat').textContent = fmt(ch.categories);
+  $('k-epg').textContent = fmt(epg.channels);
+  $('k-epg-foot').textContent = epg.programmes != null ? `节目 ${fmt(epg.programmes)} 条` : '节目单';
+  $('k-src').textContent = fmt(sources.length);
+  $('k-hd').innerHTML = hdPct == null ? '-' : `${hdPct}<small>%</small>`;
+  $('k-hd-foot').textContent = identified ? `已识别 ${fmt(identified)} 条链接` : '未识别分辨率';
 
-    if (t.startsWith('任务时间:')) { d.updateTime = t.replace('任务时间:', '').trim(); continue; }
-    if (t.startsWith('总运行时长:')) { d.runtime = t.replace('总运行时长:', '').trim(); continue; }
-    if (t === '各来源测速结果:') { section = 'sources'; continue; }
-    if (t === '失败原因统计:') { section = 'failures'; continue; }
-    if (t === '分类频道存活情况:') { section = 'categories'; continue; }
-    if (t.startsWith('──')) continue;
-    if (t.startsWith('来源') && t.includes('成功') && t.includes('总计')) continue;
-
-    if (section === 'categories') {
-      const m = t.match(/(.+?)\s+(\d+)\s+个频道/);
-      if (m) d.categories.push({ name: m[1].trim(), count: parseInt(m[2]) });
-    }
-    if (section === 'failures') {
-      const m = t.match(/(.+?)\s+(\d+)$/);
-      if (m) d.failures.push({ label: m[1].trim(), count: parseInt(m[2]) });
-    }
-    if (section === 'sources') {
-      const m = t.match(/^(.+?)\s+(\d+)\s+(\d+)\s+([\d.]+)%/);
-      if (m) d.sources.push({ name: m[1].trim(), ok: +m[2], total: +m[3], rate: +m[4] });
-    }
+  if (st.generated_at) {
+    $('update-time').textContent = '更新于 ' + st.generated_at.replace('T', ' ').slice(5, 16);
+    $('status-text').textContent = '数据已就绪';
   }
-  return d;
-}
 
-/* ── 获取 EPG 频道数 ── */
-async function fetchEpgCount() {
-  try {
-    const r = await fetch('output/epg.xml');
-    const reader = r.body.getReader();
-    let total = 0, text = '';
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      text += new TextDecoder().decode(value);
-      total += value.length;
-      if (total > 50000) { reader.cancel(); break; }
-    }
-    return (text.match(/<channel\s+id=/g) || []).length;
-  } catch(e) { return null; }
-}
-
-/* ── 获取 M3U 信息 ── */
-async function fetchM3uStats() {
-  try {
-    const [head, txt] = await Promise.all([
-      fetch('output/live.m3u', { method: 'HEAD' }).catch(() => null),
-      fetch('output/live.txt').catch(() => null)
-    ]);
-    let size = '-';
-    if (head) size = fmtSize(parseInt(head.headers.get('content-length') || '0'));
-    let chCount = 0;
-    if (txt) {
-      const data = await txt.text();
-      chCount = data.split('\n').filter(l => l.trim() && l.includes(',')).length;
-    }
-    return { m3uSize: size, chCount };
-  } catch(e) { return { m3uSize: '-', chCount: 0 }; }
-}
-
-/* ── 渲染 ── */
-function renderDashboard(d) {
   // 分类
-  const catGrid = document.getElementById('cat-grid');
-  catGrid.innerHTML = d.categories.map(c => {
-    const color = getCatColor(c.name);
-    const cls = c.count >= 10 ? 'good' : c.count >= 3 ? 'ok' : 'low';
-    return `<div class="cat-item" data-name="${esc(c.name)}">
-      <span class="dot" style="background:${color}"></span>
-      <span class="name">${esc(c.name)}</span>
-      <span class="count ${cls}">${c.count}</span>
+  const maxCat = Math.max(...cats.map(c => c.count), 1);
+  $('cat-grid').innerHTML = cats.map(c => {
+    const name = cleanName(c.name);
+    return `<div class="cat-item" data-name="${esc(name)}">
+      <div class="cat-top"><span class="cat-name" title="${esc(name)}">${esc(name)}</span><span class="cat-count num">${fmt(c.count)}</span></div>
+      <div class="cat-bar"><i style="width:${Math.max(c.count / maxCat * 100, 3)}%"></i></div>
     </div>`;
-  }).join('');
-  document.getElementById('cat-count-badge').textContent = d.categories.length;
+  }).join('') || '<div class="empty">暂无分类数据</div>';
+  $('cat-count-badge').textContent = cats.length;
 
-  // 失败
-  const maxFail = Math.max(...d.failures.map(f => f.count), 1);
-  document.getElementById('fail-list').innerHTML = d.failures.map((f, i) => {
-    const pct = f.count / maxFail * 100;
-    const cls = ['c1','c2','c3','c4'][Math.min(i, 3)];
-    return `<div class="fail-row">
-      <span class="label">${esc(f.label)}</span>
-      <div class="bar"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div>
-      <span class="num">${f.count}</span>
-    </div>`;
-  }).join('');
+  // 运维层
+  renderBars($('reso-list'), dist);
+  renderBars($('fail-list'), (st.failures || []).map(f => ({ label: f.label, count: f.count })));
+  $('ops-summary').textContent = reso.probed ? `分辨率已识别 ${fmt(reso.identified)} / ${fmt(reso.probed)}` : '';
 
-  // 来源
-  document.getElementById('src-tbody').innerHTML = d.sources.map(s => {
-    const cls = s.rate >= 15 ? 'good' : s.rate >= 5 ? 'ok' : 'bad';
+  const f = funnel;
+  $('funnel').innerHTML = [
+    `抓取 <b>${fmt(f.fetched_urls)}</b>`, `<span class="sep">→</span>`,
+    `测速通过 <b>${fmt(f.passed)}</b>`, `<span class="sep">→</span>`,
+    `输出 <b>${fmt(ch.urls)}</b> 条链接`,
+    f.blacklisted ? `<span class="sep">·</span> 黑名单拦截 <b>${fmt(f.blacklisted)}</b>` : '',
+    f.whitelist ? `<span class="sep">·</span> 白名单免测 <b>${fmt(f.whitelist)}</b>` : ''
+  ].join(' ');
+
+  $('src-tbody').innerHTML = sources.map(s => {
+    const rate = s.rate == null ? null : s.rate;
+    const cls = rate == null ? '' : rate >= 50 ? 'good' : rate >= 15 ? 'mid' : 'low';
     return `<tr>
-      <td class="src-name" title="${esc(s.name)}">${esc(s.name)}</td>
-      <td class="num-col">${s.ok}</td>
-      <td class="num-col">${s.total}</td>
-      <td class="num-col"><span class="src-rate ${cls}">${s.rate.toFixed(1)}%</span></td>
+      <td class="name" title="${esc(s.url || s.name)}">${esc(s.name)}</td>
+      <td class="right">${fmt(s.ok)}</td>
+      <td class="right">${fmt(s.total)}</td>
+      <td class="right"><span class="rate ${cls}">${rate == null ? '-' : rate.toFixed(1) + '%'}</span></td>
     </tr>`;
-  }).join('');
+  }).join('') || '<tr><td colspan="4" class="empty">暂无数据</td></tr>';
+
+  if (st.elapsed_seconds != null) {
+    const m = st.elapsed_seconds / 60;
+    $('runtime').textContent = `本轮运行 ${Math.round(st.elapsed_seconds)}s（${m.toFixed(1)} min）`;
+  }
 }
 
-/* ── 主流程 ── */
 async function main() {
   try {
-    const [logResp, epgCount, m3uStats] = await Promise.all([
-      fetch('output/log.txt'),
-      fetchEpgCount(),
-      fetchM3uStats()
-    ]);
-
-    const d = parseLog(await logResp.text());
-
-    document.getElementById('s-ch').textContent  = m3uStats.chCount;
-    document.getElementById('s-cat').textContent = d.categories.length;
-    document.getElementById('s-m3u').textContent = m3uStats.m3uSize;
-    document.getElementById('s-epg').textContent = epgCount !== null ? epgCount : '-';
-    document.getElementById('s-src').textContent = d.sources.length;
-
-    if (d.updateTime) document.getElementById('update-time').textContent = '🕐 ' + d.updateTime;
-
-    document.getElementById('loading').classList.remove('show');
-    document.getElementById('loading').style.display = 'none';
-    document.getElementById('dashboard').style.display = 'block';
-
-    renderDashboard(d);
-
-    if (d.runtime) document.getElementById('runtime').textContent = '⏱ 总运行时长: ' + d.runtime;
-
-  } catch(err) {
-    document.getElementById('loading').innerHTML =
-      '<div class="sk-item" style="text-align:center;padding:2rem;">' +
-      '<div style="font-size:2rem;margin-bottom:0.5rem;">⚠️</div>' +
-      '<div style="font-size:0.9rem;">数据加载失败</div>' +
-      '<div style="font-size:0.8rem;margin-top:0.3rem;color:var(--text3);">' + esc(err.message) + '</div>' +
-      '<button class="btn" style="margin-top:0.8rem;" onclick="location.reload()">🔄 重试</button></div>';
+    const resp = await fetch('output/stats.json', { cache: 'no-store' });
+    if (!resp.ok) throw new Error('stats.json 返回 HTTP ' + resp.status);
+    const st = await resp.json();
+    $('loading').classList.remove('show');
+    $('loading').style.display = 'none';
+    $('dashboard').style.display = 'block';
+    render(st);
+  } catch (err) {
+    $('loading').style.display = 'none';
+    $('dashboard').style.display = 'block';
+    $('dashboard').innerHTML = `<div class="panel error-box">
+      <div class="big">数据加载失败</div>
+      <div style="font-size:13px">${esc(err.message)}</div>
+      <div style="margin-top:16px"><button class="btn" type="button" onclick="location.reload()">重新加载</button></div>
+    </div>`;
+    $('update-time').textContent = '加载失败';
+    $('status-text').textContent = '数据不可用';
   }
 }
 
 main();
-
-// 每 5 分钟自动刷新
 setTimeout(() => location.reload(), 300000);
 </script>
 </body>

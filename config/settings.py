@@ -49,8 +49,9 @@ RETRY_BACKOFF = 1.0                  # 重试退避系数（秒）
 
 # ── 分辨率检测 ──
 PROBE_RESOLUTION = True              # 是否检测分辨率
-PROBE_TIMEOUT = 4                    # ffprobe 超时（秒）
+PROBE_TIMEOUT = 8                    # ffprobe 超时（秒）；HLS 需拉清单+分片，4s 偏紧
 MIN_RESOLUTION = "1920x1080"          # 最低分辨率过滤（0x0=不过滤）
+RESOLUTION_STRICT = False            # 严格模式：分辨率未知的源不进主列表（默认保留，排在已知高分辨率之后）
 
 # ── CDN 与数据源 ──
 CDN_BASE = "https://gh.felicity.ac.cn"
@@ -71,6 +72,7 @@ ICONS_INDEX_FILE = "config/icons_index.txt"
 
 OUTPUT_TXT = "output/live.txt"
 OUTPUT_M3U = "output/live.m3u"
+OUTPUT_STATS = "output/stats.json"
 OUTPUT_EPG = "output/epg.xml"
 OUTPUT_EPG_GZ = "output/epg.xml.gz"
 LOG_FILE = "output/log.txt"

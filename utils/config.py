@@ -46,6 +46,7 @@ __all__ = [
     "ADULT_SOURCES_FILE", "SOURCE_CAT_FILE", "CHANNEL_MODEL_FILE",
     "NON_TV_LOG", "OUTPUT_EPG", "OUTPUT_EPG_GZ",
     "ADULT_M3U", "ADULT_TXT",
+    "OUTPUT_STATS", "RESOLUTION_STRICT", "PAGES_BRANCH", "PAGES_RAW",
     "ensure_dirs",
     # 分辨率缓存
     "RESOLUTION_CACHE_ENABLED", "RESOLUTION_CACHE_TTL", "RESOLUTION_CACHE_MAX_ENTRIES",
@@ -170,12 +171,14 @@ try:
         OUTPUT_EPG,
         OUTPUT_EPG_GZ,
         OUTPUT_M3U,
+        OUTPUT_STATS,
         OUTPUT_TXT,
         PROBE_RESOLUTION,
         PROBE_TIMEOUT,
         RESOLUTION_CACHE_ENABLED,
         RESOLUTION_CACHE_MAX_ENTRIES,
         RESOLUTION_CACHE_TTL,
+        RESOLUTION_STRICT,
         RETRY_BACKOFF,
         RETRY_MAX_ATTEMPTS,
         SAMPLE_PER_HOST,
@@ -200,7 +203,7 @@ _CFG_ENV = {  # (key, converter, default)
     "EPG_KEEP_DAYS": (int, 3),
     "RETRY_MAX_ATTEMPTS": (int, 2),
     "RETRY_BACKOFF": (float, 1.0),
-    "PROBE_TIMEOUT": (int, 4),
+    "PROBE_TIMEOUT": (int, 8),
     "SUCCESS_LOG_SAMPLE_LIMIT": (int, 15),
     "CDN_BASE": (str, "https://gh.felicity.ac.cn"),
 }
@@ -215,13 +218,22 @@ if "PROBE_RESOLUTION" in os.environ:
     PROBE_RESOLUTION = os.environ["PROBE_RESOLUTION"].lower() in ("1", "true", "yes")
 if "MIN_RESOLUTION" in os.environ:
     MIN_RESOLUTION = os.environ["MIN_RESOLUTION"]
+if "RESOLUTION_STRICT" in os.environ:
+    RESOLUTION_STRICT = os.environ["RESOLUTION_STRICT"].lower() in ("1", "true", "yes")
 
 # ── 派生值 ──
 REPO_RAW = f"{CDN_BASE}/https://raw.githubusercontent.com/JE668/m3u-checker-max/main"
-M3U_HEADER = f'#EXTM3U x-tvg-url="{REPO_RAW}/output/epg.xml.gz"\n'
+# 交付物（live.m3u / epg / stats 等）发布在 gh-pages 分支；图标仍在 main 分支（见 REPO_RAW）
+PAGES_BRANCH = "gh-pages"
+PAGES_RAW = f"{CDN_BASE}/https://raw.githubusercontent.com/JE668/m3u-checker-max/{PAGES_BRANCH}"
+M3U_HEADER = f'#EXTM3U x-tvg-url="{PAGES_RAW}/output/epg.xml.gz"\n'
 SOURCE_META_URL = f"{CDN_BASE}/https://raw.githubusercontent.com/JE668/get-m3u/refs/heads/main/output/source-meta.json"
 if 'DOWNLOAD_TARGET_BYTES' not in globals():
     DOWNLOAD_TARGET_BYTES = 1048576
+if 'OUTPUT_STATS' not in globals():
+    OUTPUT_STATS = "output/stats.json"
+if 'RESOLUTION_STRICT' not in globals():
+    RESOLUTION_STRICT = False
 
 # ── 分辨率辅助函数（纯逻辑，非配置） ──
 def _parse_resolution(s: str) -> Tuple[int, int]:
